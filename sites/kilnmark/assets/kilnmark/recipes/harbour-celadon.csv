@@ -1,8 +1,0 @@
-# Kilnmark glaze library — Harbour Celadon
-# cone 10 reduction, glossy
-material,percent,role
-Custer feldspar,25,base
-Silica,30,base
-Whiting,20,base
-EPK kaolin,25,base
-Red iron oxide,1,addition

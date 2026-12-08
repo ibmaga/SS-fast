@@ -1,9 +1,0 @@
-# Kilnmark glaze library — Snowline White
-# cone 6 oxidation, glossy
-material,percent,role
-Frit 3134,18,base
-Nepheline syenite,22,base
-Silica,30,base
-Wollastonite,10,base
-EPK kaolin,20,base
-Zircopax,10,addition
