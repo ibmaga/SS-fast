@@ -1,0 +1,9 @@
+# Kilnmark glaze library — Tenmoku Field
+# cone 10 reduction, glossy
+material,percent,role
+Custer feldspar,40,base
+Silica,30,base
+Whiting,15,base
+EPK kaolin,10,base
+Talc,5,base
+Red iron oxide,10,addition

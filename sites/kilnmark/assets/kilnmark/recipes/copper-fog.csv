@@ -1,0 +1,10 @@
+# Kilnmark glaze library — Copper Fog
+# cone 10 reduction, satin
+material,percent,role
+Custer feldspar,40,base
+Silica,25,base
+Whiting,15,base
+Gerstley borate,10,base
+EPK kaolin,10,base
+Copper carbonate,0.5,addition
+Tin oxide,1,addition

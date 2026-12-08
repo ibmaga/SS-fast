@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firing schedules — Kilnmark</title>
+<meta name="description" content="Bisque, cone 6 slow cool and cone 10 reduction schedules with a time-to-peak calculator.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html" aria-current="page">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="kicker">Firing</p><h1>Schedules we actually use.</h1>
+<p class="lede">Our electric kilns run three programs every week. The gas kiln fires cone 10 reduction once a month.</p>
+<h2>Bisque, cone 04</h2><table><thead><tr><th>Segment</th><th class=n>Rate</th><th class=n>To</th><th class=n>Hold</th></tr></thead><tbody>
+<tr><td>Candle</td><td class=n>50 °C/h</td><td class=n>120 °C</td><td class=n>2 h</td></tr><tr><td>Water smoking</td><td class=n>80 °C/h</td><td class=n>600 °C</td><td class=n>—</td></tr>
+<tr><td>Carbon burnout</td><td class=n>150 °C/h</td><td class=n>1000 °C</td><td class=n>—</td></tr><tr><td>Finish</td><td class=n>60 °C/h</td><td class=n>1060 °C</td><td class=n>10 min</td></tr></tbody></table>
+<h2>Glaze, cone 6 with slow cool</h2><table><thead><tr><th>Segment</th><th class=n>Rate</th><th class=n>To</th><th class=n>Hold</th></tr></thead><tbody>
+<tr><td>Warm up</td><td class=n>150 °C/h</td><td class=n>1100 °C</td><td class=n>—</td></tr><tr><td>Finish</td><td class=n>60 °C/h</td><td class=n>1222 °C</td><td class=n>15 min</td></tr>
+<tr><td>Drop</td><td class=n>full</td><td class=n>1100 °C</td><td class=n>—</td></tr><tr><td>Slow cool</td><td class=n>60 °C/h</td><td class=n>760 °C</td><td class=n>—</td></tr></tbody></table>
+<p class="note">Matte and crystalline glazes (<a href="/glazes/oat-matte.html">Oat Matte</a>, <a href="/glazes/rust-shore.html">Rust Shore</a>) depend on the slow cool.</p>
+<h2>Gas, cone 10 reduction</h2><p>Body reduction at cone 012 for 30 minutes, then light reduction to cone 10 down. Witness cones on every shelf. Shinos are placed at the top and back where the flame passes first.</p>
+<h2>Time to peak</h2><form class="calc" data-firing-calc><div class="filters"><label>Target <select name="cone"><option value="999">Cone 06 · 999 °C</option><option value="1046">Cone 05 · 1046 °C</option><option value="1060">Cone 04 · 1060 °C</option><option value="1101">Cone 03 · 1101 °C</option><option value="1120">Cone 02 · 1120 °C</option><option value="1137">Cone 01 · 1137 °C</option><option value="1154">Cone 1 · 1154 °C</option><option value="1162">Cone 2 · 1162 °C</option><option value="1168">Cone 3 · 1168 °C</option><option value="1186">Cone 4 · 1186 °C</option><option value="1196">Cone 5 · 1196 °C</option><option value="1222" selected>Cone 6 · 1222 °C</option><option value="1240">Cone 7 · 1240 °C</option><option value="1263">Cone 8 · 1263 °C</option><option value="1280">Cone 9 · 1280 °C</option><option value="1305">Cone 10 · 1305 °C</option></select></label>
+<label>Start °C <input name="start" type="number" value="20" min="0" max="900"></label><label>Fast rate <input name="fast" type="number" value="150" min="10" max="600"></label>
+<label>Final rate <input name="slow" type="number" value="60" min="10" max="300"></label><label>Hold, min <input name="hold" type="number" value="15" min="0" max="240"></label></div><output></output>
+<p class="meta">The last 100 °C are counted at the final rate. Cooling is not included.</p></form>
+<h2>Cone chart</h2><p class="meta">Approximate temperatures for self-supporting cones at 60 °C/h in the final hour.</p><table><tbody><tr><td>Cone 06</td><td class=n>999 °C</td></tr><tr><td>Cone 05</td><td class=n>1046 °C</td></tr><tr><td>Cone 04</td><td class=n>1060 °C</td></tr><tr><td>Cone 03</td><td class=n>1101 °C</td></tr><tr><td>Cone 02</td><td class=n>1120 °C</td></tr><tr><td>Cone 01</td><td class=n>1137 °C</td></tr><tr><td>Cone 1</td><td class=n>1154 °C</td></tr><tr><td>Cone 2</td><td class=n>1162 °C</td></tr><tr><td>Cone 3</td><td class=n>1168 °C</td></tr><tr><td>Cone 4</td><td class=n>1186 °C</td></tr><tr><td>Cone 5</td><td class=n>1196 °C</td></tr><tr><td>Cone 6</td><td class=n>1222 °C</td></tr><tr><td>Cone 7</td><td class=n>1240 °C</td></tr><tr><td>Cone 8</td><td class=n>1263 °C</td></tr><tr><td>Cone 9</td><td class=n>1280 °C</td></tr><tr><td>Cone 10</td><td class=n>1305 °C</td></tr></tbody></table>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>

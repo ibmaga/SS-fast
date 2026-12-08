@@ -1,0 +1,11 @@
+# Kilnmark glaze library — Tidal Blue
+# cone 6 oxidation, glossy
+material,percent,role
+Frit 3134,20,base
+Custer feldspar,20,base
+Silica,20,base
+Wollastonite,15,base
+EPK kaolin,15,base
+Talc,10,base
+Cobalt carbonate,1,addition
+Rutile,5,addition

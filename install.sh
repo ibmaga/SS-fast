@@ -16,10 +16,12 @@
 #    --apex-relay Apex Relay       (SS_SITE=apex)
 #    --signal-archive Signal Archive (SS_SITE=archive)
 #    --keyform Keyform Workshop    (SS_SITE=keyform)
+#    --kilnmark Kilnmark          (SS_SITE=kilnmark)
+#    --tidewell Tidewell          (SS_SITE=tidewell)
 #    Флаг можно ставить где угодно:  bash install.sh -m <domain>   |   bash install.sh update -m
 #
 #  ОБНОВЛЕНИЕ САЙТА (для ВСЕХ доменов ноды, без cert/compose):
-#    bash install.sh update [<domain>] [-z|-m|--stillform|--apex-relay|--signal-archive|--keyform]
+#    bash install.sh update [<domain>] [-z|-m|--stillform|--apex-relay|--signal-archive|--keyform|--kilnmark|--tidewell]
 # =============================================================================
 set -euo pipefail
 
@@ -50,15 +52,17 @@ for _a in "$@"; do
         --apex-relay) SITE="apex" ;;
         --signal-archive) SITE="archive" ;;
         --keyform) SITE="keyform" ;;
+        --kilnmark) SITE="kilnmark" ;;
+        --tidewell) SITE="tidewell" ;;
         *)         _POS+=("${_a}") ;;
     esac
 done
 set -- ${_POS[@]+"${_POS[@]}"}
 if [[ "${1:-}" == "update" ]]; then MODE="update"; shift; fi
 case "${SITE}" in
-    zro|mona|stillform|apex|archive|keyform) ;;
+    zro|mona|stillform|apex|archive|keyform|kilnmark|tidewell) ;;
     *)
-        echo "Неизвестный сайт '${SITE}': используйте -z, -m, --stillform, --apex-relay, --signal-archive или --keyform" >&2
+        echo "Неизвестный сайт '${SITE}': используйте -z, -m, --stillform, --apex-relay, --signal-archive, --keyform, --kilnmark или --tidewell" >&2
         exit 1
         ;;
 esac
@@ -1288,7 +1292,9 @@ site_clean() {
              pricing.html privacy.html robots.txt site.webmanifest sitemap.xml terms.html how-it-works.html help.html \
              projects.html approach.html field-notes.html calendar.html guide.html paddock.html \
              studio.html estimate.html formats.html formats cases.html cases delivery.html prepare.html archive-help.html planning.html sample-files.html listening-guide.html \
-             build.html parts.html catalog.html catalog builds.html builds compare.html; do
+             build.html parts.html catalog.html catalog builds.html builds compare.html \
+             glazes.html glazes firing.html classes.html classes pieces.html pieces journal.html journal visit.html faq.html care.html \
+             routes.html routes planner.html tides.html conditions.html gear.html guides.html guides about.html survey.html; do
         rm -rf "${WEBROOT:?}/${f}"
     done
 }
@@ -1302,6 +1308,8 @@ write_html() {
         apex)      write_html_apex ;;
         archive)   write_html_archive ;;
         keyform)   write_html_keyform ;;
+        kilnmark)  write_html_kilnmark ;;
+        tidewell)  write_html_tidewell ;;
     esac
     info "Сайт: ${SITE}"
 }
@@ -177047,6 +177055,6488 @@ cat > "${WEBROOT}/parts.html" <<'EOF_PARTS_HTML'
 EOF_PARTS_HTML
 }
 # <<< SITE-keyform END
+
+# >>> SITE-kilnmark BEGIN (сгенерировано tools/embed-site.py, не править руками — правьте sites/kilnmark/)
+write_html_kilnmark() {
+    mkdir -p "${WEBROOT}" "${WEBROOT}/assets/kilnmark" "${WEBROOT}/assets/kilnmark/recipes" "${WEBROOT}/classes" "${WEBROOT}/glazes" "${WEBROOT}/journal" "${WEBROOT}/pieces"
+cat > "${WEBROOT}/404.html" <<'EOF_404_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found — Kilnmark</title>
+<meta name="description" content="Page not found.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<h1>This page cracked in the kiln.</h1><p class="lede">The page you asked for is not here. Try the <a href="/glazes.html">glaze library</a> or the <a href="/index.html">studio home page</a>.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_404_HTML
+cat > "${WEBROOT}/assets/kilnmark/favicon.svg" <<'EOF_ASSETS_KILNMARK_FAVICON_SVG'
+<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg>
+EOF_ASSETS_KILNMARK_FAVICON_SVG
+cat > "${WEBROOT}/assets/kilnmark/recipes/copper-fog.csv" <<'EOF_ASSETS_KILNMARK_RECIPES_COPPER_FOG_CSV'
+# Kilnmark glaze library — Copper Fog
+# cone 10 reduction, satin
+material,percent,role
+Custer feldspar,40,base
+Silica,25,base
+Whiting,15,base
+Gerstley borate,10,base
+EPK kaolin,10,base
+Copper carbonate,0.5,addition
+Tin oxide,1,addition
+EOF_ASSETS_KILNMARK_RECIPES_COPPER_FOG_CSV
+cat > "${WEBROOT}/assets/kilnmark/recipes/ember-shino.csv" <<'EOF_ASSETS_KILNMARK_RECIPES_EMBER_SHINO_CSV'
+# Kilnmark glaze library — Ember Shino
+# cone 10 reduction, satin
+material,percent,role
+Nepheline syenite,45,base
+Spodumene,15,base
+Soda ash,5,base
+EPK kaolin,15,base
+Ball clay,15,base
+Silica,5,base
+EOF_ASSETS_KILNMARK_RECIPES_EMBER_SHINO_CSV
+cat > "${WEBROOT}/assets/kilnmark/recipes/graphite-satin.csv" <<'EOF_ASSETS_KILNMARK_RECIPES_GRAPHITE_SATIN_CSV'
+# Kilnmark glaze library — Graphite Satin
+# cone 6 oxidation, satin
+material,percent,role
+Custer feldspar,30,base
+Silica,25,base
+Whiting,15,base
+Talc,10,base
+EPK kaolin,20,base
+Red iron oxide,4,addition
+Cobalt carbonate,1,addition
+Manganese dioxide,2,addition
+Chrome oxide,1,addition
+EOF_ASSETS_KILNMARK_RECIPES_GRAPHITE_SATIN_CSV
+cat > "${WEBROOT}/assets/kilnmark/recipes/harbour-celadon.csv" <<'EOF_ASSETS_KILNMARK_RECIPES_HARBOUR_CELADON_CSV'
+# Kilnmark glaze library — Harbour Celadon
+# cone 10 reduction, glossy
+material,percent,role
+Custer feldspar,25,base
+Silica,30,base
+Whiting,20,base
+EPK kaolin,25,base
+Red iron oxide,1,addition
+EOF_ASSETS_KILNMARK_RECIPES_HARBOUR_CELADON_CSV
+cat > "${WEBROOT}/assets/kilnmark/recipes/moss-crawl.csv" <<'EOF_ASSETS_KILNMARK_RECIPES_MOSS_CRAWL_CSV'
+# Kilnmark glaze library — Moss Crawl
+# cone 6 oxidation, textured
+material,percent,role
+Nepheline syenite,30,base
+Magnesium carbonate,30,base
+EPK kaolin,20,base
+Silica,20,base
+Chrome oxide,1,addition
+EOF_ASSETS_KILNMARK_RECIPES_MOSS_CRAWL_CSV
+cat > "${WEBROOT}/assets/kilnmark/recipes/oat-matte.csv" <<'EOF_ASSETS_KILNMARK_RECIPES_OAT_MATTE_CSV'
+# Kilnmark glaze library — Oat Matte
+# cone 6 oxidation, matte
+material,percent,role
+Nepheline syenite,20,base
+Wollastonite,18,base
+Talc,12,base
+EPK kaolin,20,base
+Silica,20,base
+Frit 3134,10,base
+Rutile,4,addition
+Red iron oxide,1,addition
+EOF_ASSETS_KILNMARK_RECIPES_OAT_MATTE_CSV
+cat > "${WEBROOT}/assets/kilnmark/recipes/rust-shore.csv" <<'EOF_ASSETS_KILNMARK_RECIPES_RUST_SHORE_CSV'
+# Kilnmark glaze library — Rust Shore
+# cone 6 oxidation, satin
+material,percent,role
+Custer feldspar,35,base
+Silica,25,base
+Whiting,15,base
+Talc,5,base
+EPK kaolin,20,base
+Red iron oxide,9,addition
+EOF_ASSETS_KILNMARK_RECIPES_RUST_SHORE_CSV
+cat > "${WEBROOT}/assets/kilnmark/recipes/salt-path-clear.csv" <<'EOF_ASSETS_KILNMARK_RECIPES_SALT_PATH_CLEAR_CSV'
+# Kilnmark glaze library — Salt Path Clear
+# cone 6 oxidation, glossy
+material,percent,role
+Frit 3134,25,base
+Custer feldspar,20,base
+Silica,30,base
+Wollastonite,10,base
+EPK kaolin,15,base
+EOF_ASSETS_KILNMARK_RECIPES_SALT_PATH_CLEAR_CSV
+cat > "${WEBROOT}/assets/kilnmark/recipes/sea-glass.csv" <<'EOF_ASSETS_KILNMARK_RECIPES_SEA_GLASS_CSV'
+# Kilnmark glaze library — Sea Glass
+# cone 6 oxidation, glossy
+material,percent,role
+Frit 3134,25,base
+Custer feldspar,25,base
+Silica,25,base
+Wollastonite,10,base
+EPK kaolin,15,base
+Copper carbonate,1.5,addition
+EOF_ASSETS_KILNMARK_RECIPES_SEA_GLASS_CSV
+cat > "${WEBROOT}/assets/kilnmark/recipes/snowline-white.csv" <<'EOF_ASSETS_KILNMARK_RECIPES_SNOWLINE_WHITE_CSV'
+# Kilnmark glaze library — Snowline White
+# cone 6 oxidation, glossy
+material,percent,role
+Frit 3134,18,base
+Nepheline syenite,22,base
+Silica,30,base
+Wollastonite,10,base
+EPK kaolin,20,base
+Zircopax,10,addition
+EOF_ASSETS_KILNMARK_RECIPES_SNOWLINE_WHITE_CSV
+cat > "${WEBROOT}/assets/kilnmark/recipes/tenmoku-field.csv" <<'EOF_ASSETS_KILNMARK_RECIPES_TENMOKU_FIELD_CSV'
+# Kilnmark glaze library — Tenmoku Field
+# cone 10 reduction, glossy
+material,percent,role
+Custer feldspar,40,base
+Silica,30,base
+Whiting,15,base
+EPK kaolin,10,base
+Talc,5,base
+Red iron oxide,10,addition
+EOF_ASSETS_KILNMARK_RECIPES_TENMOKU_FIELD_CSV
+cat > "${WEBROOT}/assets/kilnmark/recipes/tidal-blue.csv" <<'EOF_ASSETS_KILNMARK_RECIPES_TIDAL_BLUE_CSV'
+# Kilnmark glaze library — Tidal Blue
+# cone 6 oxidation, glossy
+material,percent,role
+Frit 3134,20,base
+Custer feldspar,20,base
+Silica,20,base
+Wollastonite,15,base
+EPK kaolin,15,base
+Talc,10,base
+Cobalt carbonate,1,addition
+Rutile,5,addition
+EOF_ASSETS_KILNMARK_RECIPES_TIDAL_BLUE_CSV
+cat > "${WEBROOT}/assets/kilnmark/studio.css" <<'EOF_ASSETS_KILNMARK_STUDIO_CSS'
+:root{--paper:#f6f1e7;--ink:#2b2420;--muted:#6f625a;--clay:#b5653a;--line:#e2d8c8;--card:#fffaf2}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+a{color:var(--clay)}a:hover{color:var(--ink)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px}
+.top{border-bottom:1px solid var(--line);background:var(--card)}
+.top .in{max-width:1080px;margin:0 auto;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:22px;letter-spacing:.04em}
+.mark svg{width:34px;height:34px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.top nav a{color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.top nav a[aria-current=page]{color:var(--ink);border-color:var(--clay)}
+main{max-width:1080px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 16px;font-weight:normal}
+h2{font-size:26px;font-weight:normal;margin:40px 0 12px}h3{font-size:19px;margin:22px 0 6px}
+.kicker{font:13px/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--clay);margin:0 0 10px}
+.lede{font-size:20px;color:var(--muted);max-width:640px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:20px 0 10px}
+.hero svg{width:100%;height:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px}
+.card h3{margin-top:10px}.card p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.swatch{display:block;width:100%;height:auto;border-radius:2px}
+.meta{font:13px/1.5 system-ui,sans-serif;color:var(--muted)}
+.pill{display:inline-block;font:12px/1 system-ui,sans-serif;border:1px solid var(--line);border-radius:20px;padding:5px 9px;margin:0 6px 6px 0;background:#fff}
+table{border-collapse:collapse;width:100%;font:15px/1.5 system-ui,sans-serif;background:var(--card)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}th{font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;font:14px system-ui,sans-serif}
+select,input{font:15px system-ui,sans-serif;padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:#fff}
+.calc{background:var(--card);border:1px solid var(--line);padding:20px;border-radius:4px}
+.calc output{display:block;font:22px/1.4 system-ui,sans-serif;margin-top:12px}
+.note{border-left:3px solid var(--clay);padding:4px 16px;margin:18px 0;color:var(--muted)}
+.foot{border-top:1px solid var(--line);font:14px/1.6 system-ui,sans-serif;color:var(--muted)}
+.foot .in{max-width:1080px;margin:0 auto;padding:24px 20px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}
+.foot a{color:var(--muted)}
+.crumbs{font:14px system-ui,sans-serif;color:var(--muted);margin-bottom:14px}
+.sold{color:#8a2d2d}
+@media (max-width:760px){.hero,.two{grid-template-columns:1fr}body{font-size:16px}}
+EOF_ASSETS_KILNMARK_STUDIO_CSS
+cat > "${WEBROOT}/assets/kilnmark/studio.js" <<'EOF_ASSETS_KILNMARK_STUDIO_JS'
+(function(){
+  var f=document.querySelector('[data-glaze-filter]');
+  if(f){var cards=[].slice.call(document.querySelectorAll('[data-cone]'));
+    function run(){var c=f.querySelector('[name=cone]').value,s=f.querySelector('[name=surface]').value,n=0;
+      cards.forEach(function(el){var ok=(!c||el.dataset.cone===c)&&(!s||el.dataset.surface===s);el.hidden=!ok;if(ok)n++});
+      f.querySelector('output').textContent=n+' of '+cards.length+' glazes';}
+    f.addEventListener('change',run);run();}
+  var k=document.querySelector('[data-firing-calc]');
+  if(k){function calc(){var t=+k.querySelector('[name=cone]').value,start=+k.querySelector('[name=start]').value||20,
+      fast=+k.querySelector('[name=fast]').value||150,slow=+k.querySelector('[name=slow]').value||60,
+      hold=+k.querySelector('[name=hold]').value||0,mid=Math.min(t,Math.max(start,t-100));
+      var h=(mid-start)/fast+(t-mid)/slow+hold/60;
+      k.querySelector('output').textContent='Peak '+t+' °C · about '+h.toFixed(1)+' h to peak';}
+    k.addEventListener('input',calc);calc();}
+})();
+EOF_ASSETS_KILNMARK_STUDIO_JS
+cat > "${WEBROOT}/care.html" <<'EOF_CARE_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caring for pottery — Kilnmark</title>
+<meta name="description" content="How to wash, use and store handmade pottery.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="kicker">Care</p><h1>Look after your pots.</h1>
+<h2>Every day</h2><ul><li>Glossy and satin glazes are dishwasher safe; matte glazes keep their surface longer when washed by hand.</li><li>Avoid sudden temperature changes: no cold pots into a hot oven.</li><li>Unglazed feet can scratch tables; a felt pad or a rub with fine wet sandpaper fixes it.</li></ul>
+<h2>Stains and marks</h2><p>Cutlery marks on matte glazes come off with a non-scratch cream cleaner. Tea stains in crazed glazes lift with a soak in diluted bicarbonate of soda.</p>
+<h2>Planters</h2><p>Moss Crawl planters are frost resistant but should be emptied before a hard freeze.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_CARE_HTML
+cat > "${WEBROOT}/classes.html" <<'EOF_CLASSES_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classes — Kilnmark</title>
+<meta name="description" content="Wheel, handbuilding, glaze chemistry and kiln classes in small groups.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html" aria-current="page">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="kicker">Classes</p><h1>Learn on the wheel, at the table and at the kiln.</h1>
+<p class="lede">Small groups of eight, all materials and two firings included. Terms start in January, April and September.</p>
+<table><thead><tr><th>Class</th><th>When</th><th>Length</th><th class=n>Fee</th></tr></thead><tbody><tr><td><a href="/classes/wheel-foundations.html">Wheel foundations</a></td><td>Tuesdays 18:30–21:00</td><td>8 weeks</td><td class=n>€320</td></tr><tr><td><a href="/classes/handbuilding-forms.html">Handbuilding forms</a></td><td>Saturdays 10:00–13:00</td><td>6 weeks</td><td class=n>€240</td></tr><tr><td><a href="/classes/glaze-chemistry.html">Glaze chemistry for makers</a></td><td>Thursdays 19:00–21:00</td><td>5 weeks</td><td class=n>€260</td></tr><tr><td><a href="/classes/kiln-loading.html">Kiln loading &amp; firing</a></td><td>One Sunday, 10:00–16:00</td><td>1 day</td><td class=n>€95</td></tr></tbody></table>
+<h2>Booking</h2><p>Places are booked at the studio desk during <a href="/visit.html">opening hours</a>. We keep a waiting list for every class and call in order.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_CLASSES_HTML
+cat > "${WEBROOT}/classes/glaze-chemistry.html" <<'EOF_CLASSES_GLAZE_CHEMISTRY_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glaze chemistry for makers — Kilnmark</title>
+<meta name="description" content="Glaze chemistry for makers: Read a recipe, understand fluxes and silica, and run your own line blend test.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html" aria-current="page">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/classes.html">Classes</a> / Glaze chemistry for makers</p><p class="kicker">Thursdays 19:00–21:00 · 5 weeks</p><h1>Glaze chemistry for makers</h1>
+<p class="lede">Read a recipe, understand fluxes and silica, and run your own line blend test.</p><p><span class="pill">€260</span><span class="pill">Max 8 people</span><span class="pill">Materials included</span></p>
+<h2>Plan</h2><ol><li>Materials and what they do</li><li>Unity formula without fear</li><li>Line blends and triaxials</li><li>Colourants and opacifiers</li><li>Reading your test tiles</li></ol><h2>What to bring</h2><p>Clothes you do not mind getting muddy, short nails and a towel. Aprons and tools are provided.</p>
+<p class="note">Missed a session? Come to open studio on Friday afternoon to catch up with a tutor.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_CLASSES_GLAZE_CHEMISTRY_HTML
+cat > "${WEBROOT}/classes/handbuilding-forms.html" <<'EOF_CLASSES_HANDBUILDING_FORMS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handbuilding forms — Kilnmark</title>
+<meta name="description" content="Handbuilding forms: Pinch, coil and slab techniques for vessels, tiles and small sculpture.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html" aria-current="page">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/classes.html">Classes</a> / Handbuilding forms</p><p class="kicker">Saturdays 10:00–13:00 · 6 weeks</p><h1>Handbuilding forms</h1>
+<p class="lede">Pinch, coil and slab techniques for vessels, tiles and small sculpture.</p><p><span class="pill">€240</span><span class="pill">Max 8 people</span><span class="pill">Materials included</span></p>
+<h2>Plan</h2><ol><li>Pinch pots and surface texture</li><li>Coil building a tall form</li><li>Slab plates with templates</li><li>Joining and repair</li><li>Glazing and wax resist</li><li>Kiln opening</li></ol><h2>What to bring</h2><p>Clothes you do not mind getting muddy, short nails and a towel. Aprons and tools are provided.</p>
+<p class="note">Missed a session? Come to open studio on Friday afternoon to catch up with a tutor.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_CLASSES_HANDBUILDING_FORMS_HTML
+cat > "${WEBROOT}/classes/kiln-loading.html" <<'EOF_CLASSES_KILN_LOADING_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln loading &amp; firing — Kilnmark</title>
+<meta name="description" content="Kiln loading &amp; firing: Load, program and unload our electric kilns; required before booking independent firing.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html" aria-current="page">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/classes.html">Classes</a> / Kiln loading &amp; firing</p><p class="kicker">One Sunday, 10:00–16:00 · 1 day</p><h1>Kiln loading &amp; firing</h1>
+<p class="lede">Load, program and unload our electric kilns; required before booking independent firing.</p><p><span class="pill">€95</span><span class="pill">Max 8 people</span><span class="pill">Materials included</span></p>
+<h2>Plan</h2><ol><li>Shelf layout and posts</li><li>Witness cones</li><li>Programming a schedule</li><li>Safety and unloading</li></ol><h2>What to bring</h2><p>Clothes you do not mind getting muddy, short nails and a towel. Aprons and tools are provided.</p>
+<p class="note">Missed a session? Come to open studio on Friday afternoon to catch up with a tutor.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_CLASSES_KILN_LOADING_HTML
+cat > "${WEBROOT}/classes/wheel-foundations.html" <<'EOF_CLASSES_WHEEL_FOUNDATIONS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wheel foundations — Kilnmark</title>
+<meta name="description" content="Wheel foundations: Centering, opening, pulling walls and trimming. You leave with six finished pieces glazed from the library.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html" aria-current="page">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/classes.html">Classes</a> / Wheel foundations</p><p class="kicker">Tuesdays 18:30–21:00 · 8 weeks</p><h1>Wheel foundations</h1>
+<p class="lede">Centering, opening, pulling walls and trimming. You leave with six finished pieces glazed from the library.</p><p><span class="pill">€320</span><span class="pill">Max 8 people</span><span class="pill">Materials included</span></p>
+<h2>Plan</h2><ol><li>Week 1–2: wedging and centering</li><li>Week 3–4: cylinders and bowls</li><li>Week 5: trimming feet</li><li>Week 6: handles and spouts</li><li>Week 7: glazing from the library</li><li>Week 8: kiln opening and critique</li></ol><h2>What to bring</h2><p>Clothes you do not mind getting muddy, short nails and a towel. Aprons and tools are provided.</p>
+<p class="note">Missed a session? Come to open studio on Friday afternoon to catch up with a tutor.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_CLASSES_WHEEL_FOUNDATIONS_HTML
+cat > "${WEBROOT}/faq.html" <<'EOF_FAQ_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions — Kilnmark</title>
+<meta name="description" content="Answers about glazes, firing, classes and the studio.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="kicker">FAQ</p><h1>Questions we hear at the desk.</h1><h3>Are the glazes food safe?</h3><p>Glazes marked as liners have been tested for leaching on our clays. Copper and manganese glazes are for outsides and decoration only; each recipe page says so.</p><h3>Can I use the recipes commercially?</h3><p>Yes. The library is free to use. A mention is appreciated but not required.</p><h3>Do you fire work made elsewhere?</h3><p>Yes, if the clay and glaze are rated for the cone. Bring the clay bag label so we can check.</p><h3>Why did my glaze crawl?</h3><p>Usually too thick, dusty bisque or glaze applied over a greasy fingerprint. See the thickness bands on each library tile.</p><h3>Can children join classes?</h3><p>Our classes are for 16+. We run family handbuilding days in school holidays.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_FAQ_HTML
+cat > "${WEBROOT}/firing.html" <<'EOF_FIRING_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firing schedules — Kilnmark</title>
+<meta name="description" content="Bisque, cone 6 slow cool and cone 10 reduction schedules with a time-to-peak calculator.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html" aria-current="page">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="kicker">Firing</p><h1>Schedules we actually use.</h1>
+<p class="lede">Our electric kilns run three programs every week. The gas kiln fires cone 10 reduction once a month.</p>
+<h2>Bisque, cone 04</h2><table><thead><tr><th>Segment</th><th class=n>Rate</th><th class=n>To</th><th class=n>Hold</th></tr></thead><tbody>
+<tr><td>Candle</td><td class=n>50 °C/h</td><td class=n>120 °C</td><td class=n>2 h</td></tr><tr><td>Water smoking</td><td class=n>80 °C/h</td><td class=n>600 °C</td><td class=n>—</td></tr>
+<tr><td>Carbon burnout</td><td class=n>150 °C/h</td><td class=n>1000 °C</td><td class=n>—</td></tr><tr><td>Finish</td><td class=n>60 °C/h</td><td class=n>1060 °C</td><td class=n>10 min</td></tr></tbody></table>
+<h2>Glaze, cone 6 with slow cool</h2><table><thead><tr><th>Segment</th><th class=n>Rate</th><th class=n>To</th><th class=n>Hold</th></tr></thead><tbody>
+<tr><td>Warm up</td><td class=n>150 °C/h</td><td class=n>1100 °C</td><td class=n>—</td></tr><tr><td>Finish</td><td class=n>60 °C/h</td><td class=n>1222 °C</td><td class=n>15 min</td></tr>
+<tr><td>Drop</td><td class=n>full</td><td class=n>1100 °C</td><td class=n>—</td></tr><tr><td>Slow cool</td><td class=n>60 °C/h</td><td class=n>760 °C</td><td class=n>—</td></tr></tbody></table>
+<p class="note">Matte and crystalline glazes (<a href="/glazes/oat-matte.html">Oat Matte</a>, <a href="/glazes/rust-shore.html">Rust Shore</a>) depend on the slow cool.</p>
+<h2>Gas, cone 10 reduction</h2><p>Body reduction at cone 012 for 30 minutes, then light reduction to cone 10 down. Witness cones on every shelf. Shinos are placed at the top and back where the flame passes first.</p>
+<h2>Time to peak</h2><form class="calc" data-firing-calc><div class="filters"><label>Target <select name="cone"><option value="999">Cone 06 · 999 °C</option><option value="1046">Cone 05 · 1046 °C</option><option value="1060">Cone 04 · 1060 °C</option><option value="1101">Cone 03 · 1101 °C</option><option value="1120">Cone 02 · 1120 °C</option><option value="1137">Cone 01 · 1137 °C</option><option value="1154">Cone 1 · 1154 °C</option><option value="1162">Cone 2 · 1162 °C</option><option value="1168">Cone 3 · 1168 °C</option><option value="1186">Cone 4 · 1186 °C</option><option value="1196">Cone 5 · 1196 °C</option><option value="1222" selected>Cone 6 · 1222 °C</option><option value="1240">Cone 7 · 1240 °C</option><option value="1263">Cone 8 · 1263 °C</option><option value="1280">Cone 9 · 1280 °C</option><option value="1305">Cone 10 · 1305 °C</option></select></label>
+<label>Start °C <input name="start" type="number" value="20" min="0" max="900"></label><label>Fast rate <input name="fast" type="number" value="150" min="10" max="600"></label>
+<label>Final rate <input name="slow" type="number" value="60" min="10" max="300"></label><label>Hold, min <input name="hold" type="number" value="15" min="0" max="240"></label></div><output></output>
+<p class="meta">The last 100 °C are counted at the final rate. Cooling is not included.</p></form>
+<h2>Cone chart</h2><p class="meta">Approximate temperatures for self-supporting cones at 60 °C/h in the final hour.</p><table><tbody><tr><td>Cone 06</td><td class=n>999 °C</td></tr><tr><td>Cone 05</td><td class=n>1046 °C</td></tr><tr><td>Cone 04</td><td class=n>1060 °C</td></tr><tr><td>Cone 03</td><td class=n>1101 °C</td></tr><tr><td>Cone 02</td><td class=n>1120 °C</td></tr><tr><td>Cone 01</td><td class=n>1137 °C</td></tr><tr><td>Cone 1</td><td class=n>1154 °C</td></tr><tr><td>Cone 2</td><td class=n>1162 °C</td></tr><tr><td>Cone 3</td><td class=n>1168 °C</td></tr><tr><td>Cone 4</td><td class=n>1186 °C</td></tr><tr><td>Cone 5</td><td class=n>1196 °C</td></tr><tr><td>Cone 6</td><td class=n>1222 °C</td></tr><tr><td>Cone 7</td><td class=n>1240 °C</td></tr><tr><td>Cone 8</td><td class=n>1263 °C</td></tr><tr><td>Cone 9</td><td class=n>1280 °C</td></tr><tr><td>Cone 10</td><td class=n>1305 °C</td></tr></tbody></table>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_FIRING_HTML
+cat > "${WEBROOT}/glazes.html" <<'EOF_GLAZES_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glaze library — Kilnmark</title>
+<meta name="description" content="Twelve tested cone 6 and cone 10 glaze recipes with downloadable CSV files.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html" aria-current="page">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="kicker">Open glaze library</p><h1>Every glaze we fire, with the recipe.</h1>
+<p class="lede">Twelve glazes tested on our studio clays, each fired in three thicknesses. Recipes are free to use; download the CSV and scale it to your batch.</p>
+<form class="filters" data-glaze-filter><label>Cone <select name="cone"><option value="">Any</option><option value="6">Cone 6</option><option value="10">Cone 10</option></select></label>
+<label>Surface <select name="surface"><option value="">Any</option><option>Glossy</option><option>Matte</option><option>Satin</option><option>Textured</option></select></label><output></output></form>
+<div class="grid"><article class="card" data-cone="10" data-surface="Glossy"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Harbour Celadon"><defs><linearGradient id="g-harbour-celadon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9cfb4"/><stop offset="1" stop-color="#7f9d84"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-harbour-celadon)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-harbour-celadon)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-harbour-celadon)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 10 · 1/2/3 coats</text></svg><h3><a href="/glazes/harbour-celadon.html">Harbour Celadon</a></h3><p class="meta">Cone 10 · Reduction · Glossy</p><p>A pale sea-green that pools darker in carved lines and thins to grey on edges.</p></article><article class="card" data-cone="6" data-surface="Matte"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Oat Matte"><defs><linearGradient id="g-oat-matte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c9a8"/><stop offset="1" stop-color="#b29a70"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-oat-matte)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-oat-matte)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-oat-matte)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg><h3><a href="/glazes/oat-matte.html">Oat Matte</a></h3><p class="meta">Cone 6 · Oxidation · Matte</p><p>A soft oatmeal matte with rutile speckle that breaks warm over texture.</p></article><article class="card" data-cone="10" data-surface="Satin"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Ember Shino"><defs><linearGradient id="g-ember-shino" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a36d"/><stop offset="1" stop-color="#b5653a"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-ember-shino)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-ember-shino)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-ember-shino)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 10 · 1/2/3 coats</text></svg><h3><a href="/glazes/ember-shino.html">Ember Shino</a></h3><p class="meta">Cone 10 · Reduction · Satin</p><p>A carbon-trap shino that runs from white to ember orange depending on where the flame touched it.</p></article><article class="card" data-cone="6" data-surface="Glossy"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Tidal Blue"><defs><linearGradient id="g-tidal-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7fb0"/><stop offset="1" stop-color="#1f3f66"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-tidal-blue)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-tidal-blue)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-tidal-blue)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg><h3><a href="/glazes/tidal-blue.html">Tidal Blue</a></h3><p class="meta">Cone 6 · Oxidation · Glossy</p><p>Variegated blue with streaks of milky rutile; our most requested glaze in classes.</p></article><article class="card" data-cone="6" data-surface="Satin"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Graphite Satin"><defs><linearGradient id="g-graphite-satin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4a48"/><stop offset="1" stop-color="#232221"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-graphite-satin)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-graphite-satin)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-graphite-satin)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg><h3><a href="/glazes/graphite-satin.html">Graphite Satin</a></h3><p class="meta">Cone 6 · Oxidation · Satin</p><p>A deep charcoal satin that reads black in daylight and brown at the rim.</p></article><article class="card" data-cone="6" data-surface="Glossy"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Snowline White"><defs><linearGradient id="g-snowline-white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1ea"/><stop offset="1" stop-color="#d8d3c7"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-snowline-white)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-snowline-white)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-snowline-white)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg><h3><a href="/glazes/snowline-white.html">Snowline White</a></h3><p class="meta">Cone 6 · Oxidation · Glossy</p><p>Our liner glaze: a stable, glossy white that does not craze on the studio stoneware.</p></article><article class="card" data-cone="6" data-surface="Textured"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Moss Crawl"><defs><linearGradient id="g-moss-crawl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8aa067"/><stop offset="1" stop-color="#4e6338"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-moss-crawl)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-moss-crawl)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-moss-crawl)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg><h3><a href="/glazes/moss-crawl.html">Moss Crawl</a></h3><p class="meta">Cone 6 · Oxidation · Textured</p><p>A lichen-like crawl glaze for sculpture and planters; not for surfaces that touch food.</p></article><article class="card" data-cone="10" data-surface="Glossy"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Tenmoku Field"><defs><linearGradient id="g-tenmoku-field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3420"/><stop offset="1" stop-color="#1e120c"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-tenmoku-field)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-tenmoku-field)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-tenmoku-field)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 10 · 1/2/3 coats</text></svg><h3><a href="/glazes/tenmoku-field.html">Tenmoku Field</a></h3><p class="meta">Cone 10 · Reduction · Glossy</p><p>Classic glossy tenmoku: black where thick, rust where it breaks on rims and throwing lines.</p></article><article class="card" data-cone="10" data-surface="Satin"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Copper Fog"><defs><linearGradient id="g-copper-fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b2434b"/><stop offset="1" stop-color="#6e2129"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-copper-fog)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-copper-fog)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-copper-fog)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 10 · 1/2/3 coats</text></svg><h3><a href="/glazes/copper-fog.html">Copper Fog</a></h3><p class="meta">Cone 10 · Reduction · Satin</p><p>A copper red with a soft satin skin; it flashes to clear where reduction was light.</p></article><article class="card" data-cone="6" data-surface="Satin"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Rust Shore"><defs><linearGradient id="g-rust-shore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a45a2f"/><stop offset="1" stop-color="#6b3418"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-rust-shore)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-rust-shore)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-rust-shore)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg><h3><a href="/glazes/rust-shore.html">Rust Shore</a></h3><p class="meta">Cone 6 · Oxidation · Satin</p><p>An iron-saturate satin that grows rust crystals on a slow cool.</p></article><article class="card" data-cone="6" data-surface="Glossy"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Sea Glass"><defs><linearGradient id="g-sea-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3c7"/><stop offset="1" stop-color="#5aa595"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-sea-glass)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-sea-glass)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-sea-glass)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg><h3><a href="/glazes/sea-glass.html">Sea Glass</a></h3><p class="meta">Cone 6 · Oxidation · Glossy</p><p>A translucent aqua that pools like old bottle glass in the bottom of a bowl.</p></article><article class="card" data-cone="6" data-surface="Glossy"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Salt Path Clear"><defs><linearGradient id="g-salt-path-clear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0ec"/><stop offset="1" stop-color="#cdd3cc"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-salt-path-clear)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-salt-path-clear)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-salt-path-clear)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg><h3><a href="/glazes/salt-path-clear.html">Salt Path Clear</a></h3><p class="meta">Cone 6 · Oxidation · Glossy</p><p>A durable clear for underglaze work and liners; tested on every studio clay body.</p></article></div>
+<h2>How to read a tile</h2><p>The top band is one dip, the middle two, the bottom three. Tiles are fired upright, so runny glazes show their movement. Ask at the studio desk to hold the real tile before you commit a batch.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_GLAZES_HTML
+cat > "${WEBROOT}/glazes/copper-fog.html" <<'EOF_GLAZES_COPPER_FOG_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copper Fog — Kilnmark</title>
+<meta name="description" content="Copper Fog: cone 10 reduction glaze recipe and notes.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html" aria-current="page">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/glazes.html">Glaze library</a> / Copper Fog</p>
+<div class="two"><div><p class="kicker">Cone 10 · Reduction</p><h1>Copper Fog</h1><p class="lede">A copper red with a soft satin skin; it flashes to clear where reduction was light.</p>
+<p><span class="pill">Satin</span><span class="pill">Cone 10</span><span class="pill">Reduction</span></p>
+<p><a href="/assets/kilnmark/recipes/copper-fog.csv" download>Download recipe (CSV)</a></p></div><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Copper Fog"><defs><linearGradient id="g-copper-fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b2434b"/><stop offset="1" stop-color="#6e2129"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-copper-fog)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-copper-fog)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-copper-fog)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 10 · 1/2/3 coats</text></svg></div></div>
+<h2>Recipe</h2><table><thead><tr><th>Material</th><th class=n>%</th><th class=n>5 kg batch</th></tr></thead><tbody><tr><td>Custer feldspar</td><td class=n>40</td><td class=n>2000 g</td></tr><tr><td>Silica</td><td class=n>25</td><td class=n>1250 g</td></tr><tr><td>Whiting</td><td class=n>15</td><td class=n>750 g</td></tr><tr><td>Gerstley borate</td><td class=n>10</td><td class=n>500 g</td></tr><tr><td>EPK kaolin</td><td class=n>10</td><td class=n>500 g</td></tr><tr><th>Base total</th><th class=n>100</th><th class=n>5000 g</th></tr><tr><td>+ Copper carbonate</td><td class=n>0.5</td><td class=n>25 g</td></tr><tr><td>+ Tin oxide</td><td class=n>1</td><td class=n>50 g</td></tr></tbody></table>
+<h2>Studio notes</h2><ul><li>Copper reds are moody. Expect one in five pieces to come out clear or liver-coloured.</li><li>Keep it away from the burner ports; direct flame bleaches it.</li><li>Re-firing a pale piece in reduction often rescues it.</li></ul>
+
+<p class="note">Firing: see the <a href="/firing.html">cone 10 schedule</a>. Additions are on top of the 100% base.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_GLAZES_COPPER_FOG_HTML
+cat > "${WEBROOT}/glazes/ember-shino.html" <<'EOF_GLAZES_EMBER_SHINO_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Shino — Kilnmark</title>
+<meta name="description" content="Ember Shino: cone 10 reduction glaze recipe and notes.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html" aria-current="page">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/glazes.html">Glaze library</a> / Ember Shino</p>
+<div class="two"><div><p class="kicker">Cone 10 · Reduction</p><h1>Ember Shino</h1><p class="lede">A carbon-trap shino that runs from white to ember orange depending on where the flame touched it.</p>
+<p><span class="pill">Satin</span><span class="pill">Cone 10</span><span class="pill">Reduction</span></p>
+<p><a href="/assets/kilnmark/recipes/ember-shino.csv" download>Download recipe (CSV)</a></p></div><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Ember Shino"><defs><linearGradient id="g-ember-shino" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a36d"/><stop offset="1" stop-color="#b5653a"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-ember-shino)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-ember-shino)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-ember-shino)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 10 · 1/2/3 coats</text></svg></div></div>
+<h2>Recipe</h2><table><thead><tr><th>Material</th><th class=n>%</th><th class=n>5 kg batch</th></tr></thead><tbody><tr><td>Nepheline syenite</td><td class=n>45</td><td class=n>2250 g</td></tr><tr><td>Spodumene</td><td class=n>15</td><td class=n>750 g</td></tr><tr><td>Soda ash</td><td class=n>5</td><td class=n>250 g</td></tr><tr><td>EPK kaolin</td><td class=n>15</td><td class=n>750 g</td></tr><tr><td>Ball clay</td><td class=n>15</td><td class=n>750 g</td></tr><tr><td>Silica</td><td class=n>5</td><td class=n>250 g</td></tr><tr><th>Base total</th><th class=n>100</th><th class=n>5000 g</th></tr></tbody></table>
+<h2>Studio notes</h2><ul><li>Mix with warm water; the soda ash makes the slurry thicken if it sits overnight.</li><li>Start body reduction early, around cone 012, so carbon is trapped before the glaze seals.</li><li>Every piece comes out different, which is the point.</li></ul>
+<h2>Layers well with</h2><ul><li><a href="/glazes/tenmoku-field.html">Tenmoku Field</a> — Classic glossy tenmoku: black where thick, rust where it breaks on rims and throwing lines.</li></ul>
+<p class="note">Firing: see the <a href="/firing.html">cone 10 schedule</a>. Additions are on top of the 100% base.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_GLAZES_EMBER_SHINO_HTML
+cat > "${WEBROOT}/glazes/graphite-satin.html" <<'EOF_GLAZES_GRAPHITE_SATIN_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphite Satin — Kilnmark</title>
+<meta name="description" content="Graphite Satin: cone 6 oxidation glaze recipe and notes.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html" aria-current="page">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/glazes.html">Glaze library</a> / Graphite Satin</p>
+<div class="two"><div><p class="kicker">Cone 6 · Oxidation</p><h1>Graphite Satin</h1><p class="lede">A deep charcoal satin that reads black in daylight and brown at the rim.</p>
+<p><span class="pill">Satin</span><span class="pill">Cone 6</span><span class="pill">Oxidation</span></p>
+<p><a href="/assets/kilnmark/recipes/graphite-satin.csv" download>Download recipe (CSV)</a></p></div><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Graphite Satin"><defs><linearGradient id="g-graphite-satin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4a48"/><stop offset="1" stop-color="#232221"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-graphite-satin)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-graphite-satin)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-graphite-satin)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg></div></div>
+<h2>Recipe</h2><table><thead><tr><th>Material</th><th class=n>%</th><th class=n>5 kg batch</th></tr></thead><tbody><tr><td>Custer feldspar</td><td class=n>30</td><td class=n>1500 g</td></tr><tr><td>Silica</td><td class=n>25</td><td class=n>1250 g</td></tr><tr><td>Whiting</td><td class=n>15</td><td class=n>750 g</td></tr><tr><td>Talc</td><td class=n>10</td><td class=n>500 g</td></tr><tr><td>EPK kaolin</td><td class=n>20</td><td class=n>1000 g</td></tr><tr><th>Base total</th><th class=n>100</th><th class=n>5000 g</th></tr><tr><td>+ Red iron oxide</td><td class=n>4</td><td class=n>200 g</td></tr><tr><td>+ Cobalt carbonate</td><td class=n>1</td><td class=n>50 g</td></tr><tr><td>+ Manganese dioxide</td><td class=n>2</td><td class=n>100 g</td></tr><tr><td>+ Chrome oxide</td><td class=n>1</td><td class=n>50 g</td></tr></tbody></table>
+<h2>Studio notes</h2><ul><li>Wear a mask when mixing: it contains manganese and chrome.</li><li>Pairs well with a clear liner on the inside of functional ware.</li><li>Shows fingerprints if glazed by hand; use tongs.</li></ul>
+<h2>Layers well with</h2><ul><li><a href="/glazes/salt-path-clear.html">Salt Path Clear</a> — A durable clear for underglaze work and liners; tested on every studio clay body.</li></ul>
+<p class="note">Firing: see the <a href="/firing.html">cone 6 schedule</a>. Additions are on top of the 100% base.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_GLAZES_GRAPHITE_SATIN_HTML
+cat > "${WEBROOT}/glazes/harbour-celadon.html" <<'EOF_GLAZES_HARBOUR_CELADON_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Celadon — Kilnmark</title>
+<meta name="description" content="Harbour Celadon: cone 10 reduction glaze recipe and notes.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html" aria-current="page">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/glazes.html">Glaze library</a> / Harbour Celadon</p>
+<div class="two"><div><p class="kicker">Cone 10 · Reduction</p><h1>Harbour Celadon</h1><p class="lede">A pale sea-green that pools darker in carved lines and thins to grey on edges.</p>
+<p><span class="pill">Glossy</span><span class="pill">Cone 10</span><span class="pill">Reduction</span></p>
+<p><a href="/assets/kilnmark/recipes/harbour-celadon.csv" download>Download recipe (CSV)</a></p></div><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Harbour Celadon"><defs><linearGradient id="g-harbour-celadon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9cfb4"/><stop offset="1" stop-color="#7f9d84"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-harbour-celadon)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-harbour-celadon)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-harbour-celadon)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 10 · 1/2/3 coats</text></svg></div></div>
+<h2>Recipe</h2><table><thead><tr><th>Material</th><th class=n>%</th><th class=n>5 kg batch</th></tr></thead><tbody><tr><td>Custer feldspar</td><td class=n>25</td><td class=n>1250 g</td></tr><tr><td>Silica</td><td class=n>30</td><td class=n>1500 g</td></tr><tr><td>Whiting</td><td class=n>20</td><td class=n>1000 g</td></tr><tr><td>EPK kaolin</td><td class=n>25</td><td class=n>1250 g</td></tr><tr><th>Base total</th><th class=n>100</th><th class=n>5000 g</th></tr><tr><td>+ Red iron oxide</td><td class=n>1</td><td class=n>50 g</td></tr></tbody></table>
+<h2>Studio notes</h2><ul><li>Apply to a dry thickness of about 0.8 mm; thicker coats craze on our porcelain.</li><li>Reduce from cone 010 at a steady light reduction; heavy reduction turns it olive.</li><li>Looks its best over carved or stamped surfaces where it can pool.</li></ul>
+<h2>Layers well with</h2><ul><li><a href="/glazes/snowline-white.html">Snowline White</a> — Our liner glaze: a stable, glossy white that does not craze on the studio stoneware.</li><li><a href="/glazes/tenmoku-field.html">Tenmoku Field</a> — Classic glossy tenmoku: black where thick, rust where it breaks on rims and throwing lines.</li></ul>
+<p class="note">Firing: see the <a href="/firing.html">cone 10 schedule</a>. Additions are on top of the 100% base.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_GLAZES_HARBOUR_CELADON_HTML
+cat > "${WEBROOT}/glazes/moss-crawl.html" <<'EOF_GLAZES_MOSS_CRAWL_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss Crawl — Kilnmark</title>
+<meta name="description" content="Moss Crawl: cone 6 oxidation glaze recipe and notes.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html" aria-current="page">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/glazes.html">Glaze library</a> / Moss Crawl</p>
+<div class="two"><div><p class="kicker">Cone 6 · Oxidation</p><h1>Moss Crawl</h1><p class="lede">A lichen-like crawl glaze for sculpture and planters; not for surfaces that touch food.</p>
+<p><span class="pill">Textured</span><span class="pill">Cone 6</span><span class="pill">Oxidation</span></p>
+<p><a href="/assets/kilnmark/recipes/moss-crawl.csv" download>Download recipe (CSV)</a></p></div><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Moss Crawl"><defs><linearGradient id="g-moss-crawl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8aa067"/><stop offset="1" stop-color="#4e6338"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-moss-crawl)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-moss-crawl)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-moss-crawl)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg></div></div>
+<h2>Recipe</h2><table><thead><tr><th>Material</th><th class=n>%</th><th class=n>5 kg batch</th></tr></thead><tbody><tr><td>Nepheline syenite</td><td class=n>30</td><td class=n>1500 g</td></tr><tr><td>Magnesium carbonate</td><td class=n>30</td><td class=n>1500 g</td></tr><tr><td>EPK kaolin</td><td class=n>20</td><td class=n>1000 g</td></tr><tr><td>Silica</td><td class=n>20</td><td class=n>1000 g</td></tr><tr><th>Base total</th><th class=n>100</th><th class=n>5000 g</th></tr><tr><td>+ Chrome oxide</td><td class=n>1</td><td class=n>50 g</td></tr></tbody></table>
+<h2>Studio notes</h2><ul><li>Apply thickly and let it dry fully before firing; cracks in the raw coat become the pattern.</li><li>Handle the raw coat as little as possible; it flakes.</li><li>Fire on a cookie; beads can drop.</li></ul>
+
+<p class="note">Firing: see the <a href="/firing.html">cone 6 schedule</a>. Additions are on top of the 100% base.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_GLAZES_MOSS_CRAWL_HTML
+cat > "${WEBROOT}/glazes/oat-matte.html" <<'EOF_GLAZES_OAT_MATTE_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oat Matte — Kilnmark</title>
+<meta name="description" content="Oat Matte: cone 6 oxidation glaze recipe and notes.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html" aria-current="page">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/glazes.html">Glaze library</a> / Oat Matte</p>
+<div class="two"><div><p class="kicker">Cone 6 · Oxidation</p><h1>Oat Matte</h1><p class="lede">A soft oatmeal matte with rutile speckle that breaks warm over texture.</p>
+<p><span class="pill">Matte</span><span class="pill">Cone 6</span><span class="pill">Oxidation</span></p>
+<p><a href="/assets/kilnmark/recipes/oat-matte.csv" download>Download recipe (CSV)</a></p></div><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Oat Matte"><defs><linearGradient id="g-oat-matte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c9a8"/><stop offset="1" stop-color="#b29a70"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-oat-matte)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-oat-matte)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-oat-matte)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg></div></div>
+<h2>Recipe</h2><table><thead><tr><th>Material</th><th class=n>%</th><th class=n>5 kg batch</th></tr></thead><tbody><tr><td>Nepheline syenite</td><td class=n>20</td><td class=n>1000 g</td></tr><tr><td>Wollastonite</td><td class=n>18</td><td class=n>900 g</td></tr><tr><td>Talc</td><td class=n>12</td><td class=n>600 g</td></tr><tr><td>EPK kaolin</td><td class=n>20</td><td class=n>1000 g</td></tr><tr><td>Silica</td><td class=n>20</td><td class=n>1000 g</td></tr><tr><td>Frit 3134</td><td class=n>10</td><td class=n>500 g</td></tr><tr><th>Base total</th><th class=n>100</th><th class=n>5000 g</th></tr><tr><td>+ Rutile</td><td class=n>4</td><td class=n>200 g</td></tr><tr><td>+ Red iron oxide</td><td class=n>1</td><td class=n>50 g</td></tr></tbody></table>
+<h2>Studio notes</h2><ul><li>Our everyday outside glaze for mugs and bowls; it is food safe on the outside only.</li><li>Slow cooling (see the C6 slow-cool schedule) grows the matte crystals that give the surface its feel.</li><li>Fast cooling leaves it satin rather than matte.</li></ul>
+<h2>Layers well with</h2><ul><li><a href="/glazes/salt-path-clear.html">Salt Path Clear</a> — A durable clear for underglaze work and liners; tested on every studio clay body.</li><li><a href="/glazes/tidal-blue.html">Tidal Blue</a> — Variegated blue with streaks of milky rutile; our most requested glaze in classes.</li></ul>
+<p class="note">Firing: see the <a href="/firing.html">cone 6 schedule</a>. Additions are on top of the 100% base.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_GLAZES_OAT_MATTE_HTML
+cat > "${WEBROOT}/glazes/rust-shore.html" <<'EOF_GLAZES_RUST_SHORE_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust Shore — Kilnmark</title>
+<meta name="description" content="Rust Shore: cone 6 oxidation glaze recipe and notes.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html" aria-current="page">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/glazes.html">Glaze library</a> / Rust Shore</p>
+<div class="two"><div><p class="kicker">Cone 6 · Oxidation</p><h1>Rust Shore</h1><p class="lede">An iron-saturate satin that grows rust crystals on a slow cool.</p>
+<p><span class="pill">Satin</span><span class="pill">Cone 6</span><span class="pill">Oxidation</span></p>
+<p><a href="/assets/kilnmark/recipes/rust-shore.csv" download>Download recipe (CSV)</a></p></div><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Rust Shore"><defs><linearGradient id="g-rust-shore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a45a2f"/><stop offset="1" stop-color="#6b3418"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-rust-shore)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-rust-shore)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-rust-shore)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg></div></div>
+<h2>Recipe</h2><table><thead><tr><th>Material</th><th class=n>%</th><th class=n>5 kg batch</th></tr></thead><tbody><tr><td>Custer feldspar</td><td class=n>35</td><td class=n>1750 g</td></tr><tr><td>Silica</td><td class=n>25</td><td class=n>1250 g</td></tr><tr><td>Whiting</td><td class=n>15</td><td class=n>750 g</td></tr><tr><td>Talc</td><td class=n>5</td><td class=n>250 g</td></tr><tr><td>EPK kaolin</td><td class=n>20</td><td class=n>1000 g</td></tr><tr><th>Base total</th><th class=n>100</th><th class=n>5000 g</th></tr><tr><td>+ Red iron oxide</td><td class=n>9</td><td class=n>450 g</td></tr></tbody></table>
+<h2>Studio notes</h2><ul><li>Use the C6 slow-cool schedule; a fast cool leaves it plain brown.</li><li>Thickness matters more than with any other glaze in the library: test first.</li><li>Stunning on textured stoneware.</li></ul>
+<h2>Layers well with</h2><ul><li><a href="/glazes/oat-matte.html">Oat Matte</a> — A soft oatmeal matte with rutile speckle that breaks warm over texture.</li></ul>
+<p class="note">Firing: see the <a href="/firing.html">cone 6 schedule</a>. Additions are on top of the 100% base.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_GLAZES_RUST_SHORE_HTML
+cat > "${WEBROOT}/glazes/salt-path-clear.html" <<'EOF_GLAZES_SALT_PATH_CLEAR_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt Path Clear — Kilnmark</title>
+<meta name="description" content="Salt Path Clear: cone 6 oxidation glaze recipe and notes.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html" aria-current="page">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/glazes.html">Glaze library</a> / Salt Path Clear</p>
+<div class="two"><div><p class="kicker">Cone 6 · Oxidation</p><h1>Salt Path Clear</h1><p class="lede">A durable clear for underglaze work and liners; tested on every studio clay body.</p>
+<p><span class="pill">Glossy</span><span class="pill">Cone 6</span><span class="pill">Oxidation</span></p>
+<p><a href="/assets/kilnmark/recipes/salt-path-clear.csv" download>Download recipe (CSV)</a></p></div><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Salt Path Clear"><defs><linearGradient id="g-salt-path-clear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0ec"/><stop offset="1" stop-color="#cdd3cc"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-salt-path-clear)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-salt-path-clear)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-salt-path-clear)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg></div></div>
+<h2>Recipe</h2><table><thead><tr><th>Material</th><th class=n>%</th><th class=n>5 kg batch</th></tr></thead><tbody><tr><td>Frit 3134</td><td class=n>25</td><td class=n>1250 g</td></tr><tr><td>Custer feldspar</td><td class=n>20</td><td class=n>1000 g</td></tr><tr><td>Silica</td><td class=n>30</td><td class=n>1500 g</td></tr><tr><td>Wollastonite</td><td class=n>10</td><td class=n>500 g</td></tr><tr><td>EPK kaolin</td><td class=n>15</td><td class=n>750 g</td></tr><tr><th>Base total</th><th class=n>100</th><th class=n>5000 g</th></tr></tbody></table>
+<h2>Studio notes</h2><ul><li>Apply at a specific gravity of 1.42.</li><li>Slightly milky if applied too thick; aim for a coat you can just see the clay through.</li><li>Our default inside glaze for mugs.</li></ul>
+<h2>Layers well with</h2><ul><li><a href="/glazes/oat-matte.html">Oat Matte</a> — A soft oatmeal matte with rutile speckle that breaks warm over texture.</li><li><a href="/glazes/graphite-satin.html">Graphite Satin</a> — A deep charcoal satin that reads black in daylight and brown at the rim.</li></ul>
+<p class="note">Firing: see the <a href="/firing.html">cone 6 schedule</a>. Additions are on top of the 100% base.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_GLAZES_SALT_PATH_CLEAR_HTML
+cat > "${WEBROOT}/glazes/sea-glass.html" <<'EOF_GLAZES_SEA_GLASS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sea Glass — Kilnmark</title>
+<meta name="description" content="Sea Glass: cone 6 oxidation glaze recipe and notes.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html" aria-current="page">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/glazes.html">Glaze library</a> / Sea Glass</p>
+<div class="two"><div><p class="kicker">Cone 6 · Oxidation</p><h1>Sea Glass</h1><p class="lede">A translucent aqua that pools like old bottle glass in the bottom of a bowl.</p>
+<p><span class="pill">Glossy</span><span class="pill">Cone 6</span><span class="pill">Oxidation</span></p>
+<p><a href="/assets/kilnmark/recipes/sea-glass.csv" download>Download recipe (CSV)</a></p></div><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Sea Glass"><defs><linearGradient id="g-sea-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3c7"/><stop offset="1" stop-color="#5aa595"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-sea-glass)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-sea-glass)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-sea-glass)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg></div></div>
+<h2>Recipe</h2><table><thead><tr><th>Material</th><th class=n>%</th><th class=n>5 kg batch</th></tr></thead><tbody><tr><td>Frit 3134</td><td class=n>25</td><td class=n>1250 g</td></tr><tr><td>Custer feldspar</td><td class=n>25</td><td class=n>1250 g</td></tr><tr><td>Silica</td><td class=n>25</td><td class=n>1250 g</td></tr><tr><td>Wollastonite</td><td class=n>10</td><td class=n>500 g</td></tr><tr><td>EPK kaolin</td><td class=n>15</td><td class=n>750 g</td></tr><tr><th>Base total</th><th class=n>100</th><th class=n>5000 g</th></tr><tr><td>+ Copper carbonate</td><td class=n>1.5</td><td class=n>75 g</td></tr></tbody></table>
+<h2>Studio notes</h2><ul><li>Food safety: copper glazes can leach; we use it on outsides and decorative pieces only.</li><li>Over white clay it is bright; over buff clay it turns olive.</li><li>Two thin coats beat one thick coat.</li></ul>
+<h2>Layers well with</h2><ul><li><a href="/glazes/snowline-white.html">Snowline White</a> — Our liner glaze: a stable, glossy white that does not craze on the studio stoneware.</li></ul>
+<p class="note">Firing: see the <a href="/firing.html">cone 6 schedule</a>. Additions are on top of the 100% base.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_GLAZES_SEA_GLASS_HTML
+cat > "${WEBROOT}/glazes/snowline-white.html" <<'EOF_GLAZES_SNOWLINE_WHITE_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowline White — Kilnmark</title>
+<meta name="description" content="Snowline White: cone 6 oxidation glaze recipe and notes.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html" aria-current="page">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/glazes.html">Glaze library</a> / Snowline White</p>
+<div class="two"><div><p class="kicker">Cone 6 · Oxidation</p><h1>Snowline White</h1><p class="lede">Our liner glaze: a stable, glossy white that does not craze on the studio stoneware.</p>
+<p><span class="pill">Glossy</span><span class="pill">Cone 6</span><span class="pill">Oxidation</span></p>
+<p><a href="/assets/kilnmark/recipes/snowline-white.csv" download>Download recipe (CSV)</a></p></div><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Snowline White"><defs><linearGradient id="g-snowline-white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1ea"/><stop offset="1" stop-color="#d8d3c7"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-snowline-white)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-snowline-white)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-snowline-white)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg></div></div>
+<h2>Recipe</h2><table><thead><tr><th>Material</th><th class=n>%</th><th class=n>5 kg batch</th></tr></thead><tbody><tr><td>Frit 3134</td><td class=n>18</td><td class=n>900 g</td></tr><tr><td>Nepheline syenite</td><td class=n>22</td><td class=n>1100 g</td></tr><tr><td>Silica</td><td class=n>30</td><td class=n>1500 g</td></tr><tr><td>Wollastonite</td><td class=n>10</td><td class=n>500 g</td></tr><tr><td>EPK kaolin</td><td class=n>20</td><td class=n>1000 g</td></tr><tr><th>Base total</th><th class=n>100</th><th class=n>5000 g</th></tr><tr><td>+ Zircopax</td><td class=n>10</td><td class=n>500 g</td></tr></tbody></table>
+<h2>Studio notes</h2><ul><li>Tested for crazing with an ice-water and boiling cycle; passes on Studio Buff and Porcelain 6.</li><li>Breaks slightly brown over iron-rich clays, which most people like.</li><li>The base for most of our layering tests.</li></ul>
+<h2>Layers well with</h2><ul><li><a href="/glazes/tidal-blue.html">Tidal Blue</a> — Variegated blue with streaks of milky rutile; our most requested glaze in classes.</li><li><a href="/glazes/harbour-celadon.html">Harbour Celadon</a> — A pale sea-green that pools darker in carved lines and thins to grey on edges.</li></ul>
+<p class="note">Firing: see the <a href="/firing.html">cone 6 schedule</a>. Additions are on top of the 100% base.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_GLAZES_SNOWLINE_WHITE_HTML
+cat > "${WEBROOT}/glazes/tenmoku-field.html" <<'EOF_GLAZES_TENMOKU_FIELD_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenmoku Field — Kilnmark</title>
+<meta name="description" content="Tenmoku Field: cone 10 reduction glaze recipe and notes.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html" aria-current="page">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/glazes.html">Glaze library</a> / Tenmoku Field</p>
+<div class="two"><div><p class="kicker">Cone 10 · Reduction</p><h1>Tenmoku Field</h1><p class="lede">Classic glossy tenmoku: black where thick, rust where it breaks on rims and throwing lines.</p>
+<p><span class="pill">Glossy</span><span class="pill">Cone 10</span><span class="pill">Reduction</span></p>
+<p><a href="/assets/kilnmark/recipes/tenmoku-field.csv" download>Download recipe (CSV)</a></p></div><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Tenmoku Field"><defs><linearGradient id="g-tenmoku-field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3420"/><stop offset="1" stop-color="#1e120c"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-tenmoku-field)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-tenmoku-field)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-tenmoku-field)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 10 · 1/2/3 coats</text></svg></div></div>
+<h2>Recipe</h2><table><thead><tr><th>Material</th><th class=n>%</th><th class=n>5 kg batch</th></tr></thead><tbody><tr><td>Custer feldspar</td><td class=n>40</td><td class=n>2000 g</td></tr><tr><td>Silica</td><td class=n>30</td><td class=n>1500 g</td></tr><tr><td>Whiting</td><td class=n>15</td><td class=n>750 g</td></tr><tr><td>EPK kaolin</td><td class=n>10</td><td class=n>500 g</td></tr><tr><td>Talc</td><td class=n>5</td><td class=n>250 g</td></tr><tr><th>Base total</th><th class=n>100</th><th class=n>5000 g</th></tr><tr><td>+ Red iron oxide</td><td class=n>10</td><td class=n>500 g</td></tr></tbody></table>
+<h2>Studio notes</h2><ul><li>Thin rims to rust by wiping them with a damp sponge before firing.</li><li>A slow cool from 1100 °C brings out iron crystals in the black.</li><li>Fires reliably in every position of the gas kiln.</li></ul>
+<h2>Layers well with</h2><ul><li><a href="/glazes/harbour-celadon.html">Harbour Celadon</a> — A pale sea-green that pools darker in carved lines and thins to grey on edges.</li><li><a href="/glazes/ember-shino.html">Ember Shino</a> — A carbon-trap shino that runs from white to ember orange depending on where the flame touched it.</li></ul>
+<p class="note">Firing: see the <a href="/firing.html">cone 10 schedule</a>. Additions are on top of the 100% base.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_GLAZES_TENMOKU_FIELD_HTML
+cat > "${WEBROOT}/glazes/tidal-blue.html" <<'EOF_GLAZES_TIDAL_BLUE_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidal Blue — Kilnmark</title>
+<meta name="description" content="Tidal Blue: cone 6 oxidation glaze recipe and notes.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html" aria-current="page">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/glazes.html">Glaze library</a> / Tidal Blue</p>
+<div class="two"><div><p class="kicker">Cone 6 · Oxidation</p><h1>Tidal Blue</h1><p class="lede">Variegated blue with streaks of milky rutile; our most requested glaze in classes.</p>
+<p><span class="pill">Glossy</span><span class="pill">Cone 6</span><span class="pill">Oxidation</span></p>
+<p><a href="/assets/kilnmark/recipes/tidal-blue.csv" download>Download recipe (CSV)</a></p></div><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Tidal Blue"><defs><linearGradient id="g-tidal-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7fb0"/><stop offset="1" stop-color="#1f3f66"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-tidal-blue)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-tidal-blue)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-tidal-blue)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg></div></div>
+<h2>Recipe</h2><table><thead><tr><th>Material</th><th class=n>%</th><th class=n>5 kg batch</th></tr></thead><tbody><tr><td>Frit 3134</td><td class=n>20</td><td class=n>1000 g</td></tr><tr><td>Custer feldspar</td><td class=n>20</td><td class=n>1000 g</td></tr><tr><td>Silica</td><td class=n>20</td><td class=n>1000 g</td></tr><tr><td>Wollastonite</td><td class=n>15</td><td class=n>750 g</td></tr><tr><td>EPK kaolin</td><td class=n>15</td><td class=n>750 g</td></tr><tr><td>Talc</td><td class=n>10</td><td class=n>500 g</td></tr><tr><th>Base total</th><th class=n>100</th><th class=n>5000 g</th></tr><tr><td>+ Cobalt carbonate</td><td class=n>1</td><td class=n>50 g</td></tr><tr><td>+ Rutile</td><td class=n>5</td><td class=n>250 g</td></tr></tbody></table>
+<h2>Studio notes</h2><ul><li>Two dipped coats give the movement; one coat stays flat and dark.</li><li>It moves at cone 6, so keep it 1 cm above the foot or use a cookie.</li><li>Layered under Oat Matte it turns stormy grey-green.</li></ul>
+<h2>Layers well with</h2><ul><li><a href="/glazes/oat-matte.html">Oat Matte</a> — A soft oatmeal matte with rutile speckle that breaks warm over texture.</li><li><a href="/glazes/snowline-white.html">Snowline White</a> — Our liner glaze: a stable, glossy white that does not craze on the studio stoneware.</li></ul>
+<p class="note">Firing: see the <a href="/firing.html">cone 6 schedule</a>. Additions are on top of the 100% base.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_GLAZES_TIDAL_BLUE_HTML
+cat > "${WEBROOT}/index.html" <<'EOF_INDEX_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kilnmark</title>
+<meta name="description" content="Kilnmark: pottery classes, kiln firing and an open library of tested glaze recipes.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html" aria-current="page">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<section class="hero"><div><p class="kicker">Ceramics studio & open glaze library</p><h1>Clay, fire and recipes we share.</h1>
+<p class="lede">A working pottery with three electric kilns, a gas kiln and a library of tested glazes. Take a class, book firing space or borrow a recipe.</p>
+<p><a href="/glazes.html">Browse the glaze library</a> · <a href="/classes.html">See classes</a></p></div><svg viewBox="0 0 420 300" role="img" aria-label="Three glazed vessels on a shelf"><rect width="420" height="300" fill="#efe4d2"/><rect y="238" width="420" height="14" fill="#c9b79c"/><path d="M60 238h80l-8-90c-2-22-14-34-32-34s-30 12-32 34z" fill="#4f7fb0"/><path d="M170 238h90c0-40-10-90-45-90s-45 50-45 90z" fill="#b9cfb4"/><path d="M290 238h70l-6-60c-1-12-10-20-29-20s-28 8-29 20z" fill="#a45a2f"/><rect x="195" y="132" width="40" height="18" rx="4" fill="#b9cfb4"/></svg></section>
+<h2>From the library</h2><div class="grid"><article class="card"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Tidal Blue"><defs><linearGradient id="g-tidal-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7fb0"/><stop offset="1" stop-color="#1f3f66"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-tidal-blue)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-tidal-blue)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-tidal-blue)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg><h3><a href="/glazes/tidal-blue.html">Tidal Blue</a></h3><p>Variegated blue with streaks of milky rutile; our most requested glaze in classes.</p></article><article class="card"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Oat Matte"><defs><linearGradient id="g-oat-matte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c9a8"/><stop offset="1" stop-color="#b29a70"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-oat-matte)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-oat-matte)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-oat-matte)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg><h3><a href="/glazes/oat-matte.html">Oat Matte</a></h3><p>A soft oatmeal matte with rutile speckle that breaks warm over texture.</p></article><article class="card"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Harbour Celadon"><defs><linearGradient id="g-harbour-celadon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9cfb4"/><stop offset="1" stop-color="#7f9d84"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-harbour-celadon)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-harbour-celadon)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-harbour-celadon)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 10 · 1/2/3 coats</text></svg><h3><a href="/glazes/harbour-celadon.html">Harbour Celadon</a></h3><p>A pale sea-green that pools darker in carved lines and thins to grey on edges.</p></article></div>
+<div class="two"><div><h2>Open studio</h2><p>Members get a shelf, wheel time and space in every glaze firing. Firing for non-members is charged by shelf.</p><p><a href="/visit.html">Hours and membership</a></p></div>
+<div><h2>This term</h2><ul><li><a href="/classes/wheel-foundations.html">Wheel foundations</a> — Tuesdays 18:30–21:00</li><li><a href="/classes/handbuilding-forms.html">Handbuilding forms</a> — Saturdays 10:00–13:00</li><li><a href="/classes/glaze-chemistry.html">Glaze chemistry for makers</a> — Thursdays 19:00–21:00</li><li><a href="/classes/kiln-loading.html">Kiln loading &amp; firing</a> — One Sunday, 10:00–16:00</li></ul></div></div>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_INDEX_HTML
+cat > "${WEBROOT}/journal.html" <<'EOF_JOURNAL_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal — Kilnmark</title>
+<meta name="description" content="Notes on glaze testing, kiln loading and studio practice.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html" aria-current="page">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="kicker">Journal</p><h1>Notes from the studio.</h1><div class="grid"><article class="card"><p class="meta">12 Nov 2026</p><h3><a href="/journal/three-thicknesses.html">Why we test every glaze in three thicknesses</a></h3><p>Most glaze disappointments are thickness problems. A recipe that looks perfect at one coat can crawl at three.</p></article><article class="card"><p class="meta">28 Oct 2026</p><h3><a href="/journal/even-heat.html">Loading a kiln for even heat</a></h3><p>Our largest electric kiln has a top-to-bottom spread of almost a full cone when it is packed badly.</p></article><article class="card"><p class="meta">9 Oct 2026</p><h3><a href="/journal/reclaim.html">Reclaiming clay without the mess</a></h3><p>Every trimming, failed pull and collapsed cylinder goes into the reclaim bin. Nothing is wasted.</p></article><article class="card"><p class="meta">20 Sep 2026</p><h3><a href="/journal/winter-celadons.html">A winter of celadons</a></h3><p>This winter the gas kiln is booked for celadon tests: four bases, three iron levels, two reduction schedules.</p></article></div>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_JOURNAL_HTML
+cat > "${WEBROOT}/journal/even-heat.html" <<'EOF_JOURNAL_EVEN_HEAT_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading a kiln for even heat — Kilnmark</title>
+<meta name="description" content="Our largest electric kiln has a top-to-bottom spread of almost a full cone when it is packed badly.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html" aria-current="page">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/journal.html">Journal</a> / 28 Oct 2026</p><h1>Loading a kiln for even heat</h1><p>Our largest electric kiln has a top-to-bottom spread of almost a full cone when it is packed badly.</p><p>Dense pieces near the elements, open space in the middle, and a witness cone pack on every shelf took the spread down to a quarter cone.</p><p>The kiln loading class walks through the layout we now use every week.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_JOURNAL_EVEN_HEAT_HTML
+cat > "${WEBROOT}/journal/reclaim.html" <<'EOF_JOURNAL_RECLAIM_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reclaiming clay without the mess — Kilnmark</title>
+<meta name="description" content="Every trimming, failed pull and collapsed cylinder goes into the reclaim bin. Nothing is wasted.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html" aria-current="page">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/journal.html">Journal</a> / 9 Oct 2026</p><h1>Reclaiming clay without the mess</h1><p>Every trimming, failed pull and collapsed cylinder goes into the reclaim bin. Nothing is wasted.</p><p>We slake dry scraps in water for a week, pour the slurry onto plaster bats and wedge it back to throwing condition.</p><p>Reclaimed clay throws better than new clay: it has aged.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_JOURNAL_RECLAIM_HTML
+cat > "${WEBROOT}/journal/three-thicknesses.html" <<'EOF_JOURNAL_THREE_THICKNESSES_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why we test every glaze in three thicknesses — Kilnmark</title>
+<meta name="description" content="Most glaze disappointments are thickness problems. A recipe that looks perfect at one coat can crawl at three.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html" aria-current="page">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/journal.html">Journal</a> / 12 Nov 2026</p><h1>Why we test every glaze in three thicknesses</h1><p>Most glaze disappointments are thickness problems. A recipe that looks perfect at one coat can crawl at three.</p><p>Every tile in our library is dipped once, twice and three times, in bands. You can see on the swatch where the glaze changes character, and pick the band that matches how you glaze.</p><p>When you ask for a test tile at the studio desk, ask for the one marked with the coat count you use.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_JOURNAL_THREE_THICKNESSES_HTML
+cat > "${WEBROOT}/journal/winter-celadons.html" <<'EOF_JOURNAL_WINTER_CELADONS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A winter of celadons — Kilnmark</title>
+<meta name="description" content="This winter the gas kiln is booked for celadon tests: four bases, three iron levels, two reduction schedules.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html" aria-current="page">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/journal.html">Journal</a> / 20 Sep 2026</p><h1>A winter of celadons</h1><p>This winter the gas kiln is booked for celadon tests: four bases, three iron levels, two reduction schedules.</p><p>Results will appear in the library as they come out of the kiln, with photos of every tile.</p><p>If you want to add a base to the test, bring a 500 g batch to the studio desk before the first firing.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_JOURNAL_WINTER_CELADONS_HTML
+cat > "${WEBROOT}/pieces.html" <<'EOF_PIECES_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pieces — Kilnmark</title>
+<meta name="description" content="Pottery from the studio kilns, glazed from the open library.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html" aria-current="page">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="kicker">Pieces</p><h1>From this month's kiln.</h1><p class="lede">Made by studio members from library glazes. Pieces are collected at the studio.</p>
+<div class="grid"><article class="card"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Harbour Celadon"><defs><linearGradient id="g-harbour-celadon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9cfb4"/><stop offset="1" stop-color="#7f9d84"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-harbour-celadon)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-harbour-celadon)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-harbour-celadon)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 10 · 1/2/3 coats</text></svg><h3><a href="/pieces/harbour-bowl.html">Harbour bowl</a></h3><p class="meta">Ø 18 cm, h 8 cm · €64</p><p>Porcelain, Harbour Celadon</p></article><article class="card"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Tidal Blue"><defs><linearGradient id="g-tidal-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7fb0"/><stop offset="1" stop-color="#1f3f66"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-tidal-blue)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-tidal-blue)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-tidal-blue)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg><h3><a href="/pieces/tidal-mug.html">Tidal mug</a></h3><p class="meta">350 ml · €38</p><p>Stoneware, Tidal Blue over Snowline White</p></article><article class="card"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Ember Shino"><defs><linearGradient id="g-ember-shino" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a36d"/><stop offset="1" stop-color="#b5653a"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-ember-shino)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-ember-shino)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-ember-shino)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 10 · 1/2/3 coats</text></svg><h3><a href="/pieces/ember-jar.html">Ember lidded jar</a></h3><p class="meta">h 16 cm · €120 · <span class=sold>sold</span></p><p>Stoneware, Ember Shino</p></article><article class="card"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Graphite Satin"><defs><linearGradient id="g-graphite-satin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4a48"/><stop offset="1" stop-color="#232221"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-graphite-satin)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-graphite-satin)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-graphite-satin)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg><h3><a href="/pieces/graphite-plate.html">Graphite plate</a></h3><p class="meta">Ø 26 cm · €52</p><p>Stoneware, Graphite Satin with clear well</p></article><article class="card"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Rust Shore"><defs><linearGradient id="g-rust-shore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a45a2f"/><stop offset="1" stop-color="#6b3418"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-rust-shore)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-rust-shore)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-rust-shore)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg><h3><a href="/pieces/rust-vase.html">Rust Shore vase</a></h3><p class="meta">h 24 cm · €140</p><p>Textured stoneware, Rust Shore</p></article><article class="card"><svg class="swatch" viewBox="0 0 240 150" role="img" aria-label="Test tile of Moss Crawl"><defs><linearGradient id="g-moss-crawl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8aa067"/><stop offset="1" stop-color="#4e6338"/></linearGradient></defs><rect width="240" height="150" fill="#cdbfa9"/><rect y="27" width="240" height="123" fill="url(#g-moss-crawl)" opacity=".55"/><rect y="63" width="240" height="87" fill="url(#g-moss-crawl)" opacity=".8"/><rect y="102" width="240" height="48" fill="url(#g-moss-crawl)"/><text x="8" y="142" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg><h3><a href="/pieces/moss-planter.html">Moss planter</a></h3><p class="meta">Ø 14 cm · €58 · <span class=sold>sold</span></p><p>Stoneware, Moss Crawl, drainage hole</p></article></div>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_PIECES_HTML
+cat > "${WEBROOT}/pieces/ember-jar.html" <<'EOF_PIECES_EMBER_JAR_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember lidded jar — Kilnmark</title>
+<meta name="description" content="Ember lidded jar — Stoneware, Ember Shino">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html" aria-current="page">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/pieces.html">Pieces</a> / Ember lidded jar</p><div class="two"><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Ember Shino"><defs><linearGradient id="g-ember-shino" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a36d"/><stop offset="1" stop-color="#b5653a"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-ember-shino)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-ember-shino)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-ember-shino)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 10 · 1/2/3 coats</text></svg></div>
+<div><h1>Ember lidded jar</h1><p class="lede">Stoneware, Ember Shino</p><p class="meta">h 16 cm · €120</p>
+<p><span class=sold>Sold.</span> Similar pieces come out of most glaze firings.</p>
+<p>Glaze: <a href="/glazes/ember-shino.html">Ember Shino</a></p><p><a href="/care.html">Care instructions</a></p></div></div>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_PIECES_EMBER_JAR_HTML
+cat > "${WEBROOT}/pieces/graphite-plate.html" <<'EOF_PIECES_GRAPHITE_PLATE_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphite plate — Kilnmark</title>
+<meta name="description" content="Graphite plate — Stoneware, Graphite Satin with clear well">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html" aria-current="page">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/pieces.html">Pieces</a> / Graphite plate</p><div class="two"><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Graphite Satin"><defs><linearGradient id="g-graphite-satin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4a48"/><stop offset="1" stop-color="#232221"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-graphite-satin)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-graphite-satin)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-graphite-satin)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg></div>
+<div><h1>Graphite plate</h1><p class="lede">Stoneware, Graphite Satin with clear well</p><p class="meta">Ø 26 cm · €52</p>
+<p>Available at the studio desk.</p>
+<p>Glaze: <a href="/glazes/graphite-satin.html">Graphite Satin</a></p><p><a href="/care.html">Care instructions</a></p></div></div>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_PIECES_GRAPHITE_PLATE_HTML
+cat > "${WEBROOT}/pieces/harbour-bowl.html" <<'EOF_PIECES_HARBOUR_BOWL_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour bowl — Kilnmark</title>
+<meta name="description" content="Harbour bowl — Porcelain, Harbour Celadon">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html" aria-current="page">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/pieces.html">Pieces</a> / Harbour bowl</p><div class="two"><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Harbour Celadon"><defs><linearGradient id="g-harbour-celadon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9cfb4"/><stop offset="1" stop-color="#7f9d84"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-harbour-celadon)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-harbour-celadon)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-harbour-celadon)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 10 · 1/2/3 coats</text></svg></div>
+<div><h1>Harbour bowl</h1><p class="lede">Porcelain, Harbour Celadon</p><p class="meta">Ø 18 cm, h 8 cm · €64</p>
+<p>Available at the studio desk.</p>
+<p>Glaze: <a href="/glazes/harbour-celadon.html">Harbour Celadon</a></p><p><a href="/care.html">Care instructions</a></p></div></div>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_PIECES_HARBOUR_BOWL_HTML
+cat > "${WEBROOT}/pieces/moss-planter.html" <<'EOF_PIECES_MOSS_PLANTER_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss planter — Kilnmark</title>
+<meta name="description" content="Moss planter — Stoneware, Moss Crawl, drainage hole">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html" aria-current="page">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/pieces.html">Pieces</a> / Moss planter</p><div class="two"><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Moss Crawl"><defs><linearGradient id="g-moss-crawl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8aa067"/><stop offset="1" stop-color="#4e6338"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-moss-crawl)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-moss-crawl)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-moss-crawl)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg></div>
+<div><h1>Moss planter</h1><p class="lede">Stoneware, Moss Crawl, drainage hole</p><p class="meta">Ø 14 cm · €58</p>
+<p><span class=sold>Sold.</span> Similar pieces come out of most glaze firings.</p>
+<p>Glaze: <a href="/glazes/moss-crawl.html">Moss Crawl</a></p><p><a href="/care.html">Care instructions</a></p></div></div>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_PIECES_MOSS_PLANTER_HTML
+cat > "${WEBROOT}/pieces/rust-vase.html" <<'EOF_PIECES_RUST_VASE_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust Shore vase — Kilnmark</title>
+<meta name="description" content="Rust Shore vase — Textured stoneware, Rust Shore">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html" aria-current="page">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/pieces.html">Pieces</a> / Rust Shore vase</p><div class="two"><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Rust Shore"><defs><linearGradient id="g-rust-shore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a45a2f"/><stop offset="1" stop-color="#6b3418"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-rust-shore)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-rust-shore)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-rust-shore)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg></div>
+<div><h1>Rust Shore vase</h1><p class="lede">Textured stoneware, Rust Shore</p><p class="meta">h 24 cm · €140</p>
+<p>Available at the studio desk.</p>
+<p>Glaze: <a href="/glazes/rust-shore.html">Rust Shore</a></p><p><a href="/care.html">Care instructions</a></p></div></div>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_PIECES_RUST_VASE_HTML
+cat > "${WEBROOT}/pieces/tidal-mug.html" <<'EOF_PIECES_TIDAL_MUG_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidal mug — Kilnmark</title>
+<meta name="description" content="Tidal mug — Stoneware, Tidal Blue over Snowline White">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html" aria-current="page">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="/pieces.html">Pieces</a> / Tidal mug</p><div class="two"><div><svg class="swatch" viewBox="0 0 480 300" role="img" aria-label="Test tile of Tidal Blue"><defs><linearGradient id="g-tidal-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7fb0"/><stop offset="1" stop-color="#1f3f66"/></linearGradient></defs><rect width="480" height="300" fill="#cdbfa9"/><rect y="54" width="480" height="246" fill="url(#g-tidal-blue)" opacity=".55"/><rect y="126" width="480" height="174" fill="url(#g-tidal-blue)" opacity=".8"/><rect y="204" width="480" height="96" fill="url(#g-tidal-blue)"/><text x="8" y="292" font-family="system-ui,sans-serif" font-size="11" fill="#fff" opacity=".85">cone 6 · 1/2/3 coats</text></svg></div>
+<div><h1>Tidal mug</h1><p class="lede">Stoneware, Tidal Blue over Snowline White</p><p class="meta">350 ml · €38</p>
+<p>Available at the studio desk.</p>
+<p>Glaze: <a href="/glazes/tidal-blue.html">Tidal Blue</a></p><p><a href="/care.html">Care instructions</a></p></div></div>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_PIECES_TIDAL_MUG_HTML
+cat > "${WEBROOT}/privacy.html" <<'EOF_PRIVACY_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Kilnmark</title>
+<meta name="description" content="How the studio handles personal data.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<h1>Privacy</h1><p>This website does not use cookies, analytics or tracking. The server keeps standard access logs for up to fourteen days to keep the site running and secure, then deletes them.</p>
+<p>Bookings are taken in person at the studio desk; we store your name and phone number for the duration of the class and the following term's waiting list.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_PRIVACY_HTML
+cat > "${WEBROOT}/robots.txt" <<'EOF_ROBOTS_TXT'
+User-agent: *
+Allow: /
+EOF_ROBOTS_TXT
+cat > "${WEBROOT}/terms.html" <<'EOF_TERMS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio terms — Kilnmark</title>
+<meta name="description" content="Studio rules for members, firing and classes.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html">Visit</a></nav></div></header>
+<main id="main">
+<h1>Studio terms</h1><ol><li>Members book firing space in advance; unbooked work on kiln shelves is moved to the collection rack.</li>
+<li>Work left uncollected for eight weeks after firing is donated to the reclaim bin or the seconds shelf.</li><li>Glaze buckets are mixed by the studio. Please do not add water or materials to shared buckets.</li>
+<li>Kilns are loaded only by staff or members who have completed the kiln loading class.</li><li>Class fees are refundable up to seven days before the first session.</li></ol>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_TERMS_HTML
+cat > "${WEBROOT}/visit.html" <<'EOF_VISIT_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit &amp; membership — Kilnmark</title>
+<meta name="description" content="Opening hours, membership and firing prices.">
+<link rel="icon" href="/assets/kilnmark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/kilnmark/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="mark" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34h24l-3-18c-1-5-4-8-9-8s-8 3-9 8z" fill="#b5653a"/><path d="M13 15h14" stroke="#f6f1e7" stroke-width="2"/><circle cx="20" cy="24" r="3" fill="#f6f1e7"/></svg><span>Kilnmark</span></a>
+<nav aria-label="Main"><a href="/index.html">Studio</a><a href="/glazes.html">Glaze library</a><a href="/firing.html">Firing</a><a href="/classes.html">Classes</a><a href="/pieces.html">Pieces</a><a href="/journal.html">Journal</a><a href="/visit.html" aria-current="page">Visit</a></nav></div></header>
+<main id="main">
+<p class="kicker">Visit</p><h1>Come in, the kettle is on.</h1>
+<div class="two"><div><h2>Opening hours</h2><table><tbody><tr><td>Tuesday – Friday</td><td>12:00 – 21:30</td></tr><tr><td>Saturday</td><td>10:00 – 18:00</td></tr>
+<tr><td>Sunday</td><td>10:00 – 16:00 (kiln class days)</td></tr><tr><td>Monday</td><td>closed for kiln loading</td></tr></tbody></table></div>
+<div><h2>Membership</h2><table><tbody><tr><td>Studio member</td><td class=n>€85 / month</td></tr><tr><td>Shelf only</td><td class=n>€30 / month</td></tr>
+<tr><td>Firing, per shelf</td><td class=n>€18</td></tr><tr><td>Gas firing, per shelf</td><td class=n>€26</td></tr></tbody></table></div></div>
+<h2>Before your first visit</h2><p>Members take the <a href="/classes/kiln-loading.html">kiln loading class</a> before booking independent firing. Everyone signs the <a href="/terms.html">studio terms</a> at the desk.</p>
+</main>
+<footer class="foot"><div class="in"><span>Kilnmark · Ceramics studio & open glaze library</span>
+<span><a href="/faq.html">FAQ</a> · <a href="/care.html">Caring for pottery</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Studio terms</a></span></div></footer>
+<script src="/assets/kilnmark/studio.js" defer></script>
+</body>
+</html>
+EOF_VISIT_HTML
+}
+# <<< SITE-kilnmark END
+
+# >>> SITE-tidewell BEGIN (сгенерировано tools/embed-site.py, не править руками — правьте sites/tidewell/)
+write_html_tidewell() {
+    mkdir -p "${WEBROOT}" "${WEBROOT}/assets/tidewell" "${WEBROOT}/assets/tidewell/gpx" "${WEBROOT}/assets/tidewell/lists" "${WEBROOT}/guides" "${WEBROOT}/routes"
+cat > "${WEBROOT}/404.html" <<'EOF_404_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Page not found.">
+<title>Off the map | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<h1>Off the map</h1><p class="intro">This page has been washed away. Head back to the <a href="/routes.html">route list</a>.</p>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_404_HTML
+cat > "${WEBROOT}/about.html" <<'EOF_ABOUT_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="About the Tidewell coastal route atlas.">
+<title>About | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html" class="on">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<h1>About Tidewell</h1><p class="intro">A small volunteer team that walks and rides every route before publishing it.</p>
+<p>We started by sharing tide-safe walking times with friends and kept going. Today the atlas covers ten routes, from a one-hour causeway walk to a two-day ride along the sea dykes.</p>
+<p>The atlas has no adverts and no accounts. Route corrections come in from people who use it; see <a href="/survey.html">how we survey</a>.</p>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_ABOUT_HTML
+cat > "${WEBROOT}/assets/tidewell/atlas.css" <<'EOF_ASSETS_TIDEWELL_ATLAS_CSS'
+:root{--sea:#0d6e6e;--deep:#0b2d3a;--sand:#f7f4ee;--text:#1c2a30;--soft:#5d6f75;--rule:#dfe7e6;--warn:#c2462e}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--text);font:16px/1.6 "Helvetica Neue",Arial,system-ui,sans-serif}
+a{color:var(--sea)}.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.side{background:var(--deep);color:#cfe1e3;padding:28px 22px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{color:#fff;text-decoration:none;font-weight:700;font-size:22px;letter-spacing:.02em}.wave{color:#6fd0c8}
+.sub{font-size:13px;color:#9fbcc0;margin:6px 0 26px}.side ul{list-style:none;padding:0;margin:0}
+.side li a{display:block;color:#cfe1e3;text-decoration:none;padding:7px 10px;border-radius:6px}
+.side li a:hover,.side li a.on{background:#134656;color:#fff}.side-note{font-size:12px;color:#86a4a9;margin-top:30px}
+.content{padding:40px clamp(18px,4vw,56px) 30px;max-width:980px}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}h2{font-size:21px;margin:36px 0 10px}
+.intro{font-size:19px;color:var(--soft);max-width:680px}.path{font-size:14px;color:var(--soft)}
+.btn{display:inline-block;background:var(--sea);color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:600;margin:4px 6px 4px 0}
+.btn.ghost{background:transparent;color:var(--sea);border:2px solid var(--sea)}
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cards li{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 0 var(--rule)}.cards li a{font-weight:700;font-size:18px}
+.cards span{display:block;font-size:13px;color:var(--soft)}.cards p{margin:6px 0 0;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px}
+.list{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+.list th,.list td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left}.list th{background:#eef4f3;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:20px 0}
+.facts div{background:#fff;border-radius:8px;padding:10px 12px}.facts dt{font-size:12px;color:var(--soft);text-transform:uppercase}.facts dd{margin:2px 0 0;font-weight:700}
+.map,.profile{width:100%;height:auto;border-radius:10px;display:block;margin:10px 0}
+.warn{border:2px solid var(--warn);border-radius:10px;padding:12px 16px;background:#fff6f3;margin:18px 0}
+.filter,.planner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#fff;padding:14px;border-radius:10px;margin:18px 0}
+select,input{font:15px system-ui,sans-serif;padding:6px 8px;border:1px solid #c6d3d2;border-radius:6px}
+.result{display:block;width:100%;font-size:18px;font-weight:600;color:var(--deep)}.count,.small{font-size:13px;color:var(--soft)}
+.stops li{margin:4px 0}.check{list-style:"☐ "}
+.legal{margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:16px}
+.legal a{color:var(--soft)}
+@media (max-width:820px){.shell{grid-template-columns:1fr}.side{position:static;height:auto}.side ul{display:flex;flex-wrap:wrap;gap:4px}}
+EOF_ASSETS_TIDEWELL_ATLAS_CSS
+cat > "${WEBROOT}/assets/tidewell/atlas.js" <<'EOF_ASSETS_TIDEWELL_ATLAS_JS'
+document.addEventListener('DOMContentLoaded',function(){
+  var f=document.querySelector('[data-route-filter]');
+  if(f){var rows=Array.prototype.slice.call(document.querySelectorAll('tr[data-mode]'));
+    var apply=function(){var m=f.mode.value,k=parseFloat(f.km.value)||Infinity,t=f.tidal.checked,n=0;
+      rows.forEach(function(r){var ok=(!m||r.dataset.mode===m)&&parseFloat(r.dataset.km)<=k&&!(t&&r.dataset.tidal==='yes');
+        r.style.display=ok?'':'none';if(ok)n++;});f.querySelector('.count').textContent=n+' routes';};
+    f.addEventListener('change',apply);apply();}
+  var p=document.querySelector('[data-planner]');
+  if(p){var W={'saltmarsh-loop':[-4.5,-2,1.2],'lighthouse-spit':[-4,-1.5,0.8],'causeway-crossing':[-6,-3,1.1],'oyster-creeks':[-5,-1,0.9]};
+    var fmt=function(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mm=Math.round(m%60);return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm;};
+    var run=function(){var v=p.hw.value.split(':'),hw=(+v[0])*60+(+v[1]),w=W[p.route.value],pace=+p.pace.value;
+      var from=hw+w[0]*60,until=hw+w[1]*60-w[2]*60*(pace-1);
+      p.querySelector('.result').textContent='Start the tidal section after '+fmt(from)+' and be off it by '+fmt(until)+'.';};
+    p.addEventListener('input',run);p.addEventListener('change',run);run();}
+});
+EOF_ASSETS_TIDEWELL_ATLAS_JS
+cat > "${WEBROOT}/assets/tidewell/favicon.svg" <<'EOF_ASSETS_TIDEWELL_FAVICON_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0b2d3a"/><path d="M5 13c4-4 7 4 11 0s7 4 11 0M5 20c4-4 7 4 11 0s7 4 11 0" stroke="#6fd0c8" stroke-width="2.4" fill="none"/></svg>
+EOF_ASSETS_TIDEWELL_FAVICON_SVG
+cat > "${WEBROOT}/assets/tidewell/gpx/causeway-crossing.gpx" <<'EOF_ASSETS_TIDEWELL_GPX_CAUSEWAY_CROSSING_GPX'
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tidewell atlas" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Causeway Crossing</name><desc>A walk across the tidal causeway to the island and back, timed between two low waters.</desc></metadata>
+  <trk><name>Causeway Crossing</name><type>walk</type>
+    <trkseg>
+      <trkpt lat="55.677556" lon="-1.798610"><ele>4.1</ele></trkpt>
+      <trkpt lat="55.677080" lon="-1.797253"><ele>4.2</ele></trkpt>
+      <trkpt lat="55.676501" lon="-1.796030"><ele>4.3</ele></trkpt>
+      <trkpt lat="55.675922" lon="-1.794805"><ele>4.4</ele></trkpt>
+      <trkpt lat="55.675300" lon="-1.793649"><ele>4.6</ele></trkpt>
+      <trkpt lat="55.674657" lon="-1.792530"><ele>4.8</ele></trkpt>
+      <trkpt lat="55.673985" lon="-1.791467"><ele>5.0</ele></trkpt>
+      <trkpt lat="55.673206" lon="-1.790662"><ele>5.4</ele></trkpt>
+      <trkpt lat="55.672350" lon="-1.790166"><ele>5.7</ele></trkpt>
+      <trkpt lat="55.671459" lon="-1.789929"><ele>6.0</ele></trkpt>
+      <trkpt lat="55.670567" lon="-1.789706"><ele>6.3</ele></trkpt>
+      <trkpt lat="55.669667" lon="-1.789652"><ele>6.7</ele></trkpt>
+      <trkpt lat="55.668766" lon="-1.789635"><ele>6.9</ele></trkpt>
+      <trkpt lat="55.667878" lon="-1.789911"><ele>7.1</ele></trkpt>
+      <trkpt lat="55.666999" lon="-1.790259"><ele>7.2</ele></trkpt>
+      <trkpt lat="55.666176" lon="-1.790908"><ele>7.4</ele></trkpt>
+      <trkpt lat="55.665448" lon="-1.791848"><ele>7.5</ele></trkpt>
+      <trkpt lat="55.664818" lon="-1.792990"><ele>7.6</ele></trkpt>
+      <trkpt lat="55.664324" lon="-1.794326"><ele>7.6</ele></trkpt>
+      <trkpt lat="55.663877" lon="-1.795713"><ele>7.6</ele></trkpt>
+      <trkpt lat="55.663554" lon="-1.797204"><ele>7.4</ele></trkpt>
+      <trkpt lat="55.663408" lon="-1.798780"><ele>7.3</ele></trkpt>
+      <trkpt lat="55.663403" lon="-1.800377"><ele>7.1</ele></trkpt>
+      <trkpt lat="55.663425" lon="-1.801974"><ele>7.0</ele></trkpt>
+      <trkpt lat="55.663628" lon="-1.803530"><ele>6.7</ele></trkpt>
+      <trkpt lat="55.663881" lon="-1.805063"><ele>6.5</ele></trkpt>
+      <trkpt lat="55.664270" lon="-1.806503"><ele>6.3</ele></trkpt>
+      <trkpt lat="55.664752" lon="-1.807853"><ele>6.0</ele></trkpt>
+      <trkpt lat="55.665311" lon="-1.809106"><ele>5.7</ele></trkpt>
+      <trkpt lat="55.665957" lon="-1.810219"><ele>5.4</ele></trkpt>
+      <trkpt lat="55.666633" lon="-1.811275"><ele>5.0</ele></trkpt>
+      <trkpt lat="55.667409" lon="-1.812085"><ele>4.6</ele></trkpt>
+      <trkpt lat="55.668202" lon="-1.812842"><ele>4.2</ele></trkpt>
+      <trkpt lat="55.669052" lon="-1.813376"><ele>3.8</ele></trkpt>
+      <trkpt lat="55.669923" lon="-1.813781"><ele>3.5</ele></trkpt>
+      <trkpt lat="55.670816" lon="-1.813991"><ele>3.3</ele></trkpt>
+      <trkpt lat="55.671714" lon="-1.814127"><ele>2.9</ele></trkpt>
+      <trkpt lat="55.672608" lon="-1.813929"><ele>2.6</ele></trkpt>
+      <trkpt lat="55.673504" lon="-1.813767"><ele>2.3</ele></trkpt>
+      <trkpt lat="55.674379" lon="-1.813389"><ele>2.1</ele></trkpt>
+      <trkpt lat="55.675214" lon="-1.812787"><ele>2.0</ele></trkpt>
+      <trkpt lat="55.676004" lon="-1.812020"><ele>2.0</ele></trkpt>
+      <trkpt lat="55.676786" lon="-1.811226"><ele>2.1</ele></trkpt>
+      <trkpt lat="55.677564" lon="-1.810421"><ele>2.3</ele></trkpt>
+      <trkpt lat="55.678331" lon="-1.809583"><ele>2.4</ele></trkpt>
+      <trkpt lat="55.679047" lon="-1.808612"><ele>2.5</ele></trkpt>
+      <trkpt lat="55.679644" lon="-1.807415"><ele>2.7</ele></trkpt>
+      <trkpt lat="55.680251" lon="-1.806235"><ele>2.8</ele></trkpt>
+      <trkpt lat="55.680862" lon="-1.805061"><ele>3.0</ele></trkpt>
+      <trkpt lat="55.681350" lon="-1.803717"><ele>3.3</ele></trkpt>
+      <trkpt lat="55.681784" lon="-1.802317"><ele>3.7</ele></trkpt>
+      <trkpt lat="55.682223" lon="-1.800922"><ele>4.0</ele></trkpt>
+      <trkpt lat="55.682638" lon="-1.799504"><ele>4.3</ele></trkpt>
+      <trkpt lat="55.683025" lon="-1.798060"><ele>4.6</ele></trkpt>
+      <trkpt lat="55.683375" lon="-1.796588"><ele>4.8</ele></trkpt>
+      <trkpt lat="55.683651" lon="-1.795067"><ele>5.1</ele></trkpt>
+      <trkpt lat="55.683849" lon="-1.793508"><ele>5.3</ele></trkpt>
+      <trkpt lat="55.683961" lon="-1.791922"><ele>5.5</ele></trkpt>
+      <trkpt lat="55.683890" lon="-1.790329"><ele>5.8</ele></trkpt>
+      <trkpt lat="55.683794" lon="-1.788740"><ele>6.1</ele></trkpt>
+      <trkpt lat="55.683682" lon="-1.787155"><ele>6.4</ele></trkpt>
+      <trkpt lat="55.683589" lon="-1.785565"><ele>6.8</ele></trkpt>
+      <trkpt lat="55.683399" lon="-1.784003"><ele>7.1</ele></trkpt>
+      <trkpt lat="55.683049" lon="-1.782531"><ele>7.2</ele></trkpt>
+      <trkpt lat="55.682609" lon="-1.781136"><ele>7.4</ele></trkpt>
+      <trkpt lat="55.682088" lon="-1.779832"><ele>7.5</ele></trkpt>
+      <trkpt lat="55.681524" lon="-1.778587"><ele>7.7</ele></trkpt>
+      <trkpt lat="55.680859" lon="-1.777509"><ele>7.9</ele></trkpt>
+      <trkpt lat="55.680160" lon="-1.776501"><ele>8.0</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
+EOF_ASSETS_TIDEWELL_GPX_CAUSEWAY_CROSSING_GPX
+cat > "${WEBROOT}/assets/tidewell/gpx/chalk-headland.gpx" <<'EOF_ASSETS_TIDEWELL_GPX_CHALK_HEADLAND_GPX'
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tidewell atlas" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Chalk Headland Circuit</name><desc>Up onto the downs, along the chalk edge and down to the beach for the return along the promenade.</desc></metadata>
+  <trk><name>Chalk Headland Circuit</name><type>walk</type>
+    <trkseg>
+      <trkpt lat="50.744506" lon="0.238809"><ele>2.9</ele></trkpt>
+      <trkpt lat="50.744053" lon="0.237579"><ele>2.7</ele></trkpt>
+      <trkpt lat="50.743737" lon="0.236245"><ele>2.5</ele></trkpt>
+      <trkpt lat="50.743392" lon="0.234930"><ele>2.4</ele></trkpt>
+      <trkpt lat="50.743041" lon="0.233619"><ele>3.4</ele></trkpt>
+      <trkpt lat="50.742685" lon="0.232311"><ele>3.5</ele></trkpt>
+      <trkpt lat="50.742336" lon="0.230999"><ele>4.6</ele></trkpt>
+      <trkpt lat="50.742043" lon="0.229653"><ele>5.9</ele></trkpt>
+      <trkpt lat="50.741705" lon="0.228333"><ele>8.7</ele></trkpt>
+      <trkpt lat="50.741417" lon="0.226984"><ele>12.9</ele></trkpt>
+      <trkpt lat="50.741221" lon="0.225594"><ele>16.8</ele></trkpt>
+      <trkpt lat="50.741052" lon="0.224196"><ele>21.6</ele></trkpt>
+      <trkpt lat="50.740975" lon="0.222778"><ele>26.6</ele></trkpt>
+      <trkpt lat="50.740921" lon="0.221357"><ele>32.2</ele></trkpt>
+      <trkpt lat="50.740868" lon="0.219936"><ele>38.7</ele></trkpt>
+      <trkpt lat="50.740933" lon="0.218516"><ele>45.5</ele></trkpt>
+      <trkpt lat="50.741139" lon="0.217130"><ele>51.7</ele></trkpt>
+      <trkpt lat="50.741397" lon="0.215766"><ele>57.4</ele></trkpt>
+      <trkpt lat="50.741759" lon="0.214462"><ele>65.0</ele></trkpt>
+      <trkpt lat="50.742090" lon="0.213138"><ele>73.0</ele></trkpt>
+      <trkpt lat="50.742383" lon="0.211792"><ele>79.6</ele></trkpt>
+      <trkpt lat="50.742618" lon="0.210417"><ele>84.3</ele></trkpt>
+      <trkpt lat="50.742891" lon="0.209061"><ele>87.8</ele></trkpt>
+      <trkpt lat="50.743202" lon="0.207725"><ele>91.4</ele></trkpt>
+      <trkpt lat="50.743529" lon="0.206398"><ele>95.0</ele></trkpt>
+      <trkpt lat="50.743968" lon="0.205155"><ele>98.2</ele></trkpt>
+      <trkpt lat="50.744399" lon="0.203904"><ele>100.0</ele></trkpt>
+      <trkpt lat="50.744845" lon="0.202667"><ele>101.6</ele></trkpt>
+      <trkpt lat="50.745366" lon="0.201506"><ele>102.2</ele></trkpt>
+      <trkpt lat="50.745858" lon="0.200314"><ele>103.5</ele></trkpt>
+      <trkpt lat="50.746370" lon="0.199142"><ele>103.5</ele></trkpt>
+      <trkpt lat="50.746912" lon="0.198005"><ele>101.8</ele></trkpt>
+      <trkpt lat="50.747518" lon="0.196951"><ele>98.2</ele></trkpt>
+      <trkpt lat="50.748110" lon="0.195878"><ele>95.4</ele></trkpt>
+      <trkpt lat="50.748774" lon="0.194915"><ele>93.4</ele></trkpt>
+      <trkpt lat="50.749404" lon="0.193897"><ele>92.1</ele></trkpt>
+      <trkpt lat="50.750087" lon="0.192969"><ele>91.3</ele></trkpt>
+      <trkpt lat="50.750791" lon="0.192080"><ele>88.6</ele></trkpt>
+      <trkpt lat="50.751465" lon="0.191136"><ele>86.2</ele></trkpt>
+      <trkpt lat="50.752139" lon="0.190190"><ele>85.6</ele></trkpt>
+      <trkpt lat="50.752786" lon="0.189200"><ele>84.4</ele></trkpt>
+      <trkpt lat="50.753515" lon="0.188363"><ele>83.1</ele></trkpt>
+      <trkpt lat="50.754214" lon="0.187464"><ele>80.4</ele></trkpt>
+      <trkpt lat="50.754957" lon="0.186660"><ele>78.9</ele></trkpt>
+      <trkpt lat="50.755712" lon="0.185882"><ele>76.8</ele></trkpt>
+      <trkpt lat="50.756534" lon="0.185301"><ele>75.6</ele></trkpt>
+      <trkpt lat="50.757379" lon="0.184807"><ele>73.8</ele></trkpt>
+      <trkpt lat="50.758263" lon="0.184533"><ele>70.9</ele></trkpt>
+      <trkpt lat="50.759155" lon="0.184332"><ele>67.6</ele></trkpt>
+      <trkpt lat="50.760056" lon="0.184295"><ele>64.1</ele></trkpt>
+      <trkpt lat="50.760956" lon="0.184230"><ele>60.9</ele></trkpt>
+      <trkpt lat="50.761857" lon="0.184244"><ele>56.9</ele></trkpt>
+      <trkpt lat="50.762757" lon="0.184205"><ele>50.6</ele></trkpt>
+      <trkpt lat="50.763658" lon="0.184241"><ele>43.8</ele></trkpt>
+      <trkpt lat="50.764546" lon="0.184479"><ele>38.3</ele></trkpt>
+      <trkpt lat="50.765399" lon="0.184936"><ele>34.5</ele></trkpt>
+      <trkpt lat="50.766222" lon="0.185517"><ele>30.1</ele></trkpt>
+      <trkpt lat="50.767025" lon="0.186163"><ele>25.9</ele></trkpt>
+      <trkpt lat="50.767808" lon="0.186866"><ele>21.4</ele></trkpt>
+      <trkpt lat="50.768526" lon="0.187727"><ele>18.3</ele></trkpt>
+      <trkpt lat="50.769221" lon="0.188633"><ele>16.1</ele></trkpt>
+      <trkpt lat="50.769885" lon="0.189596"><ele>13.0</ele></trkpt>
+      <trkpt lat="50.770553" lon="0.190551"><ele>9.8</ele></trkpt>
+      <trkpt lat="50.771209" lon="0.191528"><ele>7.4</ele></trkpt>
+      <trkpt lat="50.771853" lon="0.192524"><ele>5.5</ele></trkpt>
+      <trkpt lat="50.772409" lon="0.193645"><ele>5.0</ele></trkpt>
+      <trkpt lat="50.772998" lon="0.194724"><ele>5.0</ele></trkpt>
+      <trkpt lat="50.773547" lon="0.195853"><ele>4.4</ele></trkpt>
+      <trkpt lat="50.774138" lon="0.196928"><ele>3.3</ele></trkpt>
+      <trkpt lat="50.774725" lon="0.198009"><ele>2.7</ele></trkpt>
+      <trkpt lat="50.775261" lon="0.199154"><ele>2.7</ele></trkpt>
+      <trkpt lat="50.775797" lon="0.200299"><ele>2.9</ele></trkpt>
+      <trkpt lat="50.776206" lon="0.201568"><ele>2.2</ele></trkpt>
+      <trkpt lat="50.776480" lon="0.202926"><ele>2.2</ele></trkpt>
+      <trkpt lat="50.776676" lon="0.204316"><ele>2.0</ele></trkpt>
+      <trkpt lat="50.776784" lon="0.205731"><ele>2.1</ele></trkpt>
+      <trkpt lat="50.776766" lon="0.207155"><ele>2.1</ele></trkpt>
+      <trkpt lat="50.776800" lon="0.208579"><ele>2.2</ele></trkpt>
+      <trkpt lat="50.776766" lon="0.210002"><ele>2.2</ele></trkpt>
+      <trkpt lat="50.776637" lon="0.211412"><ele>2.6</ele></trkpt>
+      <trkpt lat="50.776511" lon="0.212823"><ele>2.8</ele></trkpt>
+      <trkpt lat="50.776387" lon="0.214234"><ele>2.8</ele></trkpt>
+      <trkpt lat="50.776229" lon="0.215637"><ele>2.8</ele></trkpt>
+      <trkpt lat="50.776038" lon="0.217029"><ele>3.6</ele></trkpt>
+      <trkpt lat="50.775788" lon="0.218397"><ele>3.6</ele></trkpt>
+      <trkpt lat="50.775436" lon="0.219709"><ele>3.6</ele></trkpt>
+      <trkpt lat="50.775092" lon="0.221026"><ele>3.2</ele></trkpt>
+      <trkpt lat="50.774625" lon="0.222245"><ele>3.5</ele></trkpt>
+      <trkpt lat="50.774130" lon="0.223435"><ele>3.4</ele></trkpt>
+      <trkpt lat="50.773584" lon="0.224568"><ele>3.4</ele></trkpt>
+      <trkpt lat="50.773067" lon="0.225735"><ele>4.3</ele></trkpt>
+      <trkpt lat="50.772592" lon="0.226945"><ele>4.7</ele></trkpt>
+      <trkpt lat="50.772075" lon="0.228112"><ele>4.3</ele></trkpt>
+      <trkpt lat="50.771449" lon="0.229136"><ele>4.7</ele></trkpt>
+      <trkpt lat="50.770788" lon="0.230104"><ele>6.3</ele></trkpt>
+      <trkpt lat="50.770137" lon="0.231089"><ele>7.2</ele></trkpt>
+      <trkpt lat="50.769494" lon="0.232086"><ele>8.7</ele></trkpt>
+      <trkpt lat="50.768831" lon="0.233051"><ele>11.9</ele></trkpt>
+      <trkpt lat="50.768135" lon="0.233954"><ele>15.3</ele></trkpt>
+      <trkpt lat="50.767453" lon="0.234885"><ele>19.4</ele></trkpt>
+      <trkpt lat="50.766801" lon="0.235868"><ele>24.9</ele></trkpt>
+      <trkpt lat="50.766127" lon="0.236815"><ele>29.9</ele></trkpt>
+      <trkpt lat="50.765402" lon="0.237659"><ele>35.1</ele></trkpt>
+      <trkpt lat="50.764624" lon="0.238377"><ele>40.0</ele></trkpt>
+      <trkpt lat="50.763785" lon="0.238895"><ele>46.8</ele></trkpt>
+      <trkpt lat="50.762931" lon="0.239351"><ele>53.8</ele></trkpt>
+      <trkpt lat="50.762071" lon="0.239773"><ele>59.5</ele></trkpt>
+      <trkpt lat="50.761202" lon="0.240152"><ele>63.5</ele></trkpt>
+      <trkpt lat="50.760346" lon="0.240596"><ele>68.9</ele></trkpt>
+      <trkpt lat="50.759510" lon="0.241127"><ele>73.1</ele></trkpt>
+      <trkpt lat="50.758630" lon="0.241429"><ele>75.4</ele></trkpt>
+      <trkpt lat="50.757730" lon="0.241496"><ele>78.5</ele></trkpt>
+      <trkpt lat="50.756832" lon="0.241602"><ele>82.0</ele></trkpt>
+      <trkpt lat="50.755934" lon="0.241489"><ele>83.4</ele></trkpt>
+      <trkpt lat="50.755033" lon="0.241451"><ele>84.7</ele></trkpt>
+      <trkpt lat="50.754147" lon="0.241190"><ele>85.2</ele></trkpt>
+      <trkpt lat="50.753254" lon="0.241007"><ele>85.1</ele></trkpt>
+      <trkpt lat="50.752382" lon="0.240648"><ele>84.1</ele></trkpt>
+      <trkpt lat="50.751512" lon="0.240282"><ele>84.5</ele></trkpt>
+      <trkpt lat="50.750640" lon="0.239920"><ele>84.9</ele></trkpt>
+      <trkpt lat="50.749817" lon="0.239340"><ele>85.5</ele></trkpt>
+      <trkpt lat="50.749001" lon="0.238739"><ele>85.8</ele></trkpt>
+      <trkpt lat="50.748219" lon="0.238032"><ele>85.7</ele></trkpt>
+      <trkpt lat="50.747432" lon="0.237338"><ele>86.6</ele></trkpt>
+      <trkpt lat="50.746627" lon="0.236699"><ele>86.8</ele></trkpt>
+      <trkpt lat="50.745875" lon="0.235915"><ele>84.8</ele></trkpt>
+      <trkpt lat="50.745161" lon="0.235047"><ele>83.4</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
+EOF_ASSETS_TIDEWELL_GPX_CHALK_HEADLAND_GPX
+cat > "${WEBROOT}/assets/tidewell/gpx/dune-gravel.gpx" <<'EOF_ASSETS_TIDEWELL_GPX_DUNE_GRAVEL_GPX'
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tidewell atlas" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Dune Gravel Traverse</name><desc>Gravel tracks through the dune forest with one sandy push near the beach café.</desc></metadata>
+  <trk><name>Dune Gravel Traverse</name><type>ride</type>
+    <trkseg>
+      <trkpt lat="53.280828" lon="4.750596"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.281681" lon="4.751076"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.282563" lon="4.751388"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.283435" lon="4.751763"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.284275" lon="4.752311"><ele>2.4</ele></trkpt>
+      <trkpt lat="53.285126" lon="4.752803"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.285992" lon="4.753220"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.286872" lon="4.753542"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.287731" lon="4.753995"><ele>3.0</ele></trkpt>
+      <trkpt lat="53.288607" lon="4.754351"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.289481" lon="4.754711"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.290358" lon="4.755056"><ele>3.4</ele></trkpt>
+      <trkpt lat="53.291252" lon="4.755251"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.292148" lon="4.755396"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.293032" lon="4.755694"><ele>3.7</ele></trkpt>
+      <trkpt lat="53.293918" lon="4.755959"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.294780" lon="4.756398"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.295609" lon="4.756988"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.296466" lon="4.757456"><ele>3.9</ele></trkpt>
+      <trkpt lat="53.297288" lon="4.758072"><ele>4.0</ele></trkpt>
+      <trkpt lat="53.298090" lon="4.758759"><ele>4.1</ele></trkpt>
+      <trkpt lat="53.298892" lon="4.759445"><ele>4.1</ele></trkpt>
+      <trkpt lat="53.299730" lon="4.759999"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.300598" lon="4.760398"><ele>4.3</ele></trkpt>
+      <trkpt lat="53.301445" lon="4.760915"><ele>4.4</ele></trkpt>
+      <trkpt lat="53.302298" lon="4.761397"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.303172" lon="4.761768"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.304052" lon="4.762088"><ele>5.1</ele></trkpt>
+      <trkpt lat="53.304940" lon="4.762341"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.305834" lon="4.762529"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.306732" lon="4.762657"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.307632" lon="4.762632"><ele>6.2</ele></trkpt>
+      <trkpt lat="53.308532" lon="4.762714"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.309432" lon="4.762657"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.310331" lon="4.762555"><ele>7.1</ele></trkpt>
+      <trkpt lat="53.311231" lon="4.762608"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.312132" lon="4.762584"><ele>7.6</ele></trkpt>
+      <trkpt lat="53.313030" lon="4.762702"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.313931" lon="4.762697"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.314832" lon="4.762685"><ele>8.3</ele></trkpt>
+      <trkpt lat="53.315727" lon="4.762508"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.316627" lon="4.762455"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.317527" lon="4.762388"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.318428" lon="4.762355"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.319326" lon="4.762234"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.320209" lon="4.761937"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.321098" lon="4.761693"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.321981" lon="4.761394"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.322872" lon="4.761169"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.323756" lon="4.760876"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.324650" lon="4.760691"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.325550" lon="4.760647"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.326451" lon="4.760665"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.327352" lon="4.760642"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.328248" lon="4.760491"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.329149" lon="4.760515"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.330044" lon="4.760689"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.330943" lon="4.760796"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.331839" lon="4.760940"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.332739" lon="4.761027"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.333639" lon="4.760995"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.334540" lon="4.761047"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.335435" lon="4.761219"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.336333" lon="4.761331"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.337234" lon="4.761310"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.338134" lon="4.761231"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.339034" lon="4.761170"><ele>12.6</ele></trkpt>
+      <trkpt lat="53.339933" lon="4.761256"><ele>12.7</ele></trkpt>
+      <trkpt lat="53.340827" lon="4.761446"><ele>12.9</ele></trkpt>
+      <trkpt lat="53.341711" lon="4.761738"><ele>13.1</ele></trkpt>
+      <trkpt lat="53.342588" lon="4.762084"><ele>13.2</ele></trkpt>
+      <trkpt lat="53.343456" lon="4.762485"><ele>13.4</ele></trkpt>
+      <trkpt lat="53.344322" lon="4.762903"><ele>13.5</ele></trkpt>
+      <trkpt lat="53.345195" lon="4.763276"><ele>13.8</ele></trkpt>
+      <trkpt lat="53.346065" lon="4.763668"><ele>13.9</ele></trkpt>
+      <trkpt lat="53.346953" lon="4.763925"><ele>14.2</ele></trkpt>
+      <trkpt lat="53.347842" lon="4.764170"><ele>14.4</ele></trkpt>
+      <trkpt lat="53.348722" lon="4.764489"><ele>14.6</ele></trkpt>
+      <trkpt lat="53.349609" lon="4.764751"><ele>14.7</ele></trkpt>
+      <trkpt lat="53.350472" lon="4.765184"><ele>14.8</ele></trkpt>
+      <trkpt lat="53.351341" lon="4.765585"><ele>15.0</ele></trkpt>
+      <trkpt lat="53.352227" lon="4.765856"><ele>15.1</ele></trkpt>
+      <trkpt lat="53.353088" lon="4.766302"><ele>15.3</ele></trkpt>
+      <trkpt lat="53.353918" lon="4.766889"><ele>15.5</ele></trkpt>
+      <trkpt lat="53.354722" lon="4.767570"><ele>15.6</ele></trkpt>
+      <trkpt lat="53.355511" lon="4.768298"><ele>15.8</ele></trkpt>
+      <trkpt lat="53.356281" lon="4.769081"><ele>15.9</ele></trkpt>
+      <trkpt lat="53.357025" lon="4.769932"><ele>16.1</ele></trkpt>
+      <trkpt lat="53.357720" lon="4.770893"><ele>16.3</ele></trkpt>
+      <trkpt lat="53.358459" lon="4.771757"><ele>16.5</ele></trkpt>
+      <trkpt lat="53.359249" lon="4.772483"><ele>16.7</ele></trkpt>
+      <trkpt lat="53.360046" lon="4.773184"><ele>17.0</ele></trkpt>
+      <trkpt lat="53.360857" lon="4.773843"><ele>17.2</ele></trkpt>
+      <trkpt lat="53.361667" lon="4.774503"><ele>17.5</ele></trkpt>
+      <trkpt lat="53.362480" lon="4.775155"><ele>17.7</ele></trkpt>
+      <trkpt lat="53.363283" lon="4.775837"><ele>18.0</ele></trkpt>
+      <trkpt lat="53.364094" lon="4.776495"><ele>18.2</ele></trkpt>
+      <trkpt lat="53.364855" lon="4.777303"><ele>18.4</ele></trkpt>
+      <trkpt lat="53.365560" lon="4.778244"><ele>18.6</ele></trkpt>
+      <trkpt lat="53.366287" lon="4.779136"><ele>18.7</ele></trkpt>
+      <trkpt lat="53.367054" lon="4.779929"><ele>18.9</ele></trkpt>
+      <trkpt lat="53.367759" lon="4.780868"><ele>19.1</ele></trkpt>
+      <trkpt lat="53.368470" lon="4.781795"><ele>19.3</ele></trkpt>
+      <trkpt lat="53.369187" lon="4.782709"><ele>19.5</ele></trkpt>
+      <trkpt lat="53.369865" lon="4.783704"><ele>19.7</ele></trkpt>
+      <trkpt lat="53.370497" lon="4.784779"><ele>20.0</ele></trkpt>
+      <trkpt lat="53.371108" lon="4.785888"><ele>20.2</ele></trkpt>
+      <trkpt lat="53.371771" lon="4.786912"><ele>20.4</ele></trkpt>
+      <trkpt lat="53.372440" lon="4.787922"><ele>20.6</ele></trkpt>
+      <trkpt lat="53.373037" lon="4.789053"><ele>20.9</ele></trkpt>
+      <trkpt lat="53.373631" lon="4.790189"><ele>21.2</ele></trkpt>
+      <trkpt lat="53.374269" lon="4.791255"><ele>21.5</ele></trkpt>
+      <trkpt lat="53.374906" lon="4.792323"><ele>21.8</ele></trkpt>
+      <trkpt lat="53.375513" lon="4.793439"><ele>22.2</ele></trkpt>
+      <trkpt lat="53.376147" lon="4.794512"><ele>22.5</ele></trkpt>
+      <trkpt lat="53.376789" lon="4.795572"><ele>22.8</ele></trkpt>
+      <trkpt lat="53.377372" lon="4.796722"><ele>23.1</ele></trkpt>
+      <trkpt lat="53.378016" lon="4.797779"><ele>23.4</ele></trkpt>
+      <trkpt lat="53.378631" lon="4.798883"><ele>23.7</ele></trkpt>
+      <trkpt lat="53.379233" lon="4.800006"><ele>24.1</ele></trkpt>
+      <trkpt lat="53.379890" lon="4.801040"><ele>24.4</ele></trkpt>
+      <trkpt lat="53.380583" lon="4.802004"><ele>24.7</ele></trkpt>
+      <trkpt lat="53.381211" lon="4.803088"><ele>25.0</ele></trkpt>
+      <trkpt lat="53.381814" lon="4.804210"><ele>25.3</ele></trkpt>
+      <trkpt lat="53.382433" lon="4.805307"><ele>25.5</ele></trkpt>
+      <trkpt lat="53.383034" lon="4.806431"><ele>25.8</ele></trkpt>
+      <trkpt lat="53.383603" lon="4.807603"><ele>26.1</ele></trkpt>
+      <trkpt lat="53.384149" lon="4.808804"><ele>26.3</ele></trkpt>
+      <trkpt lat="53.384641" lon="4.810070"><ele>26.6</ele></trkpt>
+      <trkpt lat="53.385082" lon="4.811387"><ele>26.8</ele></trkpt>
+      <trkpt lat="53.385546" lon="4.812682"><ele>27.0</ele></trkpt>
+      <trkpt lat="53.386032" lon="4.813954"><ele>27.2</ele></trkpt>
+      <trkpt lat="53.386589" lon="4.815141"><ele>27.3</ele></trkpt>
+      <trkpt lat="53.387191" lon="4.816264"><ele>27.4</ele></trkpt>
+      <trkpt lat="53.387836" lon="4.817319"><ele>27.5</ele></trkpt>
+      <trkpt lat="53.388542" lon="4.818258"><ele>27.6</ele></trkpt>
+      <trkpt lat="53.389219" lon="4.819253"><ele>27.7</ele></trkpt>
+      <trkpt lat="53.389933" lon="4.820175"><ele>27.7</ele></trkpt>
+      <trkpt lat="53.390648" lon="4.821095"><ele>27.8</ele></trkpt>
+      <trkpt lat="53.391396" lon="4.821937"><ele>27.9</ele></trkpt>
+      <trkpt lat="53.392087" lon="4.822906"><ele>28.1</ele></trkpt>
+      <trkpt lat="53.392776" lon="4.823880"><ele>28.2</ele></trkpt>
+      <trkpt lat="53.393398" lon="4.824973"><ele>28.3</ele></trkpt>
+      <trkpt lat="53.394015" lon="4.826073"><ele>28.4</ele></trkpt>
+      <trkpt lat="53.394585" lon="4.827243"><ele>28.5</ele></trkpt>
+      <trkpt lat="53.395135" lon="4.828440"><ele>28.7</ele></trkpt>
+      <trkpt lat="53.395760" lon="4.829529"><ele>28.8</ele></trkpt>
+      <trkpt lat="53.396426" lon="4.830545"><ele>29.0</ele></trkpt>
+      <trkpt lat="53.397108" lon="4.831533"><ele>29.1</ele></trkpt>
+      <trkpt lat="53.397776" lon="4.832545"><ele>29.3</ele></trkpt>
+      <trkpt lat="53.398471" lon="4.833507"><ele>29.3</ele></trkpt>
+      <trkpt lat="53.399144" lon="4.834512"><ele>29.4</ele></trkpt>
+      <trkpt lat="53.399833" lon="4.835485"><ele>29.4</ele></trkpt>
+      <trkpt lat="53.400471" lon="4.836552"><ele>29.4</ele></trkpt>
+      <trkpt lat="53.401055" lon="4.837703"><ele>29.4</ele></trkpt>
+      <trkpt lat="53.401652" lon="4.838834"><ele>29.5</ele></trkpt>
+      <trkpt lat="53.402179" lon="4.840060"><ele>29.4</ele></trkpt>
+      <trkpt lat="53.402769" lon="4.841202"><ele>29.5</ele></trkpt>
+      <trkpt lat="53.403430" lon="4.842229"><ele>29.5</ele></trkpt>
+      <trkpt lat="53.404076" lon="4.843283"><ele>29.6</ele></trkpt>
+      <trkpt lat="53.404742" lon="4.844299"><ele>29.6</ele></trkpt>
+      <trkpt lat="53.405431" lon="4.845273"><ele>29.6</ele></trkpt>
+      <trkpt lat="53.406173" lon="4.846129"><ele>29.7</ele></trkpt>
+      <trkpt lat="53.406934" lon="4.846940"><ele>29.8</ele></trkpt>
+      <trkpt lat="53.407647" lon="4.847863"><ele>29.8</ele></trkpt>
+      <trkpt lat="53.408415" lon="4.848652"><ele>30.0</ele></trkpt>
+      <trkpt lat="53.409221" lon="4.849329"><ele>30.1</ele></trkpt>
+      <trkpt lat="53.409996" lon="4.850099"><ele>30.2</ele></trkpt>
+      <trkpt lat="53.410750" lon="4.850927"><ele>30.4</ele></trkpt>
+      <trkpt lat="53.411502" lon="4.851758"><ele>30.6</ele></trkpt>
+      <trkpt lat="53.412284" lon="4.852508"><ele>30.7</ele></trkpt>
+      <trkpt lat="53.413010" lon="4.853404"><ele>30.8</ele></trkpt>
+      <trkpt lat="53.413677" lon="4.854419"><ele>30.9</ele></trkpt>
+      <trkpt lat="53.414321" lon="4.855476"><ele>31.0</ele></trkpt>
+      <trkpt lat="53.415020" lon="4.856430"><ele>31.0</ele></trkpt>
+      <trkpt lat="53.415760" lon="4.857292"><ele>31.0</ele></trkpt>
+      <trkpt lat="53.416453" lon="4.858258"><ele>31.0</ele></trkpt>
+      <trkpt lat="53.417087" lon="4.859332"><ele>31.0</ele></trkpt>
+      <trkpt lat="53.417672" lon="4.860483"><ele>31.0</ele></trkpt>
+      <trkpt lat="53.418292" lon="4.861578"><ele>30.9</ele></trkpt>
+      <trkpt lat="53.418841" lon="4.862777"><ele>30.8</ele></trkpt>
+      <trkpt lat="53.419399" lon="4.863964"><ele>30.7</ele></trkpt>
+      <trkpt lat="53.419974" lon="4.865128"><ele>30.6</ele></trkpt>
+      <trkpt lat="53.420528" lon="4.866320"><ele>30.4</ele></trkpt>
+      <trkpt lat="53.421007" lon="4.867600"><ele>30.2</ele></trkpt>
+      <trkpt lat="53.421441" lon="4.868925"><ele>30.1</ele></trkpt>
+      <trkpt lat="53.421852" lon="4.870270"><ele>29.9</ele></trkpt>
+      <trkpt lat="53.422181" lon="4.871678"><ele>29.8</ele></trkpt>
+      <trkpt lat="53.422589" lon="4.873026"><ele>29.7</ele></trkpt>
+      <trkpt lat="53.423056" lon="4.874319"><ele>29.5</ele></trkpt>
+      <trkpt lat="53.423508" lon="4.875626"><ele>29.4</ele></trkpt>
+      <trkpt lat="53.424027" lon="4.876862"><ele>29.3</ele></trkpt>
+      <trkpt lat="53.424511" lon="4.878138"><ele>29.1</ele></trkpt>
+      <trkpt lat="53.424967" lon="4.879441"><ele>29.0</ele></trkpt>
+      <trkpt lat="53.425361" lon="4.880801"><ele>28.8</ele></trkpt>
+      <trkpt lat="53.425679" lon="4.882215"><ele>28.7</ele></trkpt>
+      <trkpt lat="53.426079" lon="4.883570"><ele>28.5</ele></trkpt>
+      <trkpt lat="53.426543" lon="4.884866"><ele>28.4</ele></trkpt>
+      <trkpt lat="53.427031" lon="4.886137"><ele>28.3</ele></trkpt>
+      <trkpt lat="53.427477" lon="4.887451"><ele>28.3</ele></trkpt>
+      <trkpt lat="53.427826" lon="4.888844"><ele>28.1</ele></trkpt>
+      <trkpt lat="53.428157" lon="4.890251"><ele>27.9</ele></trkpt>
+      <trkpt lat="53.428538" lon="4.891621"><ele>27.7</ele></trkpt>
+      <trkpt lat="53.428932" lon="4.892981"><ele>27.5</ele></trkpt>
+      <trkpt lat="53.429250" lon="4.894395"><ele>27.2</ele></trkpt>
+      <trkpt lat="53.429499" lon="4.895849"><ele>26.9</ele></trkpt>
+      <trkpt lat="53.429837" lon="4.897251"><ele>26.6</ele></trkpt>
+      <trkpt lat="53.430091" lon="4.898701"><ele>26.3</ele></trkpt>
+      <trkpt lat="53.430423" lon="4.900107"><ele>26.0</ele></trkpt>
+      <trkpt lat="53.430652" lon="4.901569"><ele>25.6</ele></trkpt>
+      <trkpt lat="53.430969" lon="4.902985"><ele>25.3</ele></trkpt>
+      <trkpt lat="53.431375" lon="4.904334"><ele>24.9</ele></trkpt>
+      <trkpt lat="53.431745" lon="4.905713"><ele>24.6</ele></trkpt>
+      <trkpt lat="53.432070" lon="4.907123"><ele>24.3</ele></trkpt>
+      <trkpt lat="53.432335" lon="4.908569"><ele>24.1</ele></trkpt>
+      <trkpt lat="53.432547" lon="4.910039"><ele>23.9</ele></trkpt>
+      <trkpt lat="53.432662" lon="4.911538"><ele>23.7</ele></trkpt>
+      <trkpt lat="53.432782" lon="4.913037"><ele>23.5</ele></trkpt>
+      <trkpt lat="53.432899" lon="4.914536"><ele>23.2</ele></trkpt>
+      <trkpt lat="53.433023" lon="4.916034"><ele>23.0</ele></trkpt>
+      <trkpt lat="53.433050" lon="4.917546"><ele>22.8</ele></trkpt>
+      <trkpt lat="53.433102" lon="4.919055"><ele>22.6</ele></trkpt>
+      <trkpt lat="53.433091" lon="4.920567"><ele>22.3</ele></trkpt>
+      <trkpt lat="53.433081" lon="4.922080"><ele>22.1</ele></trkpt>
+      <trkpt lat="53.433114" lon="4.923591"><ele>21.9</ele></trkpt>
+      <trkpt lat="53.433074" lon="4.925101"><ele>21.7</ele></trkpt>
+      <trkpt lat="53.433089" lon="4.926613"><ele>21.5</ele></trkpt>
+      <trkpt lat="53.433179" lon="4.928118"><ele>21.2</ele></trkpt>
+      <trkpt lat="53.433261" lon="4.929624"><ele>20.9</ele></trkpt>
+      <trkpt lat="53.433358" lon="4.931127"><ele>20.7</ele></trkpt>
+      <trkpt lat="53.433496" lon="4.932622"><ele>20.3</ele></trkpt>
+      <trkpt lat="53.433694" lon="4.934097"><ele>20.0</ele></trkpt>
+      <trkpt lat="53.433858" lon="4.935584"><ele>19.7</ele></trkpt>
+      <trkpt lat="53.434042" lon="4.937064"><ele>19.4</ele></trkpt>
+      <trkpt lat="53.434278" lon="4.938524"><ele>19.2</ele></trkpt>
+      <trkpt lat="53.434415" lon="4.940018"><ele>18.9</ele></trkpt>
+      <trkpt lat="53.434496" lon="4.941524"><ele>18.6</ele></trkpt>
+      <trkpt lat="53.434620" lon="4.943022"><ele>18.3</ele></trkpt>
+      <trkpt lat="53.434658" lon="4.944533"><ele>18.1</ele></trkpt>
+      <trkpt lat="53.434739" lon="4.946039"><ele>17.8</ele></trkpt>
+      <trkpt lat="53.434766" lon="4.947551"><ele>17.6</ele></trkpt>
+      <trkpt lat="53.434699" lon="4.949059"><ele>17.5</ele></trkpt>
+      <trkpt lat="53.434596" lon="4.950561"><ele>17.4</ele></trkpt>
+      <trkpt lat="53.434412" lon="4.952041"><ele>17.4</ele></trkpt>
+      <trkpt lat="53.434172" lon="4.953499"><ele>17.4</ele></trkpt>
+      <trkpt lat="53.434020" lon="4.954990"><ele>17.4</ele></trkpt>
+      <trkpt lat="53.433846" lon="4.956473"><ele>17.4</ele></trkpt>
+      <trkpt lat="53.433747" lon="4.957976"><ele>17.4</ele></trkpt>
+      <trkpt lat="53.433565" lon="4.959457"><ele>17.5</ele></trkpt>
+      <trkpt lat="53.433359" lon="4.960930"><ele>17.6</ele></trkpt>
+      <trkpt lat="53.433256" lon="4.962432"><ele>17.7</ele></trkpt>
+      <trkpt lat="53.433204" lon="4.963942"><ele>17.7</ele></trkpt>
+      <trkpt lat="53.433107" lon="4.965445"><ele>17.7</ele></trkpt>
+      <trkpt lat="53.432921" lon="4.966925"><ele>17.6</ele></trkpt>
+      <trkpt lat="53.432811" lon="4.968425"><ele>17.5</ele></trkpt>
+      <trkpt lat="53.432649" lon="4.969913"><ele>17.3</ele></trkpt>
+      <trkpt lat="53.432429" lon="4.971379"><ele>17.0</ele></trkpt>
+      <trkpt lat="53.432127" lon="4.972804"><ele>16.8</ele></trkpt>
+      <trkpt lat="53.431926" lon="4.974278"><ele>16.6</ele></trkpt>
+      <trkpt lat="53.431633" lon="4.975707"><ele>16.3</ele></trkpt>
+      <trkpt lat="53.431287" lon="4.977104"><ele>16.0</ele></trkpt>
+      <trkpt lat="53.431015" lon="4.978546"><ele>15.7</ele></trkpt>
+      <trkpt lat="53.430700" lon="4.979962"><ele>15.4</ele></trkpt>
+      <trkpt lat="53.430308" lon="4.981324"><ele>15.0</ele></trkpt>
+      <trkpt lat="53.429902" lon="4.982674"><ele>14.6</ele></trkpt>
+      <trkpt lat="53.429548" lon="4.984064"><ele>14.2</ele></trkpt>
+      <trkpt lat="53.429177" lon="4.985442"><ele>13.9</ele></trkpt>
+      <trkpt lat="53.428778" lon="4.986798"><ele>13.6</ele></trkpt>
+      <trkpt lat="53.428414" lon="4.988181"><ele>13.3</ele></trkpt>
+      <trkpt lat="53.427977" lon="4.989503"><ele>12.9</ele></trkpt>
+      <trkpt lat="53.427475" lon="4.990758"><ele>12.6</ele></trkpt>
+      <trkpt lat="53.426921" lon="4.991950"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.426292" lon="4.993032"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.425648" lon="4.994090"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.424992" lon="4.995126"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.424306" lon="4.996106"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.423659" lon="4.997158"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.423050" lon="4.998273"><ele>10.5</ele></trkpt>
+      <trkpt lat="53.422477" lon="4.999439"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.421847" lon="5.000520"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.421238" lon="5.001634"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.420654" lon="5.002785"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.420062" lon="5.003924"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.419471" lon="5.005066"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.418932" lon="5.006276"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.418421" lon="5.007521"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.417954" lon="5.008814"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.417569" lon="5.010181"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.417193" lon="5.011554"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.416887" lon="5.012976"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.416590" lon="5.014403"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.416367" lon="5.015868"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.416086" lon="5.017304"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.415741" lon="5.018701"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.415409" lon="5.020106"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.415127" lon="5.021541"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.414811" lon="5.022957"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.414558" lon="5.024407"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.414342" lon="5.025875"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.414057" lon="5.027309"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.413737" lon="5.028722"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.413393" lon="5.030118"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.413070" lon="5.031530"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.412663" lon="5.032878"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.412204" lon="5.034178"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.411699" lon="5.035431"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.411145" lon="5.036622"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.410530" lon="5.037726"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.409952" lon="5.038886"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.409320" lon="5.039962"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.408636" lon="5.040946"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.407934" lon="5.041894"><ele>9.0</ele></trkpt>
+      <trkpt lat="53.407295" lon="5.042958"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.406714" lon="5.044114"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.406070" lon="5.045170"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.405453" lon="5.046272"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.404916" lon="5.047486"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.404324" lon="5.048623"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.403680" lon="5.049681"><ele>9.0</ele></trkpt>
+      <trkpt lat="53.403109" lon="5.050850"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.402546" lon="5.052029"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.401952" lon="5.053166"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.401396" lon="5.054354"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.400875" lon="5.055587"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.400430" lon="5.056901"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.399967" lon="5.058197"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.399479" lon="5.059467"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.398915" lon="5.060645"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.398286" lon="5.061727"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.397737" lon="5.062925"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.397244" lon="5.064189"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.396754" lon="5.065458"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.396239" lon="5.066697"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.395750" lon="5.067966"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.395208" lon="5.069173"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.394665" lon="5.070379"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.394099" lon="5.071553"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.393549" lon="5.072750"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.392962" lon="5.073896"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.392443" lon="5.075131"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.391922" lon="5.076364"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.391480" lon="5.077681"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.391051" lon="5.079008"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.390533" lon="5.080244"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.390003" lon="5.081466"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.389539" lon="5.082761"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.389090" lon="5.084071"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.388676" lon="5.085413"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.388209" lon="5.086705"><ele>12.5</ele></trkpt>
+      <trkpt lat="53.387675" lon="5.087921"><ele>12.6</ele></trkpt>
+      <trkpt lat="53.387228" lon="5.089232"><ele>12.8</ele></trkpt>
+      <trkpt lat="53.386758" lon="5.090521"><ele>13.0</ele></trkpt>
+      <trkpt lat="53.386381" lon="5.091893"><ele>13.2</ele></trkpt>
+      <trkpt lat="53.385968" lon="5.093235"><ele>13.3</ele></trkpt>
+      <trkpt lat="53.385556" lon="5.094579"><ele>13.4</ele></trkpt>
+      <trkpt lat="53.385208" lon="5.095972"><ele>13.5</ele></trkpt>
+      <trkpt lat="53.384867" lon="5.097370"><ele>13.6</ele></trkpt>
+      <trkpt lat="53.384605" lon="5.098815"><ele>13.7</ele></trkpt>
+      <trkpt lat="53.384304" lon="5.100239"><ele>13.7</ele></trkpt>
+      <trkpt lat="53.383941" lon="5.101621"><ele>13.8</ele></trkpt>
+      <trkpt lat="53.383514" lon="5.102951"><ele>13.8</ele></trkpt>
+      <trkpt lat="53.383174" lon="5.104350"><ele>13.8</ele></trkpt>
+      <trkpt lat="53.382850" lon="5.105759"><ele>13.7</ele></trkpt>
+      <trkpt lat="53.382478" lon="5.107135"><ele>13.7</ele></trkpt>
+      <trkpt lat="53.382181" lon="5.108561"><ele>13.6</ele></trkpt>
+      <trkpt lat="53.381847" lon="5.109963"><ele>13.6</ele></trkpt>
+      <trkpt lat="53.381507" lon="5.111362"><ele>13.5</ele></trkpt>
+      <trkpt lat="53.381213" lon="5.112790"><ele>13.5</ele></trkpt>
+      <trkpt lat="53.380930" lon="5.114224"><ele>13.5</ele></trkpt>
+      <trkpt lat="53.380746" lon="5.115702"><ele>13.5</ele></trkpt>
+      <trkpt lat="53.380464" lon="5.117137"><ele>13.5</ele></trkpt>
+      <trkpt lat="53.380102" lon="5.118520"><ele>13.5</ele></trkpt>
+      <trkpt lat="53.379734" lon="5.119898"><ele>13.6</ele></trkpt>
+      <trkpt lat="53.379450" lon="5.121332"><ele>13.6</ele></trkpt>
+      <trkpt lat="53.379181" lon="5.122773"><ele>13.7</ele></trkpt>
+      <trkpt lat="53.378904" lon="5.124210"><ele>13.9</ele></trkpt>
+      <trkpt lat="53.378623" lon="5.125645"><ele>14.0</ele></trkpt>
+      <trkpt lat="53.378301" lon="5.127056"><ele>14.2</ele></trkpt>
+      <trkpt lat="53.378043" lon="5.128503"><ele>14.5</ele></trkpt>
+      <trkpt lat="53.377784" lon="5.129949"><ele>14.7</ele></trkpt>
+      <trkpt lat="53.377582" lon="5.131421"><ele>15.0</ele></trkpt>
+      <trkpt lat="53.377368" lon="5.132888"><ele>15.3</ele></trkpt>
+      <trkpt lat="53.377078" lon="5.134318"><ele>15.6</ele></trkpt>
+      <trkpt lat="53.376818" lon="5.135764"><ele>16.0</ele></trkpt>
+      <trkpt lat="53.376594" lon="5.137226"><ele>16.2</ele></trkpt>
+      <trkpt lat="53.376311" lon="5.138660"><ele>16.5</ele></trkpt>
+      <trkpt lat="53.375937" lon="5.140034"><ele>16.8</ele></trkpt>
+      <trkpt lat="53.375508" lon="5.141362"><ele>17.1</ele></trkpt>
+      <trkpt lat="53.375132" lon="5.142735"><ele>17.4</ele></trkpt>
+      <trkpt lat="53.374752" lon="5.144104"><ele>17.7</ele></trkpt>
+      <trkpt lat="53.374372" lon="5.145473"><ele>17.9</ele></trkpt>
+      <trkpt lat="53.373901" lon="5.146760"><ele>18.2</ele></trkpt>
+      <trkpt lat="53.373462" lon="5.148078"><ele>18.4</ele></trkpt>
+      <trkpt lat="53.373043" lon="5.149415"><ele>18.6</ele></trkpt>
+      <trkpt lat="53.372702" lon="5.150813"><ele>18.8</ele></trkpt>
+      <trkpt lat="53.372454" lon="5.152264"><ele>19.1</ele></trkpt>
+      <trkpt lat="53.372145" lon="5.153683"><ele>19.3</ele></trkpt>
+      <trkpt lat="53.371807" lon="5.155083"><ele>19.7</ele></trkpt>
+      <trkpt lat="53.371487" lon="5.156494"><ele>20.1</ele></trkpt>
+      <trkpt lat="53.371125" lon="5.157877"><ele>20.4</ele></trkpt>
+      <trkpt lat="53.370678" lon="5.159188"><ele>20.8</ele></trkpt>
+      <trkpt lat="53.370163" lon="5.160427"><ele>21.1</ele></trkpt>
+      <trkpt lat="53.369603" lon="5.161610"><ele>21.4</ele></trkpt>
+      <trkpt lat="53.369053" lon="5.162806"><ele>21.7</ele></trkpt>
+      <trkpt lat="53.368568" lon="5.164078"><ele>22.1</ele></trkpt>
+      <trkpt lat="53.368047" lon="5.165310"><ele>22.5</ele></trkpt>
+      <trkpt lat="53.367593" lon="5.166614"><ele>22.8</ele></trkpt>
+      <trkpt lat="53.367219" lon="5.167988"><ele>23.2</ele></trkpt>
+      <trkpt lat="53.366766" lon="5.169293"><ele>23.6</ele></trkpt>
+      <trkpt lat="53.366334" lon="5.170617"><ele>24.0</ele></trkpt>
+      <trkpt lat="53.365944" lon="5.171979"><ele>24.3</ele></trkpt>
+      <trkpt lat="53.365543" lon="5.173331"><ele>24.6</ele></trkpt>
+      <trkpt lat="53.365195" lon="5.174723"><ele>24.9</ele></trkpt>
+      <trkpt lat="53.364895" lon="5.176147"><ele>25.3</ele></trkpt>
+      <trkpt lat="53.364498" lon="5.177502"><ele>25.6</ele></trkpt>
+      <trkpt lat="53.364192" lon="5.178922"><ele>25.9</ele></trkpt>
+      <trkpt lat="53.363841" lon="5.180313"><ele>26.3</ele></trkpt>
+      <trkpt lat="53.363538" lon="5.181734"><ele>26.5</ele></trkpt>
+      <trkpt lat="53.363263" lon="5.183172"><ele>26.7</ele></trkpt>
+      <trkpt lat="53.362981" lon="5.184606"><ele>27.0</ele></trkpt>
+      <trkpt lat="53.362745" lon="5.186063"><ele>27.1</ele></trkpt>
+      <trkpt lat="53.362413" lon="5.187466"><ele>27.3</ele></trkpt>
+      <trkpt lat="53.362104" lon="5.188884"><ele>27.4</ele></trkpt>
+      <trkpt lat="53.361883" lon="5.190348"><ele>27.5</ele></trkpt>
+      <trkpt lat="53.361603" lon="5.191783"><ele>27.8</ele></trkpt>
+      <trkpt lat="53.361374" lon="5.193243"><ele>28.0</ele></trkpt>
+      <trkpt lat="53.361251" lon="5.194738"><ele>28.2</ele></trkpt>
+      <trkpt lat="53.361196" lon="5.196245"><ele>28.3</ele></trkpt>
+      <trkpt lat="53.361220" lon="5.197754"><ele>28.4</ele></trkpt>
+      <trkpt lat="53.361293" lon="5.199259"><ele>28.6</ele></trkpt>
+      <trkpt lat="53.361444" lon="5.200747"><ele>28.8</ele></trkpt>
+      <trkpt lat="53.361676" lon="5.202206"><ele>29.0</ele></trkpt>
+      <trkpt lat="53.361981" lon="5.203627"><ele>29.2</ele></trkpt>
+      <trkpt lat="53.362263" lon="5.205060"><ele>29.3</ele></trkpt>
+      <trkpt lat="53.362538" lon="5.206498"><ele>29.5</ele></trkpt>
+      <trkpt lat="53.362829" lon="5.207926"><ele>29.6</ele></trkpt>
+      <trkpt lat="53.363113" lon="5.209359"><ele>29.8</ele></trkpt>
+      <trkpt lat="53.363342" lon="5.210819"><ele>29.9</ele></trkpt>
+      <trkpt lat="53.363643" lon="5.212242"><ele>30.0</ele></trkpt>
+      <trkpt lat="53.363927" lon="5.213675"><ele>30.1</ele></trkpt>
+      <trkpt lat="53.364221" lon="5.215102"><ele>30.2</ele></trkpt>
+      <trkpt lat="53.364517" lon="5.216528"><ele>30.3</ele></trkpt>
+      <trkpt lat="53.364806" lon="5.217958"><ele>30.4</ele></trkpt>
+      <trkpt lat="53.365108" lon="5.219380"><ele>30.7</ele></trkpt>
+      <trkpt lat="53.365321" lon="5.220847"><ele>30.9</ele></trkpt>
+      <trkpt lat="53.365535" lon="5.222314"><ele>31.1</ele></trkpt>
+      <trkpt lat="53.365822" lon="5.223745"><ele>31.4</ele></trkpt>
+      <trkpt lat="53.366200" lon="5.225115"><ele>31.7</ele></trkpt>
+      <trkpt lat="53.366537" lon="5.226515"><ele>31.9</ele></trkpt>
+      <trkpt lat="53.366823" lon="5.227947"><ele>32.1</ele></trkpt>
+      <trkpt lat="53.367144" lon="5.229358"><ele>32.3</ele></trkpt>
+      <trkpt lat="53.367520" lon="5.230730"><ele>32.4</ele></trkpt>
+      <trkpt lat="53.367811" lon="5.232159"><ele>32.6</ele></trkpt>
+      <trkpt lat="53.368040" lon="5.233619"><ele>32.8</ele></trkpt>
+      <trkpt lat="53.368204" lon="5.235104"><ele>32.9</ele></trkpt>
+      <trkpt lat="53.368427" lon="5.236567"><ele>33.0</ele></trkpt>
+      <trkpt lat="53.368585" lon="5.238053"><ele>33.1</ele></trkpt>
+      <trkpt lat="53.368756" lon="5.239536"><ele>33.2</ele></trkpt>
+      <trkpt lat="53.369003" lon="5.240988"><ele>33.3</ele></trkpt>
+      <trkpt lat="53.369217" lon="5.242455"><ele>33.3</ele></trkpt>
+      <trkpt lat="53.369341" lon="5.243950"><ele>33.2</ele></trkpt>
+      <trkpt lat="53.369564" lon="5.245413"><ele>33.3</ele></trkpt>
+      <trkpt lat="53.369820" lon="5.246861"><ele>33.3</ele></trkpt>
+      <trkpt lat="53.369994" lon="5.248343"><ele>33.3</ele></trkpt>
+      <trkpt lat="53.370216" lon="5.249806"><ele>33.4</ele></trkpt>
+      <trkpt lat="53.370488" lon="5.251245"><ele>33.5</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
+EOF_ASSETS_TIDEWELL_GPX_DUNE_GRAVEL_GPX
+cat > "${WEBROOT}/assets/tidewell/gpx/estuary-ride.gpx" <<'EOF_ASSETS_TIDEWELL_GPX_ESTUARY_RIDE_GPX'
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tidewell atlas" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Estuary Ride</name><desc>A gentle ride around the estuary on quiet lanes and an old railway line, with two ferry options to shorten it.</desc></metadata>
+  <trk><name>Estuary Ride</name><type>ride</type>
+    <trkseg>
+      <trkpt lat="51.811733" lon="1.118608"><ele>4.1</ele></trkpt>
+      <trkpt lat="51.811559" lon="1.117178"><ele>4.0</ele></trkpt>
+      <trkpt lat="51.811333" lon="1.115768"><ele>4.0</ele></trkpt>
+      <trkpt lat="51.811141" lon="1.114344"><ele>4.0</ele></trkpt>
+      <trkpt lat="51.810987" lon="1.112908"><ele>4.0</ele></trkpt>
+      <trkpt lat="51.810893" lon="1.111459"><ele>3.8</ele></trkpt>
+      <trkpt lat="51.810740" lon="1.110023"><ele>3.7</ele></trkpt>
+      <trkpt lat="51.810557" lon="1.108597"><ele>3.5</ele></trkpt>
+      <trkpt lat="51.810438" lon="1.107152"><ele>3.6</ele></trkpt>
+      <trkpt lat="51.810245" lon="1.105729"><ele>3.6</ele></trkpt>
+      <trkpt lat="51.810087" lon="1.104295"><ele>3.8</ele></trkpt>
+      <trkpt lat="51.809961" lon="1.102852"><ele>3.9</ele></trkpt>
+      <trkpt lat="51.809800" lon="1.101418"><ele>4.1</ele></trkpt>
+      <trkpt lat="51.809577" lon="1.100006"><ele>4.4</ele></trkpt>
+      <trkpt lat="51.809333" lon="1.098603"><ele>4.6</ele></trkpt>
+      <trkpt lat="51.809077" lon="1.097206"><ele>4.7</ele></trkpt>
+      <trkpt lat="51.808899" lon="1.095778"><ele>4.8</ele></trkpt>
+      <trkpt lat="51.808640" lon="1.094382"><ele>5.1</ele></trkpt>
+      <trkpt lat="51.808409" lon="1.092974"><ele>5.4</ele></trkpt>
+      <trkpt lat="51.808094" lon="1.091609"><ele>5.9</ele></trkpt>
+      <trkpt lat="51.807781" lon="1.090242"><ele>6.3</ele></trkpt>
+      <trkpt lat="51.807460" lon="1.088881"><ele>6.6</ele></trkpt>
+      <trkpt lat="51.807199" lon="1.087487"><ele>6.8</ele></trkpt>
+      <trkpt lat="51.806857" lon="1.086139"><ele>7.1</ele></trkpt>
+      <trkpt lat="51.806435" lon="1.084851"><ele>7.3</ele></trkpt>
+      <trkpt lat="51.805926" lon="1.083650"><ele>7.7</ele></trkpt>
+      <trkpt lat="51.805350" lon="1.082529"><ele>8.0</ele></trkpt>
+      <trkpt lat="51.804709" lon="1.081505"><ele>8.3</ele></trkpt>
+      <trkpt lat="51.804097" lon="1.080436"><ele>8.7</ele></trkpt>
+      <trkpt lat="51.803478" lon="1.079377"><ele>9.1</ele></trkpt>
+      <trkpt lat="51.802849" lon="1.078334"><ele>9.4</ele></trkpt>
+      <trkpt lat="51.802161" lon="1.077394"><ele>9.8</ele></trkpt>
+      <trkpt lat="51.801437" lon="1.076527"><ele>10.3</ele></trkpt>
+      <trkpt lat="51.800774" lon="1.075542"><ele>10.7</ele></trkpt>
+      <trkpt lat="51.800060" lon="1.074651"><ele>11.1</ele></trkpt>
+      <trkpt lat="51.799357" lon="1.073741"><ele>11.5</ele></trkpt>
+      <trkpt lat="51.798682" lon="1.072777"><ele>11.8</ele></trkpt>
+      <trkpt lat="51.797996" lon="1.071832"><ele>12.2</ele></trkpt>
+      <trkpt lat="51.797320" lon="1.070870"><ele>12.6</ele></trkpt>
+      <trkpt lat="51.796611" lon="1.069971"><ele>12.8</ele></trkpt>
+      <trkpt lat="51.795862" lon="1.069160"><ele>13.1</ele></trkpt>
+      <trkpt lat="51.795110" lon="1.068358"><ele>13.2</ele></trkpt>
+      <trkpt lat="51.794345" lon="1.067589"><ele>13.5</ele></trkpt>
+      <trkpt lat="51.793560" lon="1.066876"><ele>13.7</ele></trkpt>
+      <trkpt lat="51.792783" lon="1.066137"><ele>14.1</ele></trkpt>
+      <trkpt lat="51.792059" lon="1.065272"><ele>14.4</ele></trkpt>
+      <trkpt lat="51.791303" lon="1.064477"><ele>14.7</ele></trkpt>
+      <trkpt lat="51.790509" lon="1.063789"><ele>15.1</ele></trkpt>
+      <trkpt lat="51.789689" lon="1.063186"><ele>15.6</ele></trkpt>
+      <trkpt lat="51.788850" lon="1.062658"><ele>16.2</ele></trkpt>
+      <trkpt lat="51.788018" lon="1.062097"><ele>16.7</ele></trkpt>
+      <trkpt lat="51.787171" lon="1.061604"><ele>17.4</ele></trkpt>
+      <trkpt lat="51.786314" lon="1.061154"><ele>18.2</ele></trkpt>
+      <trkpt lat="51.785464" lon="1.060672"><ele>19.1</ele></trkpt>
+      <trkpt lat="51.784634" lon="1.060107"><ele>20.0</ele></trkpt>
+      <trkpt lat="51.783835" lon="1.059433"><ele>20.8</ele></trkpt>
+      <trkpt lat="51.783025" lon="1.058796"><ele>21.5</ele></trkpt>
+      <trkpt lat="51.782219" lon="1.058145"><ele>22.1</ele></trkpt>
+      <trkpt lat="51.781396" lon="1.057552"><ele>22.7</ele></trkpt>
+      <trkpt lat="51.780584" lon="1.056923"><ele>23.2</ele></trkpt>
+      <trkpt lat="51.779816" lon="1.056161"><ele>23.5</ele></trkpt>
+      <trkpt lat="51.779030" lon="1.055448"><ele>23.9</ele></trkpt>
+      <trkpt lat="51.778207" lon="1.054858"><ele>24.2</ele></trkpt>
+      <trkpt lat="51.777400" lon="1.054208"><ele>24.4</ele></trkpt>
+      <trkpt lat="51.776572" lon="1.053634"><ele>24.6</ele></trkpt>
+      <trkpt lat="51.775748" lon="1.053046"><ele>24.8</ele></trkpt>
+      <trkpt lat="51.774951" lon="1.052369"><ele>25.0</ele></trkpt>
+      <trkpt lat="51.774141" lon="1.051732"><ele>25.2</ele></trkpt>
+      <trkpt lat="51.773299" lon="1.051214"><ele>25.4</ele></trkpt>
+      <trkpt lat="51.772433" lon="1.050814"><ele>25.6</ele></trkpt>
+      <trkpt lat="51.771549" lon="1.050533"><ele>25.9</ele></trkpt>
+      <trkpt lat="51.770655" lon="1.050349"><ele>26.2</ele></trkpt>
+      <trkpt lat="51.769766" lon="1.050110"><ele>26.6</ele></trkpt>
+      <trkpt lat="51.768898" lon="1.049723"><ele>27.0</ele></trkpt>
+      <trkpt lat="51.768032" lon="1.049318"><ele>27.3</ele></trkpt>
+      <trkpt lat="51.767162" lon="1.048944"><ele>27.8</ele></trkpt>
+      <trkpt lat="51.766290" lon="1.048580"><ele>28.4</ele></trkpt>
+      <trkpt lat="51.765440" lon="1.048094"><ele>28.9</ele></trkpt>
+      <trkpt lat="51.764605" lon="1.047550"><ele>29.4</ele></trkpt>
+      <trkpt lat="51.763773" lon="1.046991"><ele>29.9</ele></trkpt>
+      <trkpt lat="51.762974" lon="1.046317"><ele>30.3</ele></trkpt>
+      <trkpt lat="51.762229" lon="1.045499"><ele>30.9</ele></trkpt>
+      <trkpt lat="51.761526" lon="1.044589"><ele>31.4</ele></trkpt>
+      <trkpt lat="51.760769" lon="1.043800"><ele>31.8</ele></trkpt>
+      <trkpt lat="51.759989" lon="1.043070"><ele>32.3</ele></trkpt>
+      <trkpt lat="51.759197" lon="1.042377"><ele>32.8</ele></trkpt>
+      <trkpt lat="51.758360" lon="1.041841"><ele>33.5</ele></trkpt>
+      <trkpt lat="51.757547" lon="1.041213"><ele>34.3</ele></trkpt>
+      <trkpt lat="51.756737" lon="1.040577"><ele>35.0</ele></trkpt>
+      <trkpt lat="51.755976" lon="1.039797"><ele>35.5</ele></trkpt>
+      <trkpt lat="51.755237" lon="1.038964"><ele>35.9</ele></trkpt>
+      <trkpt lat="51.754442" lon="1.038280"><ele>36.5</ele></trkpt>
+      <trkpt lat="51.753622" lon="1.037679"><ele>37.1</ele></trkpt>
+      <trkpt lat="51.752844" lon="1.036945"><ele>37.6</ele></trkpt>
+      <trkpt lat="51.752107" lon="1.036107"><ele>38.2</ele></trkpt>
+      <trkpt lat="51.751364" lon="1.035284"><ele>38.7</ele></trkpt>
+      <trkpt lat="51.750678" lon="1.034341"><ele>39.3</ele></trkpt>
+      <trkpt lat="51.749944" lon="1.033497"><ele>39.8</ele></trkpt>
+      <trkpt lat="51.749250" lon="1.032569"><ele>40.3</ele></trkpt>
+      <trkpt lat="51.748625" lon="1.031521"><ele>40.6</ele></trkpt>
+      <trkpt lat="51.748054" lon="1.030395"><ele>40.9</ele></trkpt>
+      <trkpt lat="51.747553" lon="1.029186"><ele>41.1</ele></trkpt>
+      <trkpt lat="51.747041" lon="1.027989"><ele>41.4</ele></trkpt>
+      <trkpt lat="51.746582" lon="1.026737"><ele>41.6</ele></trkpt>
+      <trkpt lat="51.746157" lon="1.025454"><ele>41.8</ele></trkpt>
+      <trkpt lat="51.745717" lon="1.024184"><ele>41.9</ele></trkpt>
+      <trkpt lat="51.745192" lon="1.023002"><ele>42.0</ele></trkpt>
+      <trkpt lat="51.744662" lon="1.021826"><ele>42.1</ele></trkpt>
+      <trkpt lat="51.744135" lon="1.020645"><ele>42.4</ele></trkpt>
+      <trkpt lat="51.743561" lon="1.019524"><ele>42.5</ele></trkpt>
+      <trkpt lat="51.742947" lon="1.018459"><ele>42.8</ele></trkpt>
+      <trkpt lat="51.742295" lon="1.017456"><ele>43.0</ele></trkpt>
+      <trkpt lat="51.741699" lon="1.016364"><ele>43.2</ele></trkpt>
+      <trkpt lat="51.741031" lon="1.015389"><ele>43.3</ele></trkpt>
+      <trkpt lat="51.740390" lon="1.014366"><ele>43.4</ele></trkpt>
+      <trkpt lat="51.739793" lon="1.013277"><ele>43.5</ele></trkpt>
+      <trkpt lat="51.739152" lon="1.012254"><ele>43.8</ele></trkpt>
+      <trkpt lat="51.738530" lon="1.011201"><ele>43.9</ele></trkpt>
+      <trkpt lat="51.737861" lon="1.010226"><ele>44.0</ele></trkpt>
+      <trkpt lat="51.737221" lon="1.009204"><ele>44.0</ele></trkpt>
+      <trkpt lat="51.736596" lon="1.008156"><ele>44.0</ele></trkpt>
+      <trkpt lat="51.736012" lon="1.007048"><ele>43.9</ele></trkpt>
+      <trkpt lat="51.735427" lon="1.005941"><ele>43.9</ele></trkpt>
+      <trkpt lat="51.734812" lon="1.004878"><ele>43.7</ele></trkpt>
+      <trkpt lat="51.734219" lon="1.003783"><ele>43.4</ele></trkpt>
+      <trkpt lat="51.733686" lon="1.002610"><ele>43.0</ele></trkpt>
+      <trkpt lat="51.733226" lon="1.001360"><ele>42.6</ele></trkpt>
+      <trkpt lat="51.732703" lon="1.000175"><ele>42.2</ele></trkpt>
+      <trkpt lat="51.732213" lon="0.998954"><ele>41.7</ele></trkpt>
+      <trkpt lat="51.731748" lon="0.997709"><ele>41.1</ele></trkpt>
+      <trkpt lat="51.731370" lon="0.996388"><ele>40.6</ele></trkpt>
+      <trkpt lat="51.731052" lon="0.995027"><ele>40.2</ele></trkpt>
+      <trkpt lat="51.730735" lon="0.993666"><ele>39.9</ele></trkpt>
+      <trkpt lat="51.730345" lon="0.992355"><ele>39.6</ele></trkpt>
+      <trkpt lat="51.730036" lon="0.990989"><ele>39.2</ele></trkpt>
+      <trkpt lat="51.729707" lon="0.989635"><ele>38.9</ele></trkpt>
+      <trkpt lat="51.729399" lon="0.988268"><ele>38.5</ele></trkpt>
+      <trkpt lat="51.729061" lon="0.986919"><ele>38.1</ele></trkpt>
+      <trkpt lat="51.728734" lon="0.985564"><ele>37.7</ele></trkpt>
+      <trkpt lat="51.728472" lon="0.984172"><ele>37.5</ele></trkpt>
+      <trkpt lat="51.728197" lon="0.982787"><ele>37.3</ele></trkpt>
+      <trkpt lat="51.727881" lon="0.981425"><ele>37.1</ele></trkpt>
+      <trkpt lat="51.727500" lon="0.980107"><ele>36.9</ele></trkpt>
+      <trkpt lat="51.727178" lon="0.978749"><ele>36.7</ele></trkpt>
+      <trkpt lat="51.726926" lon="0.977352"><ele>36.5</ele></trkpt>
+      <trkpt lat="51.726652" lon="0.975967"><ele>36.3</ele></trkpt>
+      <trkpt lat="51.726299" lon="0.974629"><ele>36.0</ele></trkpt>
+      <trkpt lat="51.725934" lon="0.973299"><ele>35.7</ele></trkpt>
+      <trkpt lat="51.725622" lon="0.971935"><ele>35.3</ele></trkpt>
+      <trkpt lat="51.725376" lon="0.970536"><ele>34.9</ele></trkpt>
+      <trkpt lat="51.725077" lon="0.969164"><ele>34.5</ele></trkpt>
+      <trkpt lat="51.724718" lon="0.967829"><ele>34.0</ele></trkpt>
+      <trkpt lat="51.724411" lon="0.966462"><ele>33.4</ele></trkpt>
+      <trkpt lat="51.724109" lon="0.965092"><ele>32.8</ele></trkpt>
+      <trkpt lat="51.723883" lon="0.963684"><ele>32.0</ele></trkpt>
+      <trkpt lat="51.723727" lon="0.962252"><ele>31.4</ele></trkpt>
+      <trkpt lat="51.723623" lon="0.960807"><ele>30.8</ele></trkpt>
+      <trkpt lat="51.723532" lon="0.959360"><ele>30.1</ele></trkpt>
+      <trkpt lat="51.723527" lon="0.957906"><ele>29.5</ele></trkpt>
+      <trkpt lat="51.723516" lon="0.956452"><ele>28.9</ele></trkpt>
+      <trkpt lat="51.723480" lon="0.954998"><ele>28.5</ele></trkpt>
+      <trkpt lat="51.723481" lon="0.953544"><ele>27.8</ele></trkpt>
+      <trkpt lat="51.723451" lon="0.952091"><ele>27.2</ele></trkpt>
+      <trkpt lat="51.723387" lon="0.950640"><ele>26.7</ele></trkpt>
+      <trkpt lat="51.723313" lon="0.949191"><ele>26.4</ele></trkpt>
+      <trkpt lat="51.723299" lon="0.947736"><ele>26.1</ele></trkpt>
+      <trkpt lat="51.723186" lon="0.946294"><ele>25.9</ele></trkpt>
+      <trkpt lat="51.722969" lon="0.944882"><ele>25.7</ele></trkpt>
+      <trkpt lat="51.722727" lon="0.943481"><ele>25.5</ele></trkpt>
+      <trkpt lat="51.722404" lon="0.942123"><ele>25.2</ele></trkpt>
+      <trkpt lat="51.722139" lon="0.940734"><ele>24.9</ele></trkpt>
+      <trkpt lat="51.721960" lon="0.939308"><ele>24.5</ele></trkpt>
+      <trkpt lat="51.721714" lon="0.937909"><ele>24.0</ele></trkpt>
+      <trkpt lat="51.721452" lon="0.936518"><ele>23.4</ele></trkpt>
+      <trkpt lat="51.721258" lon="0.935098"><ele>23.1</ele></trkpt>
+      <trkpt lat="51.721160" lon="0.933652"><ele>22.7</ele></trkpt>
+      <trkpt lat="51.721159" lon="0.932198"><ele>22.3</ele></trkpt>
+      <trkpt lat="51.721253" lon="0.930751"><ele>21.7</ele></trkpt>
+      <trkpt lat="51.721390" lon="0.929314"><ele>21.1</ele></trkpt>
+      <trkpt lat="51.721471" lon="0.927866"><ele>20.3</ele></trkpt>
+      <trkpt lat="51.721481" lon="0.926411"><ele>19.7</ele></trkpt>
+      <trkpt lat="51.721409" lon="0.924962"><ele>19.0</ele></trkpt>
+      <trkpt lat="51.721366" lon="0.923509"><ele>18.2</ele></trkpt>
+      <trkpt lat="51.721261" lon="0.922065"><ele>17.6</ele></trkpt>
+      <trkpt lat="51.721100" lon="0.920634"><ele>17.0</ele></trkpt>
+      <trkpt lat="51.720989" lon="0.919191"><ele>16.4</ele></trkpt>
+      <trkpt lat="51.720838" lon="0.917757"><ele>15.9</ele></trkpt>
+      <trkpt lat="51.720700" lon="0.916320"><ele>15.2</ele></trkpt>
+      <trkpt lat="51.720661" lon="0.914867"><ele>14.5</ele></trkpt>
+      <trkpt lat="51.720690" lon="0.913414"><ele>13.9</ele></trkpt>
+      <trkpt lat="51.720611" lon="0.911965"><ele>13.5</ele></trkpt>
+      <trkpt lat="51.720515" lon="0.910519"><ele>13.2</ele></trkpt>
+      <trkpt lat="51.720516" lon="0.909065"><ele>12.8</ele></trkpt>
+      <trkpt lat="51.720460" lon="0.907613"><ele>12.3</ele></trkpt>
+      <trkpt lat="51.720488" lon="0.906160"><ele>12.0</ele></trkpt>
+      <trkpt lat="51.720561" lon="0.904710"><ele>11.8</ele></trkpt>
+      <trkpt lat="51.720737" lon="0.903284"><ele>11.5</ele></trkpt>
+      <trkpt lat="51.721005" lon="0.901896"><ele>11.1</ele></trkpt>
+      <trkpt lat="51.721356" lon="0.900556"><ele>10.7</ele></trkpt>
+      <trkpt lat="51.721630" lon="0.899171"><ele>10.4</ele></trkpt>
+      <trkpt lat="51.721806" lon="0.897745"><ele>10.3</ele></trkpt>
+      <trkpt lat="51.721945" lon="0.896308"><ele>10.1</ele></trkpt>
+      <trkpt lat="51.722038" lon="0.894861"><ele>9.8</ele></trkpt>
+      <trkpt lat="51.722140" lon="0.893416"><ele>9.5</ele></trkpt>
+      <trkpt lat="51.722137" lon="0.891962"><ele>9.2</ele></trkpt>
+      <trkpt lat="51.722079" lon="0.890511"><ele>9.0</ele></trkpt>
+      <trkpt lat="51.722009" lon="0.889061"><ele>8.8</ele></trkpt>
+      <trkpt lat="51.722032" lon="0.887607"><ele>8.6</ele></trkpt>
+      <trkpt lat="51.722031" lon="0.886153"><ele>8.5</ele></trkpt>
+      <trkpt lat="51.721972" lon="0.884701"><ele>8.3</ele></trkpt>
+      <trkpt lat="51.721868" lon="0.883257"><ele>8.1</ele></trkpt>
+      <trkpt lat="51.721779" lon="0.881810"><ele>7.9</ele></trkpt>
+      <trkpt lat="51.721742" lon="0.880357"><ele>7.6</ele></trkpt>
+      <trkpt lat="51.721803" lon="0.878906"><ele>7.1</ele></trkpt>
+      <trkpt lat="51.721957" lon="0.877473"><ele>6.8</ele></trkpt>
+      <trkpt lat="51.722101" lon="0.876037"><ele>6.6</ele></trkpt>
+      <trkpt lat="51.722322" lon="0.874627"><ele>6.3</ele></trkpt>
+      <trkpt lat="51.722594" lon="0.873241"><ele>5.9</ele></trkpt>
+      <trkpt lat="51.722839" lon="0.871841"><ele>5.5</ele></trkpt>
+      <trkpt lat="51.723130" lon="0.870465"><ele>5.2</ele></trkpt>
+      <trkpt lat="51.723421" lon="0.869089"><ele>4.7</ele></trkpt>
+      <trkpt lat="51.723779" lon="0.867754"><ele>4.2</ele></trkpt>
+      <trkpt lat="51.724168" lon="0.866443"><ele>3.7</ele></trkpt>
+      <trkpt lat="51.724640" lon="0.865203"><ele>3.3</ele></trkpt>
+      <trkpt lat="51.725094" lon="0.863948"><ele>3.0</ele></trkpt>
+      <trkpt lat="51.725612" lon="0.862757"><ele>2.8</ele></trkpt>
+      <trkpt lat="51.726193" lon="0.861646"><ele>2.6</ele></trkpt>
+      <trkpt lat="51.726694" lon="0.860437"><ele>2.4</ele></trkpt>
+      <trkpt lat="51.727270" lon="0.859319"><ele>2.1</ele></trkpt>
+      <trkpt lat="51.727816" lon="0.858162"><ele>2.0</ele></trkpt>
+      <trkpt lat="51.728311" lon="0.856946"><ele>2.1</ele></trkpt>
+      <trkpt lat="51.728732" lon="0.855660"><ele>2.0</ele></trkpt>
+      <trkpt lat="51.729245" lon="0.854465"><ele>2.1</ele></trkpt>
+      <trkpt lat="51.729708" lon="0.853217"><ele>2.1</ele></trkpt>
+      <trkpt lat="51.730239" lon="0.852042"><ele>2.2</ele></trkpt>
+      <trkpt lat="51.730782" lon="0.850881"><ele>2.3</ele></trkpt>
+      <trkpt lat="51.731346" lon="0.849747"><ele>2.3</ele></trkpt>
+      <trkpt lat="51.731824" lon="0.848514"><ele>2.4</ele></trkpt>
+      <trkpt lat="51.732212" lon="0.847201"><ele>2.5</ele></trkpt>
+      <trkpt lat="51.732504" lon="0.845825"><ele>2.6</ele></trkpt>
+      <trkpt lat="51.732782" lon="0.844442"><ele>2.7</ele></trkpt>
+      <trkpt lat="51.732959" lon="0.843015"><ele>2.9</ele></trkpt>
+      <trkpt lat="51.733051" lon="0.841568"><ele>3.0</ele></trkpt>
+      <trkpt lat="51.733043" lon="0.840113"><ele>3.0</ele></trkpt>
+      <trkpt lat="51.733108" lon="0.838662"><ele>3.0</ele></trkpt>
+      <trkpt lat="51.733134" lon="0.837208"><ele>3.0</ele></trkpt>
+      <trkpt lat="51.733259" lon="0.835768"><ele>3.1</ele></trkpt>
+      <trkpt lat="51.733484" lon="0.834359"><ele>3.2</ele></trkpt>
+      <trkpt lat="51.733787" lon="0.832990"><ele>3.2</ele></trkpt>
+      <trkpt lat="51.734148" lon="0.831657"><ele>3.3</ele></trkpt>
+      <trkpt lat="51.734564" lon="0.830366"><ele>3.4</ele></trkpt>
+      <trkpt lat="51.734936" lon="0.829041"><ele>3.4</ele></trkpt>
+      <trkpt lat="51.735215" lon="0.827659"><ele>3.5</ele></trkpt>
+      <trkpt lat="51.735461" lon="0.826259"><ele>3.7</ele></trkpt>
+      <trkpt lat="51.735766" lon="0.824890"><ele>3.8</ele></trkpt>
+      <trkpt lat="51.736034" lon="0.823501"><ele>3.7</ele></trkpt>
+      <trkpt lat="51.736391" lon="0.822165"><ele>3.8</ele></trkpt>
+      <trkpt lat="51.736757" lon="0.820836"><ele>3.9</ele></trkpt>
+      <trkpt lat="51.737094" lon="0.819487"><ele>4.1</ele></trkpt>
+      <trkpt lat="51.737434" lon="0.818140"><ele>4.1</ele></trkpt>
+      <trkpt lat="51.737677" lon="0.816739"><ele>4.3</ele></trkpt>
+      <trkpt lat="51.737827" lon="0.815304"><ele>4.5</ele></trkpt>
+      <trkpt lat="51.738032" lon="0.813888"><ele>4.6</ele></trkpt>
+      <trkpt lat="51.738291" lon="0.812494"><ele>4.8</ele></trkpt>
+      <trkpt lat="51.738526" lon="0.811090"><ele>5.1</ele></trkpt>
+      <trkpt lat="51.738683" lon="0.809657"><ele>5.3</ele></trkpt>
+      <trkpt lat="51.738758" lon="0.808207"><ele>5.5</ele></trkpt>
+      <trkpt lat="51.738842" lon="0.806759"><ele>5.8</ele></trkpt>
+      <trkpt lat="51.739001" lon="0.805327"><ele>6.2</ele></trkpt>
+      <trkpt lat="51.739239" lon="0.803924"><ele>6.5</ele></trkpt>
+      <trkpt lat="51.739503" lon="0.802533"><ele>6.7</ele></trkpt>
+      <trkpt lat="51.739794" lon="0.801156"><ele>7.1</ele></trkpt>
+      <trkpt lat="51.740185" lon="0.799845"><ele>7.5</ele></trkpt>
+      <trkpt lat="51.740663" lon="0.798612"><ele>8.0</ele></trkpt>
+      <trkpt lat="51.741216" lon="0.797463"><ele>8.4</ele></trkpt>
+      <trkpt lat="51.741792" lon="0.796345"><ele>8.8</ele></trkpt>
+      <trkpt lat="51.742430" lon="0.795318"><ele>9.2</ele></trkpt>
+      <trkpt lat="51.743043" lon="0.794251"><ele>9.5</ele></trkpt>
+      <trkpt lat="51.743587" lon="0.793091"><ele>9.6</ele></trkpt>
+      <trkpt lat="51.744082" lon="0.791876"><ele>9.8</ele></trkpt>
+      <trkpt lat="51.744525" lon="0.790609"><ele>10.1</ele></trkpt>
+      <trkpt lat="51.744966" lon="0.789340"><ele>10.1</ele></trkpt>
+      <trkpt lat="51.745454" lon="0.788116"><ele>10.3</ele></trkpt>
+      <trkpt lat="51.745903" lon="0.786855"><ele>10.6</ele></trkpt>
+      <trkpt lat="51.746361" lon="0.785602"><ele>10.7</ele></trkpt>
+      <trkpt lat="51.746831" lon="0.784361"><ele>10.9</ele></trkpt>
+      <trkpt lat="51.747335" lon="0.783155"><ele>10.9</ele></trkpt>
+      <trkpt lat="51.747835" lon="0.781945"><ele>11.1</ele></trkpt>
+      <trkpt lat="51.748331" lon="0.780729"><ele>11.1</ele></trkpt>
+      <trkpt lat="51.748732" lon="0.779427"><ele>11.3</ele></trkpt>
+      <trkpt lat="51.749213" lon="0.778196"><ele>11.7</ele></trkpt>
+      <trkpt lat="51.749661" lon="0.776933"><ele>12.0</ele></trkpt>
+      <trkpt lat="51.750042" lon="0.775615"><ele>12.4</ele></trkpt>
+      <trkpt lat="51.750446" lon="0.774314"><ele>12.8</ele></trkpt>
+      <trkpt lat="51.750785" lon="0.772966"><ele>13.2</ele></trkpt>
+      <trkpt lat="51.751122" lon="0.771616"><ele>13.5</ele></trkpt>
+      <trkpt lat="51.751398" lon="0.770231"><ele>13.7</ele></trkpt>
+      <trkpt lat="51.751681" lon="0.768849"><ele>14.0</ele></trkpt>
+      <trkpt lat="51.751945" lon="0.767458"><ele>14.4</ele></trkpt>
+      <trkpt lat="51.752127" lon="0.766033"><ele>14.9</ele></trkpt>
+      <trkpt lat="51.752304" lon="0.764606"><ele>15.4</ele></trkpt>
+      <trkpt lat="51.752463" lon="0.763173"><ele>16.1</ele></trkpt>
+      <trkpt lat="51.752601" lon="0.761735"><ele>16.8</ele></trkpt>
+      <trkpt lat="51.752753" lon="0.760301"><ele>17.5</ele></trkpt>
+      <trkpt lat="51.752985" lon="0.758895"><ele>18.3</ele></trkpt>
+      <trkpt lat="51.753164" lon="0.757469"><ele>19.0</ele></trkpt>
+      <trkpt lat="51.753313" lon="0.756033"><ele>19.8</ele></trkpt>
+      <trkpt lat="51.753456" lon="0.754596"><ele>20.6</ele></trkpt>
+      <trkpt lat="51.753578" lon="0.753154"><ele>21.4</ele></trkpt>
+      <trkpt lat="51.753692" lon="0.751711"><ele>22.2</ele></trkpt>
+      <trkpt lat="51.753738" lon="0.750257"><ele>22.8</ele></trkpt>
+      <trkpt lat="51.753720" lon="0.748802"><ele>23.3</ele></trkpt>
+      <trkpt lat="51.753677" lon="0.747349"><ele>23.7</ele></trkpt>
+      <trkpt lat="51.753651" lon="0.745894"><ele>24.2</ele></trkpt>
+      <trkpt lat="51.753718" lon="0.744443"><ele>24.7</ele></trkpt>
+      <trkpt lat="51.753780" lon="0.742991"><ele>25.0</ele></trkpt>
+      <trkpt lat="51.753758" lon="0.741536"><ele>25.3</ele></trkpt>
+      <trkpt lat="51.753832" lon="0.740086"><ele>25.6</ele></trkpt>
+      <trkpt lat="51.753952" lon="0.738644"><ele>25.9</ele></trkpt>
+      <trkpt lat="51.754145" lon="0.737222"><ele>26.2</ele></trkpt>
+      <trkpt lat="51.754257" lon="0.735778"><ele>26.7</ele></trkpt>
+      <trkpt lat="51.754292" lon="0.734323"><ele>27.2</ele></trkpt>
+      <trkpt lat="51.754270" lon="0.732869"><ele>27.6</ele></trkpt>
+      <trkpt lat="51.754264" lon="0.731413"><ele>28.1</ele></trkpt>
+      <trkpt lat="51.754197" lon="0.729962"><ele>28.7</ele></trkpt>
+      <trkpt lat="51.754093" lon="0.728516"><ele>29.2</ele></trkpt>
+      <trkpt lat="51.754003" lon="0.727068"><ele>29.7</ele></trkpt>
+      <trkpt lat="51.753902" lon="0.725622"><ele>30.1</ele></trkpt>
+      <trkpt lat="51.753715" lon="0.724199"><ele>30.5</ele></trkpt>
+      <trkpt lat="51.753578" lon="0.722760"><ele>30.9</ele></trkpt>
+      <trkpt lat="51.753438" lon="0.721323"><ele>31.2</ele></trkpt>
+      <trkpt lat="51.753219" lon="0.719911"><ele>31.4</ele></trkpt>
+      <trkpt lat="51.752998" lon="0.718500"><ele>31.4</ele></trkpt>
+      <trkpt lat="51.752836" lon="0.717069"><ele>31.4</ele></trkpt>
+      <trkpt lat="51.752631" lon="0.715652"><ele>31.5</ele></trkpt>
+      <trkpt lat="51.752394" lon="0.714247"><ele>31.7</ele></trkpt>
+      <trkpt lat="51.752257" lon="0.712809"><ele>32.0</ele></trkpt>
+      <trkpt lat="51.752054" lon="0.711391"><ele>32.2</ele></trkpt>
+      <trkpt lat="51.751865" lon="0.709968"><ele>32.4</ele></trkpt>
+      <trkpt lat="51.751577" lon="0.708590"><ele>32.6</ele></trkpt>
+      <trkpt lat="51.751191" lon="0.707274"><ele>32.8</ele></trkpt>
+      <trkpt lat="51.750840" lon="0.705935"><ele>33.1</ele></trkpt>
+      <trkpt lat="51.750589" lon="0.704537"><ele>33.5</ele></trkpt>
+      <trkpt lat="51.750432" lon="0.703104"><ele>33.9</ele></trkpt>
+      <trkpt lat="51.750187" lon="0.701704"><ele>34.3</ele></trkpt>
+      <trkpt lat="51.749948" lon="0.700301"><ele>34.7</ele></trkpt>
+      <trkpt lat="51.749631" lon="0.698938"><ele>35.2</ele></trkpt>
+      <trkpt lat="51.749274" lon="0.697603"><ele>35.6</ele></trkpt>
+      <trkpt lat="51.748975" lon="0.696230"><ele>35.9</ele></trkpt>
+      <trkpt lat="51.748586" lon="0.694917"><ele>36.3</ele></trkpt>
+      <trkpt lat="51.748109" lon="0.693683"><ele>36.8</ele></trkpt>
+      <trkpt lat="51.747549" lon="0.692543"><ele>37.3</ele></trkpt>
+      <trkpt lat="51.746918" lon="0.691505"><ele>37.8</ele></trkpt>
+      <trkpt lat="51.746281" lon="0.690475"><ele>38.1</ele></trkpt>
+      <trkpt lat="51.745594" lon="0.689535"><ele>38.3</ele></trkpt>
+      <trkpt lat="51.744854" lon="0.688704"><ele>38.4</ele></trkpt>
+      <trkpt lat="51.744171" lon="0.687756"><ele>38.7</ele></trkpt>
+      <trkpt lat="51.743431" lon="0.686925"><ele>39.0</ele></trkpt>
+      <trkpt lat="51.742738" lon="0.685996"><ele>39.4</ele></trkpt>
+      <trkpt lat="51.742085" lon="0.684994"><ele>39.7</ele></trkpt>
+      <trkpt lat="51.741434" lon="0.683987"><ele>40.1</ele></trkpt>
+      <trkpt lat="51.740774" lon="0.682998"><ele>40.4</ele></trkpt>
+      <trkpt lat="51.740186" lon="0.681895"><ele>40.6</ele></trkpt>
+      <trkpt lat="51.739564" lon="0.680843"><ele>40.6</ele></trkpt>
+      <trkpt lat="51.738892" lon="0.679874"><ele>40.6</ele></trkpt>
+      <trkpt lat="51.738251" lon="0.678852"><ele>40.8</ele></trkpt>
+      <trkpt lat="51.737601" lon="0.677844"><ele>40.9</ele></trkpt>
+      <trkpt lat="51.736938" lon="0.676859"><ele>40.9</ele></trkpt>
+      <trkpt lat="51.736227" lon="0.675967"><ele>41.0</ele></trkpt>
+      <trkpt lat="51.735554" lon="0.674999"><ele>40.8</ele></trkpt>
+      <trkpt lat="51.734952" lon="0.673917"><ele>40.6</ele></trkpt>
+      <trkpt lat="51.734284" lon="0.672940"><ele>40.4</ele></trkpt>
+      <trkpt lat="51.733692" lon="0.671844"><ele>40.1</ele></trkpt>
+      <trkpt lat="51.733110" lon="0.670734"><ele>39.7</ele></trkpt>
+      <trkpt lat="51.732470" lon="0.669710"><ele>39.5</ele></trkpt>
+      <trkpt lat="51.731892" lon="0.668595"><ele>39.4</ele></trkpt>
+      <trkpt lat="51.731266" lon="0.667549"><ele>39.4</ele></trkpt>
+      <trkpt lat="51.730607" lon="0.666557"><ele>39.3</ele></trkpt>
+      <trkpt lat="51.729907" lon="0.665641"><ele>39.0</ele></trkpt>
+      <trkpt lat="51.729151" lon="0.664850"><ele>38.8</ele></trkpt>
+      <trkpt lat="51.728352" lon="0.664179"><ele>38.6</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
+EOF_ASSETS_TIDEWELL_GPX_ESTUARY_RIDE_GPX
+cat > "${WEBROOT}/assets/tidewell/gpx/harbour-to-harbour.gpx" <<'EOF_ASSETS_TIDEWELL_GPX_HARBOUR_TO_HARBOUR_GPX'
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tidewell atlas" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Harbour to Harbour</name><desc>A coast road classic linking three fishing harbours, with one sharp climb out of the middle harbour.</desc></metadata>
+  <trk><name>Harbour to Harbour</name><type>ride</type>
+    <trkseg>
+      <trkpt lat="50.730926" lon="-1.948582"><ele>3.9</ele></trkpt>
+      <trkpt lat="50.730863" lon="-1.947162"><ele>3.9</ele></trkpt>
+      <trkpt lat="50.730766" lon="-1.945747"><ele>4.2</ele></trkpt>
+      <trkpt lat="50.730640" lon="-1.944337"><ele>4.1</ele></trkpt>
+      <trkpt lat="50.730557" lon="-1.942920"><ele>4.1</ele></trkpt>
+      <trkpt lat="50.730551" lon="-1.941497"><ele>4.0</ele></trkpt>
+      <trkpt lat="50.730586" lon="-1.940075"><ele>3.8</ele></trkpt>
+      <trkpt lat="50.730523" lon="-1.938655"><ele>3.6</ele></trkpt>
+      <trkpt lat="50.730375" lon="-1.937251"><ele>3.4</ele></trkpt>
+      <trkpt lat="50.730191" lon="-1.935857"><ele>3.3</ele></trkpt>
+      <trkpt lat="50.730017" lon="-1.934461"><ele>3.6</ele></trkpt>
+      <trkpt lat="50.729886" lon="-1.933053"><ele>4.0</ele></trkpt>
+      <trkpt lat="50.729796" lon="-1.931637"><ele>4.2</ele></trkpt>
+      <trkpt lat="50.729644" lon="-1.930234"><ele>4.1</ele></trkpt>
+      <trkpt lat="50.729509" lon="-1.928827"><ele>4.0</ele></trkpt>
+      <trkpt lat="50.729278" lon="-1.927451"><ele>3.9</ele></trkpt>
+      <trkpt lat="50.729144" lon="-1.926043"><ele>4.2</ele></trkpt>
+      <trkpt lat="50.728940" lon="-1.924657"><ele>4.6</ele></trkpt>
+      <trkpt lat="50.728731" lon="-1.923273"><ele>5.4</ele></trkpt>
+      <trkpt lat="50.728595" lon="-1.921866"><ele>6.2</ele></trkpt>
+      <trkpt lat="50.728467" lon="-1.920457"><ele>6.9</ele></trkpt>
+      <trkpt lat="50.728297" lon="-1.919059"><ele>7.4</ele></trkpt>
+      <trkpt lat="50.728231" lon="-1.917640"><ele>8.0</ele></trkpt>
+      <trkpt lat="50.728167" lon="-1.916220"><ele>8.4</ele></trkpt>
+      <trkpt lat="50.728109" lon="-1.914800"><ele>8.5</ele></trkpt>
+      <trkpt lat="50.728060" lon="-1.913379"><ele>9.1</ele></trkpt>
+      <trkpt lat="50.728011" lon="-1.911958"><ele>9.8</ele></trkpt>
+      <trkpt lat="50.728040" lon="-1.910535"><ele>10.7</ele></trkpt>
+      <trkpt lat="50.728088" lon="-1.909114"><ele>11.2</ele></trkpt>
+      <trkpt lat="50.728129" lon="-1.907692"><ele>11.4</ele></trkpt>
+      <trkpt lat="50.728190" lon="-1.906273"><ele>11.5</ele></trkpt>
+      <trkpt lat="50.728250" lon="-1.904852"><ele>11.7</ele></trkpt>
+      <trkpt lat="50.728248" lon="-1.903429"><ele>11.9</ele></trkpt>
+      <trkpt lat="50.728178" lon="-1.902010"><ele>12.4</ele></trkpt>
+      <trkpt lat="50.728194" lon="-1.900587"><ele>12.9</ele></trkpt>
+      <trkpt lat="50.728291" lon="-1.899172"><ele>13.5</ele></trkpt>
+      <trkpt lat="50.728362" lon="-1.897754"><ele>13.9</ele></trkpt>
+      <trkpt lat="50.728515" lon="-1.896351"><ele>14.3</ele></trkpt>
+      <trkpt lat="50.728574" lon="-1.894931"><ele>14.4</ele></trkpt>
+      <trkpt lat="50.728708" lon="-1.893523"><ele>14.5</ele></trkpt>
+      <trkpt lat="50.728893" lon="-1.892131"><ele>14.5</ele></trkpt>
+      <trkpt lat="50.729181" lon="-1.890782"><ele>14.8</ele></trkpt>
+      <trkpt lat="50.729381" lon="-1.889394"><ele>15.4</ele></trkpt>
+      <trkpt lat="50.729655" lon="-1.888038"><ele>15.6</ele></trkpt>
+      <trkpt lat="50.730022" lon="-1.886738"><ele>15.6</ele></trkpt>
+      <trkpt lat="50.730343" lon="-1.885409"><ele>15.4</ele></trkpt>
+      <trkpt lat="50.730755" lon="-1.884143"><ele>15.0</ele></trkpt>
+      <trkpt lat="50.731224" lon="-1.882927"><ele>15.0</ele></trkpt>
+      <trkpt lat="50.731612" lon="-1.881643"><ele>14.8</ele></trkpt>
+      <trkpt lat="50.732075" lon="-1.880422"><ele>14.9</ele></trkpt>
+      <trkpt lat="50.732554" lon="-1.879217"><ele>15.3</ele></trkpt>
+      <trkpt lat="50.733102" lon="-1.878087"><ele>15.7</ele></trkpt>
+      <trkpt lat="50.733589" lon="-1.876889"><ele>16.0</ele></trkpt>
+      <trkpt lat="50.734004" lon="-1.875626"><ele>16.3</ele></trkpt>
+      <trkpt lat="50.734433" lon="-1.874374"><ele>16.9</ele></trkpt>
+      <trkpt lat="50.734920" lon="-1.873176"><ele>17.4</ele></trkpt>
+      <trkpt lat="50.735346" lon="-1.871922"><ele>18.1</ele></trkpt>
+      <trkpt lat="50.735827" lon="-1.870718"><ele>18.9</ele></trkpt>
+      <trkpt lat="50.736391" lon="-1.869609"><ele>19.7</ele></trkpt>
+      <trkpt lat="50.736990" lon="-1.868546"><ele>20.6</ele></trkpt>
+      <trkpt lat="50.737654" lon="-1.867583"><ele>21.3</ele></trkpt>
+      <trkpt lat="50.738346" lon="-1.866671"><ele>22.2</ele></trkpt>
+      <trkpt lat="50.739033" lon="-1.865750"><ele>22.9</ele></trkpt>
+      <trkpt lat="50.739707" lon="-1.864806"><ele>23.2</ele></trkpt>
+      <trkpt lat="50.740382" lon="-1.863864"><ele>23.6</ele></trkpt>
+      <trkpt lat="50.741039" lon="-1.862889"><ele>23.9</ele></trkpt>
+      <trkpt lat="50.741661" lon="-1.861859"><ele>24.5</ele></trkpt>
+      <trkpt lat="50.742289" lon="-1.860839"><ele>24.7</ele></trkpt>
+      <trkpt lat="50.742881" lon="-1.859765"><ele>25.0</ele></trkpt>
+      <trkpt lat="50.743499" lon="-1.858730"><ele>25.6</ele></trkpt>
+      <trkpt lat="50.744083" lon="-1.857646"><ele>26.2</ele></trkpt>
+      <trkpt lat="50.744685" lon="-1.856587"><ele>27.2</ele></trkpt>
+      <trkpt lat="50.745295" lon="-1.855538"><ele>28.0</ele></trkpt>
+      <trkpt lat="50.745883" lon="-1.854460"><ele>29.1</ele></trkpt>
+      <trkpt lat="50.746488" lon="-1.853405"><ele>30.1</ele></trkpt>
+      <trkpt lat="50.747161" lon="-1.852458"><ele>31.5</ele></trkpt>
+      <trkpt lat="50.747898" lon="-1.851639"><ele>33.0</ele></trkpt>
+      <trkpt lat="50.748676" lon="-1.850921"><ele>34.8</ele></trkpt>
+      <trkpt lat="50.749432" lon="-1.850148"><ele>36.5</ele></trkpt>
+      <trkpt lat="50.750188" lon="-1.849373"><ele>38.1</ele></trkpt>
+      <trkpt lat="50.750899" lon="-1.848500"><ele>39.9</ele></trkpt>
+      <trkpt lat="50.751592" lon="-1.847589"><ele>41.5</ele></trkpt>
+      <trkpt lat="50.752224" lon="-1.846575"><ele>43.1</ele></trkpt>
+      <trkpt lat="50.752838" lon="-1.845533"><ele>44.9</ele></trkpt>
+      <trkpt lat="50.753451" lon="-1.844488"><ele>46.7</ele></trkpt>
+      <trkpt lat="50.754050" lon="-1.843425"><ele>48.5</ele></trkpt>
+      <trkpt lat="50.754614" lon="-1.842315"><ele>50.3</ele></trkpt>
+      <trkpt lat="50.755107" lon="-1.841123"><ele>52.2</ele></trkpt>
+      <trkpt lat="50.755683" lon="-1.840028"><ele>53.8</ele></trkpt>
+      <trkpt lat="50.756220" lon="-1.838884"><ele>55.3</ele></trkpt>
+      <trkpt lat="50.756701" lon="-1.837680"><ele>56.4</ele></trkpt>
+      <trkpt lat="50.757243" lon="-1.836543"><ele>57.5</ele></trkpt>
+      <trkpt lat="50.757766" lon="-1.835382"><ele>58.8</ele></trkpt>
+      <trkpt lat="50.758353" lon="-1.834303"><ele>59.9</ele></trkpt>
+      <trkpt lat="50.758984" lon="-1.833286"><ele>61.1</ele></trkpt>
+      <trkpt lat="50.759624" lon="-1.832284"><ele>62.0</ele></trkpt>
+      <trkpt lat="50.760323" lon="-1.831386"><ele>62.6</ele></trkpt>
+      <trkpt lat="50.761082" lon="-1.830618"><ele>63.1</ele></trkpt>
+      <trkpt lat="50.761819" lon="-1.829799"><ele>63.5</ele></trkpt>
+      <trkpt lat="50.762521" lon="-1.828906"><ele>63.6</ele></trkpt>
+      <trkpt lat="50.763187" lon="-1.827947"><ele>63.4</ele></trkpt>
+      <trkpt lat="50.763797" lon="-1.826899"><ele>63.4</ele></trkpt>
+      <trkpt lat="50.764465" lon="-1.825943"><ele>63.7</ele></trkpt>
+      <trkpt lat="50.765175" lon="-1.825067"><ele>64.0</ele></trkpt>
+      <trkpt lat="50.765902" lon="-1.824226"><ele>64.3</ele></trkpt>
+      <trkpt lat="50.766666" lon="-1.823471"><ele>64.5</ele></trkpt>
+      <trkpt lat="50.767374" lon="-1.822590"><ele>64.6</ele></trkpt>
+      <trkpt lat="50.768043" lon="-1.821635"><ele>64.6</ele></trkpt>
+      <trkpt lat="50.768724" lon="-1.820703"><ele>64.8</ele></trkpt>
+      <trkpt lat="50.769397" lon="-1.819757"><ele>65.3</ele></trkpt>
+      <trkpt lat="50.769995" lon="-1.818691"><ele>65.9</ele></trkpt>
+      <trkpt lat="50.770568" lon="-1.817592"><ele>67.0</ele></trkpt>
+      <trkpt lat="50.771061" lon="-1.816399"><ele>68.2</ele></trkpt>
+      <trkpt lat="50.771631" lon="-1.815296"><ele>69.8</ele></trkpt>
+      <trkpt lat="50.772217" lon="-1.814215"><ele>71.5</ele></trkpt>
+      <trkpt lat="50.772812" lon="-1.813145"><ele>73.2</ele></trkpt>
+      <trkpt lat="50.773463" lon="-1.812160"><ele>75.2</ele></trkpt>
+      <trkpt lat="50.774161" lon="-1.811260"><ele>77.2</ele></trkpt>
+      <trkpt lat="50.774899" lon="-1.810443"><ele>79.2</ele></trkpt>
+      <trkpt lat="50.775623" lon="-1.809594"><ele>81.2</ele></trkpt>
+      <trkpt lat="50.776358" lon="-1.808770"><ele>83.4</ele></trkpt>
+      <trkpt lat="50.777145" lon="-1.808075"><ele>85.3</ele></trkpt>
+      <trkpt lat="50.777929" lon="-1.807375"><ele>87.1</ele></trkpt>
+      <trkpt lat="50.778659" lon="-1.806540"><ele>88.7</ele></trkpt>
+      <trkpt lat="50.779374" lon="-1.805674"><ele>90.1</ele></trkpt>
+      <trkpt lat="50.780115" lon="-1.804862"><ele>91.3</ele></trkpt>
+      <trkpt lat="50.780863" lon="-1.804070"><ele>92.1</ele></trkpt>
+      <trkpt lat="50.781599" lon="-1.803247"><ele>93.0</ele></trkpt>
+      <trkpt lat="50.782383" lon="-1.802544"><ele>93.5</ele></trkpt>
+      <trkpt lat="50.783117" lon="-1.801720"><ele>94.2</ele></trkpt>
+      <trkpt lat="50.783877" lon="-1.800953"><ele>94.8</ele></trkpt>
+      <trkpt lat="50.784578" lon="-1.800058"><ele>95.5</ele></trkpt>
+      <trkpt lat="50.785248" lon="-1.799105"><ele>96.7</ele></trkpt>
+      <trkpt lat="50.785870" lon="-1.798075"><ele>98.0</ele></trkpt>
+      <trkpt lat="50.786529" lon="-1.797104"><ele>99.7</ele></trkpt>
+      <trkpt lat="50.787166" lon="-1.796095"><ele>101.0</ele></trkpt>
+      <trkpt lat="50.787757" lon="-1.795020"><ele>102.0</ele></trkpt>
+      <trkpt lat="50.788408" lon="-1.794035"><ele>103.4</ele></trkpt>
+      <trkpt lat="50.789074" lon="-1.793075"><ele>104.9</ele></trkpt>
+      <trkpt lat="50.789747" lon="-1.792128"><ele>106.8</ele></trkpt>
+      <trkpt lat="50.790459" lon="-1.791255"><ele>108.7</ele></trkpt>
+      <trkpt lat="50.791174" lon="-1.790388"><ele>110.8</ele></trkpt>
+      <trkpt lat="50.791928" lon="-1.789606"><ele>112.6</ele></trkpt>
+      <trkpt lat="50.792690" lon="-1.788848"><ele>114.6</ele></trkpt>
+      <trkpt lat="50.793394" lon="-1.787958"><ele>116.5</ele></trkpt>
+      <trkpt lat="50.794110" lon="-1.787093"><ele>118.0</ele></trkpt>
+      <trkpt lat="50.794793" lon="-1.786163"><ele>119.1</ele></trkpt>
+      <trkpt lat="50.795405" lon="-1.785117"><ele>119.7</ele></trkpt>
+      <trkpt lat="50.795974" lon="-1.784013"><ele>120.4</ele></trkpt>
+      <trkpt lat="50.796597" lon="-1.782983"><ele>121.2</ele></trkpt>
+      <trkpt lat="50.797252" lon="-1.782004"><ele>121.7</ele></trkpt>
+      <trkpt lat="50.797955" lon="-1.781113"><ele>121.7</ele></trkpt>
+      <trkpt lat="50.798626" lon="-1.780162"><ele>121.5</ele></trkpt>
+      <trkpt lat="50.799354" lon="-1.779321"><ele>121.0</ele></trkpt>
+      <trkpt lat="50.800137" lon="-1.778619"><ele>120.2</ele></trkpt>
+      <trkpt lat="50.800895" lon="-1.777846"><ele>119.6</ele></trkpt>
+      <trkpt lat="50.801694" lon="-1.777190"><ele>118.8</ele></trkpt>
+      <trkpt lat="50.802508" lon="-1.776577"><ele>117.9</ele></trkpt>
+      <trkpt lat="50.803357" lon="-1.776102"><ele>117.4</ele></trkpt>
+      <trkpt lat="50.804212" lon="-1.775652"><ele>117.1</ele></trkpt>
+      <trkpt lat="50.805072" lon="-1.775229"><ele>117.3</ele></trkpt>
+      <trkpt lat="50.805901" lon="-1.774668"><ele>117.7</ele></trkpt>
+      <trkpt lat="50.806745" lon="-1.774169"><ele>118.1</ele></trkpt>
+      <trkpt lat="50.807610" lon="-1.773774"><ele>118.7</ele></trkpt>
+      <trkpt lat="50.808443" lon="-1.773232"><ele>119.4</ele></trkpt>
+      <trkpt lat="50.809302" lon="-1.772803"><ele>120.4</ele></trkpt>
+      <trkpt lat="50.810143" lon="-1.772288"><ele>121.5</ele></trkpt>
+      <trkpt lat="50.810961" lon="-1.771693"><ele>122.6</ele></trkpt>
+      <trkpt lat="50.811813" lon="-1.771227"><ele>123.3</ele></trkpt>
+      <trkpt lat="50.812628" lon="-1.770622"><ele>124.2</ele></trkpt>
+      <trkpt lat="50.813405" lon="-1.769900"><ele>125.2</ele></trkpt>
+      <trkpt lat="50.814150" lon="-1.769096"><ele>126.0</ele></trkpt>
+      <trkpt lat="50.814906" lon="-1.768323"><ele>126.5</ele></trkpt>
+      <trkpt lat="50.815668" lon="-1.767561"><ele>126.6</ele></trkpt>
+      <trkpt lat="50.816480" lon="-1.766942"><ele>126.9</ele></trkpt>
+      <trkpt lat="50.817239" lon="-1.766175"><ele>127.1</ele></trkpt>
+      <trkpt lat="50.818008" lon="-1.765434"><ele>127.1</ele></trkpt>
+      <trkpt lat="50.818775" lon="-1.764684"><ele>127.1</ele></trkpt>
+      <trkpt lat="50.819537" lon="-1.763925"><ele>126.9</ele></trkpt>
+      <trkpt lat="50.820348" lon="-1.763303"><ele>126.5</ele></trkpt>
+      <trkpt lat="50.821171" lon="-1.762723"><ele>126.2</ele></trkpt>
+      <trkpt lat="50.821995" lon="-1.762145"><ele>126.0</ele></trkpt>
+      <trkpt lat="50.822786" lon="-1.761464"><ele>125.8</ele></trkpt>
+      <trkpt lat="50.823586" lon="-1.760806"><ele>125.4</ele></trkpt>
+      <trkpt lat="50.824362" lon="-1.760083"><ele>125.0</ele></trkpt>
+      <trkpt lat="50.825148" lon="-1.759385"><ele>124.6</ele></trkpt>
+      <trkpt lat="50.825883" lon="-1.758561"><ele>124.5</ele></trkpt>
+      <trkpt lat="50.826577" lon="-1.757651"><ele>124.0</ele></trkpt>
+      <trkpt lat="50.827253" lon="-1.756708"><ele>123.5</ele></trkpt>
+      <trkpt lat="50.827976" lon="-1.755857"><ele>123.4</ele></trkpt>
+      <trkpt lat="50.828648" lon="-1.754908"><ele>123.0</ele></trkpt>
+      <trkpt lat="50.829306" lon="-1.753934"><ele>122.7</ele></trkpt>
+      <trkpt lat="50.829951" lon="-1.752938"><ele>122.6</ele></trkpt>
+      <trkpt lat="50.830640" lon="-1.752018"><ele>122.2</ele></trkpt>
+      <trkpt lat="50.831264" lon="-1.750990"><ele>121.7</ele></trkpt>
+      <trkpt lat="50.831895" lon="-1.749972"><ele>121.0</ele></trkpt>
+      <trkpt lat="50.832488" lon="-1.748898"><ele>120.3</ele></trkpt>
+      <trkpt lat="50.833108" lon="-1.747863"><ele>119.5</ele></trkpt>
+      <trkpt lat="50.833796" lon="-1.746942"><ele>119.2</ele></trkpt>
+      <trkpt lat="50.834531" lon="-1.746117"><ele>118.5</ele></trkpt>
+      <trkpt lat="50.835222" lon="-1.745202"><ele>117.9</ele></trkpt>
+      <trkpt lat="50.835968" lon="-1.744403"><ele>117.3</ele></trkpt>
+      <trkpt lat="50.836698" lon="-1.743566"><ele>116.4</ele></trkpt>
+      <trkpt lat="50.837456" lon="-1.742795"><ele>115.8</ele></trkpt>
+      <trkpt lat="50.838185" lon="-1.741958"><ele>115.3</ele></trkpt>
+      <trkpt lat="50.838967" lon="-1.741248"><ele>114.8</ele></trkpt>
+      <trkpt lat="50.839795" lon="-1.740686"><ele>114.2</ele></trkpt>
+      <trkpt lat="50.840608" lon="-1.740072"><ele>113.9</ele></trkpt>
+      <trkpt lat="50.841428" lon="-1.739480"><ele>113.8</ele></trkpt>
+      <trkpt lat="50.842199" lon="-1.738743"><ele>113.6</ele></trkpt>
+      <trkpt lat="50.842924" lon="-1.737895"><ele>113.3</ele></trkpt>
+      <trkpt lat="50.843595" lon="-1.736943"><ele>112.8</ele></trkpt>
+      <trkpt lat="50.844321" lon="-1.736099"><ele>112.2</ele></trkpt>
+      <trkpt lat="50.844986" lon="-1.735136"><ele>111.5</ele></trkpt>
+      <trkpt lat="50.845614" lon="-1.734114"><ele>111.1</ele></trkpt>
+      <trkpt lat="50.846179" lon="-1.733003"><ele>111.0</ele></trkpt>
+      <trkpt lat="50.846800" lon="-1.731968"><ele>110.8</ele></trkpt>
+      <trkpt lat="50.847383" lon="-1.730880"><ele>110.5</ele></trkpt>
+      <trkpt lat="50.847960" lon="-1.729785"><ele>110.2</ele></trkpt>
+      <trkpt lat="50.848551" lon="-1.728708"><ele>109.9</ele></trkpt>
+      <trkpt lat="50.849204" lon="-1.727725"><ele>109.6</ele></trkpt>
+      <trkpt lat="50.849811" lon="-1.726671"><ele>109.1</ele></trkpt>
+      <trkpt lat="50.850438" lon="-1.725646"><ele>108.7</ele></trkpt>
+      <trkpt lat="50.851015" lon="-1.724550"><ele>108.5</ele></trkpt>
+      <trkpt lat="50.851513" lon="-1.723361"><ele>108.3</ele></trkpt>
+      <trkpt lat="50.852089" lon="-1.722263"><ele>108.2</ele></trkpt>
+      <trkpt lat="50.852730" lon="-1.721260"><ele>108.2</ele></trkpt>
+      <trkpt lat="50.853420" lon="-1.720344"><ele>107.8</ele></trkpt>
+      <trkpt lat="50.854172" lon="-1.719557"><ele>107.4</ele></trkpt>
+      <trkpt lat="50.854945" lon="-1.718825"><ele>106.6</ele></trkpt>
+      <trkpt lat="50.855752" lon="-1.718190"><ele>105.9</ele></trkpt>
+      <trkpt lat="50.856546" lon="-1.717517"><ele>105.0</ele></trkpt>
+      <trkpt lat="50.857288" lon="-1.716707"><ele>104.3</ele></trkpt>
+      <trkpt lat="50.858025" lon="-1.715885"><ele>103.7</ele></trkpt>
+      <trkpt lat="50.858785" lon="-1.715120"><ele>103.1</ele></trkpt>
+      <trkpt lat="50.859563" lon="-1.714400"><ele>102.4</ele></trkpt>
+      <trkpt lat="50.860349" lon="-1.713703"><ele>101.5</ele></trkpt>
+      <trkpt lat="50.861171" lon="-1.713116"><ele>100.6</ele></trkpt>
+      <trkpt lat="50.861950" lon="-1.712400"><ele>99.8</ele></trkpt>
+      <trkpt lat="50.862736" lon="-1.711702"><ele>99.1</ele></trkpt>
+      <trkpt lat="50.863506" lon="-1.710961"><ele>98.5</ele></trkpt>
+      <trkpt lat="50.864270" lon="-1.710206"><ele>98.1</ele></trkpt>
+      <trkpt lat="50.865023" lon="-1.709421"><ele>97.6</ele></trkpt>
+      <trkpt lat="50.865819" lon="-1.708753"><ele>97.0</ele></trkpt>
+      <trkpt lat="50.866639" lon="-1.708164"><ele>96.7</ele></trkpt>
+      <trkpt lat="50.867411" lon="-1.707427"><ele>96.4</ele></trkpt>
+      <trkpt lat="50.868226" lon="-1.706820"><ele>95.8</ele></trkpt>
+      <trkpt lat="50.869037" lon="-1.706198"><ele>95.5</ele></trkpt>
+      <trkpt lat="50.869867" lon="-1.705643"><ele>95.5</ele></trkpt>
+      <trkpt lat="50.870708" lon="-1.705130"><ele>95.4</ele></trkpt>
+      <trkpt lat="50.871519" lon="-1.704509"><ele>95.4</ele></trkpt>
+      <trkpt lat="50.872321" lon="-1.703858"><ele>95.2</ele></trkpt>
+      <trkpt lat="50.873129" lon="-1.703226"><ele>95.1</ele></trkpt>
+      <trkpt lat="50.873943" lon="-1.702615"><ele>95.1</ele></trkpt>
+      <trkpt lat="50.874773" lon="-1.702058"><ele>94.9</ele></trkpt>
+      <trkpt lat="50.875606" lon="-1.701516"><ele>94.7</ele></trkpt>
+      <trkpt lat="50.876439" lon="-1.700971"><ele>94.5</ele></trkpt>
+      <trkpt lat="50.877282" lon="-1.700470"><ele>94.2</ele></trkpt>
+      <trkpt lat="50.878125" lon="-1.699965"><ele>93.8</ele></trkpt>
+      <trkpt lat="50.878943" lon="-1.699367"><ele>93.5</ele></trkpt>
+      <trkpt lat="50.879782" lon="-1.698848"><ele>93.0</ele></trkpt>
+      <trkpt lat="50.880607" lon="-1.698274"><ele>92.1</ele></trkpt>
+      <trkpt lat="50.881430" lon="-1.697691"><ele>91.6</ele></trkpt>
+      <trkpt lat="50.882212" lon="-1.696982"><ele>90.7</ele></trkpt>
+      <trkpt lat="50.882977" lon="-1.696229"><ele>89.8</ele></trkpt>
+      <trkpt lat="50.883711" lon="-1.695401"><ele>88.9</ele></trkpt>
+      <trkpt lat="50.884431" lon="-1.694543"><ele>87.9</ele></trkpt>
+      <trkpt lat="50.885126" lon="-1.693635"><ele>86.9</ele></trkpt>
+      <trkpt lat="50.885818" lon="-1.692719"><ele>85.8</ele></trkpt>
+      <trkpt lat="50.886537" lon="-1.691859"><ele>85.0</ele></trkpt>
+      <trkpt lat="50.887215" lon="-1.690919"><ele>84.2</ele></trkpt>
+      <trkpt lat="50.887833" lon="-1.689880"><ele>83.2</ele></trkpt>
+      <trkpt lat="50.888503" lon="-1.688925"><ele>82.2</ele></trkpt>
+      <trkpt lat="50.889105" lon="-1.687862"><ele>81.5</ele></trkpt>
+      <trkpt lat="50.889684" lon="-1.686768"><ele>81.2</ele></trkpt>
+      <trkpt lat="50.890274" lon="-1.685689"><ele>80.7</ele></trkpt>
+      <trkpt lat="50.890941" lon="-1.684729"><ele>80.7</ele></trkpt>
+      <trkpt lat="50.891635" lon="-1.683818"><ele>80.7</ele></trkpt>
+      <trkpt lat="50.892281" lon="-1.682822"><ele>80.4</ele></trkpt>
+      <trkpt lat="50.892927" lon="-1.681827"><ele>80.1</ele></trkpt>
+      <trkpt lat="50.893602" lon="-1.680881"><ele>79.4</ele></trkpt>
+      <trkpt lat="50.894302" lon="-1.679983"><ele>79.0</ele></trkpt>
+      <trkpt lat="50.895059" lon="-1.679209"><ele>78.6</ele></trkpt>
+      <trkpt lat="50.895821" lon="-1.678445"><ele>78.1</ele></trkpt>
+      <trkpt lat="50.896524" lon="-1.677552"><ele>77.7</ele></trkpt>
+      <trkpt lat="50.897287" lon="-1.676792"><ele>77.3</ele></trkpt>
+      <trkpt lat="50.898099" lon="-1.676176"><ele>76.7</ele></trkpt>
+      <trkpt lat="50.898874" lon="-1.675446"><ele>75.9</ele></trkpt>
+      <trkpt lat="50.899623" lon="-1.674653"><ele>75.1</ele></trkpt>
+      <trkpt lat="50.900386" lon="-1.673894"><ele>74.0</ele></trkpt>
+      <trkpt lat="50.901172" lon="-1.673194"><ele>72.8</ele></trkpt>
+      <trkpt lat="50.901926" lon="-1.672412"><ele>71.6</ele></trkpt>
+      <trkpt lat="50.902706" lon="-1.671698"><ele>70.6</ele></trkpt>
+      <trkpt lat="50.903515" lon="-1.671069"><ele>69.7</ele></trkpt>
+      <trkpt lat="50.904289" lon="-1.670339"><ele>68.7</ele></trkpt>
+      <trkpt lat="50.905104" lon="-1.669729"><ele>67.6</ele></trkpt>
+      <trkpt lat="50.905893" lon="-1.669041"><ele>66.4</ele></trkpt>
+      <trkpt lat="50.906654" lon="-1.668276"><ele>65.0</ele></trkpt>
+      <trkpt lat="50.907448" lon="-1.667601"><ele>63.7</ele></trkpt>
+      <trkpt lat="50.908219" lon="-1.666861"><ele>62.3</ele></trkpt>
+      <trkpt lat="50.908966" lon="-1.666062"><ele>60.6</ele></trkpt>
+      <trkpt lat="50.909679" lon="-1.665190"><ele>58.9</ele></trkpt>
+      <trkpt lat="50.910384" lon="-1.664300"><ele>57.3</ele></trkpt>
+      <trkpt lat="50.911071" lon="-1.663375"><ele>56.0</ele></trkpt>
+      <trkpt lat="50.911688" lon="-1.662334"><ele>54.8</ele></trkpt>
+      <trkpt lat="50.912263" lon="-1.661234"><ele>53.5</ele></trkpt>
+      <trkpt lat="50.912899" lon="-1.660222"><ele>52.3</ele></trkpt>
+      <trkpt lat="50.913581" lon="-1.659288"><ele>51.3</ele></trkpt>
+      <trkpt lat="50.914247" lon="-1.658327"><ele>50.1</ele></trkpt>
+      <trkpt lat="50.914967" lon="-1.657468"><ele>49.1</ele></trkpt>
+      <trkpt lat="50.915733" lon="-1.656715"><ele>48.2</ele></trkpt>
+      <trkpt lat="50.916455" lon="-1.655860"><ele>47.0</ele></trkpt>
+      <trkpt lat="50.917196" lon="-1.655048"><ele>46.1</ele></trkpt>
+      <trkpt lat="50.917908" lon="-1.654173"><ele>45.2</ele></trkpt>
+      <trkpt lat="50.918668" lon="-1.653406"><ele>44.2</ele></trkpt>
+      <trkpt lat="50.919382" lon="-1.652534"><ele>42.9</ele></trkpt>
+      <trkpt lat="50.920131" lon="-1.651740"><ele>41.4</ele></trkpt>
+      <trkpt lat="50.920930" lon="-1.651080"><ele>39.5</ele></trkpt>
+      <trkpt lat="50.921692" lon="-1.650316"><ele>37.6</ele></trkpt>
+      <trkpt lat="50.922489" lon="-1.649650"><ele>36.0</ele></trkpt>
+      <trkpt lat="50.923323" lon="-1.649108"><ele>34.0</ele></trkpt>
+      <trkpt lat="50.924183" lon="-1.648684"><ele>31.9</ele></trkpt>
+      <trkpt lat="50.925040" lon="-1.648242"><ele>29.5</ele></trkpt>
+      <trkpt lat="50.925923" lon="-1.647962"><ele>27.3</ele></trkpt>
+      <trkpt lat="50.926793" lon="-1.647588"><ele>25.2</ele></trkpt>
+      <trkpt lat="50.927684" lon="-1.647380"><ele>22.9</ele></trkpt>
+      <trkpt lat="50.928560" lon="-1.647050"><ele>21.0</ele></trkpt>
+      <trkpt lat="50.929414" lon="-1.646592"><ele>18.9</ele></trkpt>
+      <trkpt lat="50.930285" lon="-1.646228"><ele>17.2</ele></trkpt>
+      <trkpt lat="50.931153" lon="-1.645847"><ele>15.3</ele></trkpt>
+      <trkpt lat="50.932036" lon="-1.645560"><ele>13.8</ele></trkpt>
+      <trkpt lat="50.932904" lon="-1.645177"><ele>12.3</ele></trkpt>
+      <trkpt lat="50.933788" lon="-1.644905"><ele>10.7</ele></trkpt>
+      <trkpt lat="50.934687" lon="-1.644802"><ele>9.5</ele></trkpt>
+      <trkpt lat="50.935588" lon="-1.644776"><ele>8.4</ele></trkpt>
+      <trkpt lat="50.936484" lon="-1.644917"><ele>7.6</ele></trkpt>
+      <trkpt lat="50.937383" lon="-1.645023"><ele>6.8</ele></trkpt>
+      <trkpt lat="50.938269" lon="-1.645281"><ele>5.9</ele></trkpt>
+      <trkpt lat="50.939142" lon="-1.645636"><ele>5.3</ele></trkpt>
+      <trkpt lat="50.940022" lon="-1.645937"><ele>4.6</ele></trkpt>
+      <trkpt lat="50.940889" lon="-1.646324"><ele>4.1</ele></trkpt>
+      <trkpt lat="50.941779" lon="-1.646551"><ele>3.7</ele></trkpt>
+      <trkpt lat="50.942673" lon="-1.646722"><ele>3.5</ele></trkpt>
+      <trkpt lat="50.943561" lon="-1.646966"><ele>3.3</ele></trkpt>
+      <trkpt lat="50.944460" lon="-1.647049"><ele>3.1</ele></trkpt>
+      <trkpt lat="50.945353" lon="-1.647242"><ele>2.9</ele></trkpt>
+      <trkpt lat="50.946240" lon="-1.647496"><ele>2.6</ele></trkpt>
+      <trkpt lat="50.947132" lon="-1.647691"><ele>2.4</ele></trkpt>
+      <trkpt lat="50.948026" lon="-1.647865"><ele>2.5</ele></trkpt>
+      <trkpt lat="50.948921" lon="-1.648032"><ele>2.6</ele></trkpt>
+      <trkpt lat="50.949815" lon="-1.648212"><ele>2.8</ele></trkpt>
+      <trkpt lat="50.950704" lon="-1.648437"><ele>3.1</ele></trkpt>
+      <trkpt lat="50.951580" lon="-1.648775"><ele>3.1</ele></trkpt>
+      <trkpt lat="50.952463" lon="-1.649061"><ele>3.1</ele></trkpt>
+      <trkpt lat="50.953344" lon="-1.649353"><ele>3.1</ele></trkpt>
+      <trkpt lat="50.954241" lon="-1.649487"><ele>3.1</ele></trkpt>
+      <trkpt lat="50.955139" lon="-1.649616"><ele>3.3</ele></trkpt>
+      <trkpt lat="50.956035" lon="-1.649751"><ele>3.3</ele></trkpt>
+      <trkpt lat="50.956931" lon="-1.649907"><ele>3.4</ele></trkpt>
+      <trkpt lat="50.957832" lon="-1.649930"><ele>3.6</ele></trkpt>
+      <trkpt lat="50.958730" lon="-1.649811"><ele>3.8</ele></trkpt>
+      <trkpt lat="50.959630" lon="-1.649767"><ele>3.7</ele></trkpt>
+      <trkpt lat="50.960525" lon="-1.649598"><ele>3.8</ele></trkpt>
+      <trkpt lat="50.961419" lon="-1.649432"><ele>3.9</ele></trkpt>
+      <trkpt lat="50.962314" lon="-1.649265"><ele>3.7</ele></trkpt>
+      <trkpt lat="50.963212" lon="-1.649144"><ele>4.0</ele></trkpt>
+      <trkpt lat="50.964098" lon="-1.648888"><ele>4.2</ele></trkpt>
+      <trkpt lat="50.964990" lon="-1.648685"><ele>4.1</ele></trkpt>
+      <trkpt lat="50.965887" lon="-1.648556"><ele>4.1</ele></trkpt>
+      <trkpt lat="50.966788" lon="-1.648525"><ele>3.9</ele></trkpt>
+      <trkpt lat="50.967688" lon="-1.648484"><ele>3.9</ele></trkpt>
+      <trkpt lat="50.968582" lon="-1.648305"><ele>3.8</ele></trkpt>
+      <trkpt lat="50.969483" lon="-1.648247"><ele>3.6</ele></trkpt>
+      <trkpt lat="50.970375" lon="-1.648055"><ele>3.5</ele></trkpt>
+      <trkpt lat="50.971260" lon="-1.647782"><ele>3.3</ele></trkpt>
+      <trkpt lat="50.972145" lon="-1.647520"><ele>3.1</ele></trkpt>
+      <trkpt lat="50.973044" lon="-1.647413"><ele>2.7</ele></trkpt>
+      <trkpt lat="50.973931" lon="-1.647165"><ele>2.6</ele></trkpt>
+      <trkpt lat="50.974809" lon="-1.646847"><ele>2.2</ele></trkpt>
+      <trkpt lat="50.975665" lon="-1.646399"><ele>2.0</ele></trkpt>
+      <trkpt lat="50.976537" lon="-1.646038"><ele>2.0</ele></trkpt>
+      <trkpt lat="50.977401" lon="-1.645632"><ele>2.0</ele></trkpt>
+      <trkpt lat="50.978253" lon="-1.645171"><ele>2.2</ele></trkpt>
+      <trkpt lat="50.979078" lon="-1.644595"><ele>2.5</ele></trkpt>
+      <trkpt lat="50.979925" lon="-1.644108"><ele>2.8</ele></trkpt>
+      <trkpt lat="50.980750" lon="-1.643533"><ele>3.0</ele></trkpt>
+      <trkpt lat="50.981536" lon="-1.642833"><ele>3.1</ele></trkpt>
+      <trkpt lat="50.982278" lon="-1.642022"><ele>3.3</ele></trkpt>
+      <trkpt lat="50.982991" lon="-1.641147"><ele>3.5</ele></trkpt>
+      <trkpt lat="50.983649" lon="-1.640169"><ele>3.7</ele></trkpt>
+      <trkpt lat="50.984278" lon="-1.639146"><ele>3.8</ele></trkpt>
+      <trkpt lat="50.984872" lon="-1.638070"><ele>4.0</ele></trkpt>
+      <trkpt lat="50.985454" lon="-1.636977"><ele>4.2</ele></trkpt>
+      <trkpt lat="50.985970" lon="-1.635803"><ele>4.4</ele></trkpt>
+      <trkpt lat="50.986404" lon="-1.634550"><ele>4.7</ele></trkpt>
+      <trkpt lat="50.986868" lon="-1.633323"><ele>5.0</ele></trkpt>
+      <trkpt lat="50.987255" lon="-1.632031"><ele>5.2</ele></trkpt>
+      <trkpt lat="50.987670" lon="-1.630760"><ele>5.6</ele></trkpt>
+      <trkpt lat="50.987987" lon="-1.629421"><ele>6.0</ele></trkpt>
+      <trkpt lat="50.988242" lon="-1.628048"><ele>6.9</ele></trkpt>
+      <trkpt lat="50.988585" lon="-1.626724"><ele>7.8</ele></trkpt>
+      <trkpt lat="50.988931" lon="-1.625403"><ele>8.4</ele></trkpt>
+      <trkpt lat="50.989319" lon="-1.624111"><ele>9.2</ele></trkpt>
+      <trkpt lat="50.989773" lon="-1.622875"><ele>10.0</ele></trkpt>
+      <trkpt lat="50.990148" lon="-1.621574"><ele>10.5</ele></trkpt>
+      <trkpt lat="50.990607" lon="-1.620342"><ele>11.1</ele></trkpt>
+      <trkpt lat="50.990976" lon="-1.619036"><ele>11.7</ele></trkpt>
+      <trkpt lat="50.991395" lon="-1.617770"><ele>12.1</ele></trkpt>
+      <trkpt lat="50.991806" lon="-1.616495"><ele>12.4</ele></trkpt>
+      <trkpt lat="50.992284" lon="-1.615282"><ele>12.7</ele></trkpt>
+      <trkpt lat="50.992841" lon="-1.614158"><ele>13.1</ele></trkpt>
+      <trkpt lat="50.993325" lon="-1.612950"><ele>13.4</ele></trkpt>
+      <trkpt lat="50.993848" lon="-1.611785"><ele>13.4</ele></trkpt>
+      <trkpt lat="50.994432" lon="-1.610695"><ele>13.1</ele></trkpt>
+      <trkpt lat="50.994983" lon="-1.609562"><ele>13.2</ele></trkpt>
+      <trkpt lat="50.995601" lon="-1.608521"><ele>13.3</ele></trkpt>
+      <trkpt lat="50.996279" lon="-1.607578"><ele>13.5</ele></trkpt>
+      <trkpt lat="50.996968" lon="-1.606657"><ele>13.9</ele></trkpt>
+      <trkpt lat="50.997624" lon="-1.605675"><ele>14.3</ele></trkpt>
+      <trkpt lat="50.998288" lon="-1.604707"><ele>14.9</ele></trkpt>
+      <trkpt lat="50.998961" lon="-1.603756"><ele>15.6</ele></trkpt>
+      <trkpt lat="50.999645" lon="-1.602825"><ele>16.3</ele></trkpt>
+      <trkpt lat="51.000305" lon="-1.601850"><ele>16.9</ele></trkpt>
+      <trkpt lat="51.000980" lon="-1.600903"><ele>17.4</ele></trkpt>
+      <trkpt lat="51.001646" lon="-1.599938"><ele>18.0</ele></trkpt>
+      <trkpt lat="51.002313" lon="-1.598976"><ele>18.9</ele></trkpt>
+      <trkpt lat="51.003024" lon="-1.598096"><ele>19.6</ele></trkpt>
+      <trkpt lat="51.003666" lon="-1.597093"><ele>20.2</ele></trkpt>
+      <trkpt lat="51.004272" lon="-1.596032"><ele>20.8</ele></trkpt>
+      <trkpt lat="51.004809" lon="-1.594883"><ele>21.6</ele></trkpt>
+      <trkpt lat="51.005379" lon="-1.593774"><ele>22.5</ele></trkpt>
+      <trkpt lat="51.005907" lon="-1.592614"><ele>23.1</ele></trkpt>
+      <trkpt lat="51.006431" lon="-1.591450"><ele>23.3</ele></trkpt>
+      <trkpt lat="51.006959" lon="-1.590290"><ele>23.7</ele></trkpt>
+      <trkpt lat="51.007443" lon="-1.589082"><ele>24.1</ele></trkpt>
+      <trkpt lat="51.007927" lon="-1.587874"><ele>24.4</ele></trkpt>
+      <trkpt lat="51.008432" lon="-1.586688"><ele>24.7</ele></trkpt>
+      <trkpt lat="51.008908" lon="-1.585473"><ele>24.6</ele></trkpt>
+      <trkpt lat="51.009391" lon="-1.584265"><ele>24.7</ele></trkpt>
+      <trkpt lat="51.009901" lon="-1.583084"><ele>24.8</ele></trkpt>
+      <trkpt lat="51.010321" lon="-1.581817"><ele>24.8</ele></trkpt>
+      <trkpt lat="51.010728" lon="-1.580540"><ele>24.6</ele></trkpt>
+      <trkpt lat="51.011222" lon="-1.579343"><ele>24.3</ele></trkpt>
+      <trkpt lat="51.011687" lon="-1.578116"><ele>24.1</ele></trkpt>
+      <trkpt lat="51.012079" lon="-1.576827"><ele>24.2</ele></trkpt>
+      <trkpt lat="51.012515" lon="-1.575574"><ele>24.4</ele></trkpt>
+      <trkpt lat="51.013029" lon="-1.574398"><ele>24.3</ele></trkpt>
+      <trkpt lat="51.013471" lon="-1.573150"><ele>24.3</ele></trkpt>
+      <trkpt lat="51.013820" lon="-1.571830"><ele>24.3</ele></trkpt>
+      <trkpt lat="51.014112" lon="-1.570475"><ele>24.4</ele></trkpt>
+      <trkpt lat="51.014373" lon="-1.569104"><ele>24.5</ele></trkpt>
+      <trkpt lat="51.014705" lon="-1.567774"><ele>24.6</ele></trkpt>
+      <trkpt lat="51.015129" lon="-1.566510"><ele>24.8</ele></trkpt>
+      <trkpt lat="51.015592" lon="-1.565281"><ele>25.2</ele></trkpt>
+      <trkpt lat="51.016070" lon="-1.564068"><ele>25.8</ele></trkpt>
+      <trkpt lat="51.016555" lon="-1.562861"><ele>26.2</ele></trkpt>
+      <trkpt lat="51.016969" lon="-1.561589"><ele>26.5</ele></trkpt>
+      <trkpt lat="51.017328" lon="-1.560275"><ele>26.4</ele></trkpt>
+      <trkpt lat="51.017778" lon="-1.559035"><ele>26.4</ele></trkpt>
+      <trkpt lat="51.018148" lon="-1.557729"><ele>26.5</ele></trkpt>
+      <trkpt lat="51.018598" lon="-1.556488"><ele>26.7</ele></trkpt>
+      <trkpt lat="51.019110" lon="-1.555310"><ele>26.8</ele></trkpt>
+      <trkpt lat="51.019577" lon="-1.554085"><ele>27.1</ele></trkpt>
+      <trkpt lat="51.019951" lon="-1.552782"><ele>27.7</ele></trkpt>
+      <trkpt lat="51.020417" lon="-1.551557"><ele>28.3</ele></trkpt>
+      <trkpt lat="51.020968" lon="-1.550424"><ele>28.8</ele></trkpt>
+      <trkpt lat="51.021531" lon="-1.549305"><ele>29.5</ele></trkpt>
+      <trkpt lat="51.022080" lon="-1.548170"><ele>30.1</ele></trkpt>
+      <trkpt lat="51.022653" lon="-1.547065"><ele>30.6</ele></trkpt>
+      <trkpt lat="51.023160" lon="-1.545881"><ele>31.3</ele></trkpt>
+      <trkpt lat="51.023668" lon="-1.544698"><ele>32.0</ele></trkpt>
+      <trkpt lat="51.024100" lon="-1.543441"><ele>32.8</ele></trkpt>
+      <trkpt lat="51.024547" lon="-1.542197"><ele>33.6</ele></trkpt>
+      <trkpt lat="51.024945" lon="-1.540912"><ele>34.6</ele></trkpt>
+      <trkpt lat="51.025308" lon="-1.539601"><ele>35.8</ele></trkpt>
+      <trkpt lat="51.025628" lon="-1.538262"><ele>36.9</ele></trkpt>
+      <trkpt lat="51.026035" lon="-1.536984"><ele>37.7</ele></trkpt>
+      <trkpt lat="51.026497" lon="-1.535755"><ele>38.7</ele></trkpt>
+      <trkpt lat="51.027010" lon="-1.534578"><ele>39.8</ele></trkpt>
+      <trkpt lat="51.027486" lon="-1.533361"><ele>40.9</ele></trkpt>
+      <trkpt lat="51.027944" lon="-1.532128"><ele>41.7</ele></trkpt>
+      <trkpt lat="51.028402" lon="-1.530894"><ele>42.8</ele></trkpt>
+      <trkpt lat="51.028817" lon="-1.529623"><ele>44.1</ele></trkpt>
+      <trkpt lat="51.029174" lon="-1.528308"><ele>45.8</ele></trkpt>
+      <trkpt lat="51.029433" lon="-1.526936"><ele>47.3</ele></trkpt>
+      <trkpt lat="51.029748" lon="-1.525593"><ele>48.6</ele></trkpt>
+      <trkpt lat="51.029997" lon="-1.524217"><ele>49.7</ele></trkpt>
+      <trkpt lat="51.030241" lon="-1.522838"><ele>51.0</ele></trkpt>
+      <trkpt lat="51.030572" lon="-1.521506"><ele>52.1</ele></trkpt>
+      <trkpt lat="51.030960" lon="-1.520212"><ele>53.4</ele></trkpt>
+      <trkpt lat="51.031405" lon="-1.518967"><ele>54.6</ele></trkpt>
+      <trkpt lat="51.031902" lon="-1.517772"><ele>56.1</ele></trkpt>
+      <trkpt lat="51.032360" lon="-1.516539"><ele>57.3</ele></trkpt>
+      <trkpt lat="51.032866" lon="-1.515354"><ele>58.7</ele></trkpt>
+      <trkpt lat="51.033414" lon="-1.514216"><ele>59.9</ele></trkpt>
+      <trkpt lat="51.034004" lon="-1.513134"><ele>61.1</ele></trkpt>
+      <trkpt lat="51.034520" lon="-1.511960"><ele>62.1</ele></trkpt>
+      <trkpt lat="51.034976" lon="-1.510724"><ele>63.2</ele></trkpt>
+      <trkpt lat="51.035398" lon="-1.509458"><ele>64.3</ele></trkpt>
+      <trkpt lat="51.035812" lon="-1.508186"><ele>65.3</ele></trkpt>
+      <trkpt lat="51.036218" lon="-1.506907"><ele>66.2</ele></trkpt>
+      <trkpt lat="51.036684" lon="-1.505681"><ele>67.0</ele></trkpt>
+      <trkpt lat="51.037118" lon="-1.504426"><ele>67.6</ele></trkpt>
+      <trkpt lat="51.037554" lon="-1.503171"><ele>68.0</ele></trkpt>
+      <trkpt lat="51.037991" lon="-1.501919"><ele>67.9</ele></trkpt>
+      <trkpt lat="51.038440" lon="-1.500677"><ele>68.2</ele></trkpt>
+      <trkpt lat="51.038890" lon="-1.499435"><ele>68.7</ele></trkpt>
+      <trkpt lat="51.039402" lon="-1.498257"><ele>69.2</ele></trkpt>
+      <trkpt lat="51.039977" lon="-1.497154"><ele>69.4</ele></trkpt>
+      <trkpt lat="51.040524" lon="-1.496015"><ele>69.8</ele></trkpt>
+      <trkpt lat="51.041082" lon="-1.494890"><ele>70.2</ele></trkpt>
+      <trkpt lat="51.041580" lon="-1.493696"><ele>71.1</ele></trkpt>
+      <trkpt lat="51.042006" lon="-1.492433"><ele>71.9</ele></trkpt>
+      <trkpt lat="51.042506" lon="-1.491242"><ele>72.4</ele></trkpt>
+      <trkpt lat="51.043046" lon="-1.490094"><ele>72.8</ele></trkpt>
+      <trkpt lat="51.043574" lon="-1.488933"><ele>73.4</ele></trkpt>
+      <trkpt lat="51.044044" lon="-1.487711"><ele>73.9</ele></trkpt>
+      <trkpt lat="51.044483" lon="-1.486460"><ele>74.8</ele></trkpt>
+      <trkpt lat="51.044907" lon="-1.485195"><ele>75.5</ele></trkpt>
+      <trkpt lat="51.045284" lon="-1.483894"><ele>76.1</ele></trkpt>
+      <trkpt lat="51.045721" lon="-1.482641"><ele>76.4</ele></trkpt>
+      <trkpt lat="51.046187" lon="-1.481414"><ele>76.8</ele></trkpt>
+      <trkpt lat="51.046614" lon="-1.480153"><ele>77.3</ele></trkpt>
+      <trkpt lat="51.047121" lon="-1.478969"><ele>77.7</ele></trkpt>
+      <trkpt lat="51.047699" lon="-1.477868"><ele>78.2</ele></trkpt>
+      <trkpt lat="51.048264" lon="-1.476753"><ele>79.0</ele></trkpt>
+      <trkpt lat="51.048824" lon="-1.475631"><ele>79.8</ele></trkpt>
+      <trkpt lat="51.049370" lon="-1.474490"><ele>80.8</ele></trkpt>
+      <trkpt lat="51.049832" lon="-1.473260"><ele>81.7</ele></trkpt>
+      <trkpt lat="51.050218" lon="-1.471965"><ele>82.7</ele></trkpt>
+      <trkpt lat="51.050656" lon="-1.470713"><ele>83.9</ele></trkpt>
+      <trkpt lat="51.051014" lon="-1.469398"><ele>85.0</ele></trkpt>
+      <trkpt lat="51.051338" lon="-1.468061"><ele>86.2</ele></trkpt>
+      <trkpt lat="51.051688" lon="-1.466740"><ele>87.4</ele></trkpt>
+      <trkpt lat="51.051974" lon="-1.465381"><ele>88.3</ele></trkpt>
+      <trkpt lat="51.052242" lon="-1.464013"><ele>89.2</ele></trkpt>
+      <trkpt lat="51.052417" lon="-1.462607"><ele>90.3</ele></trkpt>
+      <trkpt lat="51.052534" lon="-1.461186"><ele>90.9</ele></trkpt>
+      <trkpt lat="51.052660" lon="-1.459767"><ele>91.5</ele></trkpt>
+      <trkpt lat="51.052784" lon="-1.458347"><ele>92.4</ele></trkpt>
+      <trkpt lat="51.052813" lon="-1.456915"><ele>93.3</ele></trkpt>
+      <trkpt lat="51.052830" lon="-1.455482"><ele>94.4</ele></trkpt>
+      <trkpt lat="51.052751" lon="-1.454054"><ele>95.4</ele></trkpt>
+      <trkpt lat="51.052717" lon="-1.452622"><ele>96.3</ele></trkpt>
+      <trkpt lat="51.052577" lon="-1.451206"><ele>97.0</ele></trkpt>
+      <trkpt lat="51.052461" lon="-1.449785"><ele>97.9</ele></trkpt>
+      <trkpt lat="51.052332" lon="-1.448367"><ele>99.1</ele></trkpt>
+      <trkpt lat="51.052171" lon="-1.446957"><ele>100.3</ele></trkpt>
+      <trkpt lat="51.051932" lon="-1.445575"><ele>101.4</ele></trkpt>
+      <trkpt lat="51.051596" lon="-1.444245"><ele>102.4</ele></trkpt>
+      <trkpt lat="51.051312" lon="-1.442885"><ele>103.8</ele></trkpt>
+      <trkpt lat="51.051111" lon="-1.441488"><ele>105.2</ele></trkpt>
+      <trkpt lat="51.050928" lon="-1.440085"><ele>106.4</ele></trkpt>
+      <trkpt lat="51.050720" lon="-1.438691"><ele>107.6</ele></trkpt>
+      <trkpt lat="51.050592" lon="-1.437272"><ele>109.0</ele></trkpt>
+      <trkpt lat="51.050535" lon="-1.435842"><ele>110.3</ele></trkpt>
+      <trkpt lat="51.050418" lon="-1.434421"><ele>111.3</ele></trkpt>
+      <trkpt lat="51.050325" lon="-1.432995"><ele>112.4</ele></trkpt>
+      <trkpt lat="51.050126" lon="-1.431598"><ele>113.2</ele></trkpt>
+      <trkpt lat="51.049915" lon="-1.430205"><ele>113.9</ele></trkpt>
+      <trkpt lat="51.049608" lon="-1.428857"><ele>114.7</ele></trkpt>
+      <trkpt lat="51.049254" lon="-1.427539"><ele>115.2</ele></trkpt>
+      <trkpt lat="51.048939" lon="-1.426197"><ele>116.0</ele></trkpt>
+      <trkpt lat="51.048537" lon="-1.424914"><ele>116.6</ele></trkpt>
+      <trkpt lat="51.048168" lon="-1.423607"><ele>116.9</ele></trkpt>
+      <trkpt lat="51.047770" lon="-1.422321"><ele>117.4</ele></trkpt>
+      <trkpt lat="51.047312" lon="-1.421087"><ele>118.3</ele></trkpt>
+      <trkpt lat="51.046819" lon="-1.419888"><ele>119.1</ele></trkpt>
+      <trkpt lat="51.046244" lon="-1.418785"><ele>120.0</ele></trkpt>
+      <trkpt lat="51.045679" lon="-1.417668"><ele>121.2</ele></trkpt>
+      <trkpt lat="51.045119" lon="-1.416546"><ele>122.2</ele></trkpt>
+      <trkpt lat="51.044544" lon="-1.415443"><ele>123.2</ele></trkpt>
+      <trkpt lat="51.043942" lon="-1.414377"><ele>123.9</ele></trkpt>
+      <trkpt lat="51.043342" lon="-1.413308"><ele>125.0</ele></trkpt>
+      <trkpt lat="51.042719" lon="-1.412273"><ele>126.2</ele></trkpt>
+      <trkpt lat="51.042052" lon="-1.411310"><ele>127.2</ele></trkpt>
+      <trkpt lat="51.041335" lon="-1.410443"><ele>128.0</ele></trkpt>
+      <trkpt lat="51.040681" lon="-1.409457"><ele>128.6</ele></trkpt>
+      <trkpt lat="51.039964" lon="-1.408591"><ele>128.9</ele></trkpt>
+      <trkpt lat="51.039268" lon="-1.407680"><ele>129.0</ele></trkpt>
+      <trkpt lat="51.038634" lon="-1.406663"><ele>128.8</ele></trkpt>
+      <trkpt lat="51.037960" lon="-1.405712"><ele>128.6</ele></trkpt>
+      <trkpt lat="51.037272" lon="-1.404787"><ele>128.6</ele></trkpt>
+      <trkpt lat="51.036547" lon="-1.403935"><ele>128.8</ele></trkpt>
+      <trkpt lat="51.035825" lon="-1.403080"><ele>129.2</ele></trkpt>
+      <trkpt lat="51.035045" lon="-1.402363"><ele>129.5</ele></trkpt>
+      <trkpt lat="51.034292" lon="-1.401575"><ele>129.7</ele></trkpt>
+      <trkpt lat="51.033545" lon="-1.400774"><ele>129.9</ele></trkpt>
+      <trkpt lat="51.032781" lon="-1.400015"><ele>130.2</ele></trkpt>
+      <trkpt lat="51.032027" lon="-1.399233"><ele>130.4</ele></trkpt>
+      <trkpt lat="51.031283" lon="-1.398425"><ele>131.1</ele></trkpt>
+      <trkpt lat="51.030528" lon="-1.397642"><ele>131.6</ele></trkpt>
+      <trkpt lat="51.029807" lon="-1.396784"><ele>132.3</ele></trkpt>
+      <trkpt lat="51.029031" lon="-1.396055"><ele>133.1</ele></trkpt>
+      <trkpt lat="51.028212" lon="-1.395457"><ele>133.7</ele></trkpt>
+      <trkpt lat="51.027415" lon="-1.394790"><ele>134.2</ele></trkpt>
+      <trkpt lat="51.026624" lon="-1.394104"><ele>134.4</ele></trkpt>
+      <trkpt lat="51.025826" lon="-1.393439"><ele>134.5</ele></trkpt>
+      <trkpt lat="51.025001" lon="-1.392864"><ele>134.9</ele></trkpt>
+      <trkpt lat="51.024150" lon="-1.392394"><ele>135.0</ele></trkpt>
+      <trkpt lat="51.023290" lon="-1.391971"><ele>135.0</ele></trkpt>
+      <trkpt lat="51.022406" lon="-1.391688"><ele>134.7</ele></trkpt>
+      <trkpt lat="51.021538" lon="-1.391305"><ele>134.7</ele></trkpt>
+      <trkpt lat="51.020705" lon="-1.390763"><ele>134.6</ele></trkpt>
+      <trkpt lat="51.019842" lon="-1.390349"><ele>134.3</ele></trkpt>
+      <trkpt lat="51.018961" lon="-1.390053"><ele>134.1</ele></trkpt>
+      <trkpt lat="51.018090" lon="-1.389686"><ele>133.8</ele></trkpt>
+      <trkpt lat="51.017216" lon="-1.389337"><ele>133.7</ele></trkpt>
+      <trkpt lat="51.016339" lon="-1.389009"><ele>133.3</ele></trkpt>
+      <trkpt lat="51.015457" lon="-1.388715"><ele>132.9</ele></trkpt>
+      <trkpt lat="51.014587" lon="-1.388344"><ele>132.8</ele></trkpt>
+      <trkpt lat="51.013736" lon="-1.387875"><ele>132.4</ele></trkpt>
+      <trkpt lat="51.012907" lon="-1.387315"><ele>131.9</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
+EOF_ASSETS_TIDEWELL_GPX_HARBOUR_TO_HARBOUR_GPX
+cat > "${WEBROOT}/assets/tidewell/gpx/lighthouse-spit.gpx" <<'EOF_ASSETS_TIDEWELL_GPX_LIGHTHOUSE_SPIT_GPX'
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tidewell atlas" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Lighthouse Spit</name><desc>Out along the spit to the lighthouse and back on the inland track. Sand all the way: allow extra time.</desc></metadata>
+  <trk><name>Lighthouse Spit</name><type>walk</type>
+    <trkseg>
+      <trkpt lat="53.455537" lon="4.978785"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.456067" lon="4.977561"><ele>4.4</ele></trkpt>
+      <trkpt lat="53.456630" lon="4.976380"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.457292" lon="4.975355"><ele>4.0</ele></trkpt>
+      <trkpt lat="53.458013" lon="4.974448"><ele>4.0</ele></trkpt>
+      <trkpt lat="53.458792" lon="4.973685"><ele>3.9</ele></trkpt>
+      <trkpt lat="53.459597" lon="4.973006"><ele>3.9</ele></trkpt>
+      <trkpt lat="53.460459" lon="4.972571"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.461352" lon="4.972362"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.462252" lon="4.972336"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.463153" lon="4.972392"><ele>3.7</ele></trkpt>
+      <trkpt lat="53.464054" lon="4.972388"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.464941" lon="4.972651"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.465831" lon="4.972880"><ele>3.9</ele></trkpt>
+      <trkpt lat="53.466682" lon="4.973380"><ele>4.1</ele></trkpt>
+      <trkpt lat="53.467513" lon="4.973962"><ele>4.3</ele></trkpt>
+      <trkpt lat="53.468334" lon="4.974587"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.469156" lon="4.975207"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.469989" lon="4.975784"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.470760" lon="4.976566"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.471503" lon="4.977422"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.472208" lon="4.978363"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.472933" lon="4.979262"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.473545" lon="4.980373"><ele>6.2</ele></trkpt>
+      <trkpt lat="53.474076" lon="4.981596"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.474575" lon="4.982856"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.474982" lon="4.984207"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.475378" lon="4.985566"><ele>6.2</ele></trkpt>
+      <trkpt lat="53.475709" lon="4.986974"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.475975" lon="4.988420"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.476105" lon="4.989918"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.476163" lon="4.991429"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.476168" lon="4.992942"><ele>4.4</ele></trkpt>
+      <trkpt lat="53.476045" lon="4.994442"><ele>4.0</ele></trkpt>
+      <trkpt lat="53.475844" lon="4.995917"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.475536" lon="4.997340"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.475208" lon="4.998750"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.474791" lon="5.000091"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.474321" lon="5.001383"><ele>2.4</ele></trkpt>
+      <trkpt lat="53.473833" lon="5.002655"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.473213" lon="5.003753"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.472482" lon="5.004639"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.471670" lon="5.005293"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.470857" lon="5.005945"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.469988" lon="5.006347"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.469115" lon="5.006720"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.468234" lon="5.007035"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.467361" lon="5.007411"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.466470" lon="5.007630"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.465570" lon="5.007554"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.464669" lon="5.007535"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.463780" lon="5.007296"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.462911" lon="5.006895"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.462065" lon="5.006374"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.461258" lon="5.005703"><ele>2.4</ele></trkpt>
+      <trkpt lat="53.460536" lon="5.004797"><ele>2.4</ele></trkpt>
+      <trkpt lat="53.459813" lon="5.003895"><ele>2.4</ele></trkpt>
+      <trkpt lat="53.459188" lon="5.002805"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.458692" lon="5.001542"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.458292" lon="5.000186"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.457899" lon="4.998825"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.457520" lon="4.997452"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.457245" lon="4.996012"><ele>3.4</ele></trkpt>
+      <trkpt lat="53.457118" lon="4.994514"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.457004" lon="4.993013"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.457062" lon="4.991503"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.457216" lon="4.990012"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.457533" lon="4.988596"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.457896" lon="4.987211"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.458397" lon="4.985953"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.458966" lon="4.984781"><ele>7.1</ele></trkpt>
+      <trkpt lat="53.459567" lon="4.983653"><ele>7.7</ele></trkpt>
+      <trkpt lat="53.460227" lon="4.982622"><ele>8.3</ele></trkpt>
+      <trkpt lat="53.460959" lon="4.981740"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.461760" lon="4.981049"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.462621" lon="4.980603"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.463511" lon="4.980373"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.464399" lon="4.980112"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.465291" lon="4.979899"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.466191" lon="4.979870"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.467089" lon="4.980001"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.467977" lon="4.980259"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.468855" lon="4.980594"><ele>10.8</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
+EOF_ASSETS_TIDEWELL_GPX_LIGHTHOUSE_SPIT_GPX
+cat > "${WEBROOT}/assets/tidewell/gpx/north-cliffs.gpx" <<'EOF_ASSETS_TIDEWELL_GPX_NORTH_CLIFFS_GPX'
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tidewell atlas" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>North Cliffs Path</name><desc>The hilliest walk in the atlas: three headlands, two coves and a long staircase down to the harbour.</desc></metadata>
+  <trk><name>North Cliffs Path</name><type>walk</type>
+    <trkseg>
+      <trkpt lat="54.101817" lon="-0.209352"><ele>6.3</ele></trkpt>
+      <trkpt lat="54.102579" lon="-0.208533"><ele>6.2</ele></trkpt>
+      <trkpt lat="54.103352" lon="-0.207744"><ele>5.6</ele></trkpt>
+      <trkpt lat="54.104136" lon="-0.206987"><ele>6.0</ele></trkpt>
+      <trkpt lat="54.104940" lon="-0.206293"><ele>7.1</ele></trkpt>
+      <trkpt lat="54.105754" lon="-0.205635"><ele>9.0</ele></trkpt>
+      <trkpt lat="54.106558" lon="-0.204941"><ele>10.4</ele></trkpt>
+      <trkpt lat="54.107332" lon="-0.204156"><ele>12.0</ele></trkpt>
+      <trkpt lat="54.108112" lon="-0.203387"><ele>14.5</ele></trkpt>
+      <trkpt lat="54.108826" lon="-0.202449"><ele>16.9</ele></trkpt>
+      <trkpt lat="54.109472" lon="-0.201378"><ele>18.9</ele></trkpt>
+      <trkpt lat="54.110051" lon="-0.200201"><ele>21.5</ele></trkpt>
+      <trkpt lat="54.110549" lon="-0.198920"><ele>25.3</ele></trkpt>
+      <trkpt lat="54.110949" lon="-0.197543"><ele>28.8</ele></trkpt>
+      <trkpt lat="54.111263" lon="-0.196102"><ele>32.7</ele></trkpt>
+      <trkpt lat="54.111555" lon="-0.194649"><ele>37.0</ele></trkpt>
+      <trkpt lat="54.111826" lon="-0.193183"><ele>40.4</ele></trkpt>
+      <trkpt lat="54.112140" lon="-0.191742"><ele>43.1</ele></trkpt>
+      <trkpt lat="54.112355" lon="-0.190250"><ele>45.3</ele></trkpt>
+      <trkpt lat="54.112493" lon="-0.188731"><ele>47.4</ele></trkpt>
+      <trkpt lat="54.112539" lon="-0.187197"><ele>49.1</ele></trkpt>
+      <trkpt lat="54.112510" lon="-0.185660"><ele>50.4</ele></trkpt>
+      <trkpt lat="54.112512" lon="-0.184124"><ele>51.2</ele></trkpt>
+      <trkpt lat="54.112471" lon="-0.182588"><ele>53.0</ele></trkpt>
+      <trkpt lat="54.112402" lon="-0.181056"><ele>54.8</ele></trkpt>
+      <trkpt lat="54.112317" lon="-0.179526"><ele>55.0</ele></trkpt>
+      <trkpt lat="54.112196" lon="-0.178003"><ele>55.6</ele></trkpt>
+      <trkpt lat="54.112094" lon="-0.176476"><ele>57.0</ele></trkpt>
+      <trkpt lat="54.111983" lon="-0.174951"><ele>58.3</ele></trkpt>
+      <trkpt lat="54.111802" lon="-0.173445"><ele>60.7</ele></trkpt>
+      <trkpt lat="54.111607" lon="-0.171945"><ele>62.9</ele></trkpt>
+      <trkpt lat="54.111287" lon="-0.170509"><ele>64.6</ele></trkpt>
+      <trkpt lat="54.111004" lon="-0.169050"><ele>66.3</ele></trkpt>
+      <trkpt lat="54.110617" lon="-0.167662"><ele>68.5</ele></trkpt>
+      <trkpt lat="54.110263" lon="-0.166248"><ele>70.6</ele></trkpt>
+      <trkpt lat="54.109804" lon="-0.164926"><ele>73.4</ele></trkpt>
+      <trkpt lat="54.109260" lon="-0.163702"><ele>75.1</ele></trkpt>
+      <trkpt lat="54.108628" lon="-0.162605"><ele>76.0</ele></trkpt>
+      <trkpt lat="54.107940" lon="-0.161615"><ele>77.0</ele></trkpt>
+      <trkpt lat="54.107169" lon="-0.160818"><ele>76.8</ele></trkpt>
+      <trkpt lat="54.106358" lon="-0.160150"><ele>75.5</ele></trkpt>
+      <trkpt lat="54.105521" lon="-0.159582"><ele>74.2</ele></trkpt>
+      <trkpt lat="54.104664" lon="-0.159106"><ele>71.4</ele></trkpt>
+      <trkpt lat="54.103785" lon="-0.158773"><ele>68.7</ele></trkpt>
+      <trkpt lat="54.102907" lon="-0.158430"><ele>65.2</ele></trkpt>
+      <trkpt lat="54.102015" lon="-0.158217"><ele>61.4</ele></trkpt>
+      <trkpt lat="54.101126" lon="-0.157968"><ele>56.9</ele></trkpt>
+      <trkpt lat="54.100228" lon="-0.157836"><ele>52.0</ele></trkpt>
+      <trkpt lat="54.099328" lon="-0.157785"><ele>46.6</ele></trkpt>
+      <trkpt lat="54.098427" lon="-0.157776"><ele>40.6</ele></trkpt>
+      <trkpt lat="54.097527" lon="-0.157682"><ele>34.8</ele></trkpt>
+      <trkpt lat="54.096631" lon="-0.157836"><ele>29.5</ele></trkpt>
+      <trkpt lat="54.095734" lon="-0.157981"><ele>24.8</ele></trkpt>
+      <trkpt lat="54.094845" lon="-0.158227"><ele>20.6</ele></trkpt>
+      <trkpt lat="54.093961" lon="-0.158525"><ele>16.7</ele></trkpt>
+      <trkpt lat="54.093105" lon="-0.159005"><ele>13.1</ele></trkpt>
+      <trkpt lat="54.092250" lon="-0.159488"><ele>10.0</ele></trkpt>
+      <trkpt lat="54.091449" lon="-0.160191"><ele>7.7</ele></trkpt>
+      <trkpt lat="54.090663" lon="-0.160943"><ele>5.7</ele></trkpt>
+      <trkpt lat="54.089875" lon="-0.161685"><ele>4.1</ele></trkpt>
+      <trkpt lat="54.089105" lon="-0.162484"><ele>3.3</ele></trkpt>
+      <trkpt lat="54.088386" lon="-0.163409"><ele>2.7</ele></trkpt>
+      <trkpt lat="54.087716" lon="-0.164437"><ele>2.7</ele></trkpt>
+      <trkpt lat="54.087037" lon="-0.165446"><ele>2.8</ele></trkpt>
+      <trkpt lat="54.086363" lon="-0.166464"><ele>2.8</ele></trkpt>
+      <trkpt lat="54.085683" lon="-0.167471"><ele>2.7</ele></trkpt>
+      <trkpt lat="54.085007" lon="-0.168486"><ele>2.7</ele></trkpt>
+      <trkpt lat="54.084341" lon="-0.169521"><ele>2.5</ele></trkpt>
+      <trkpt lat="54.083742" lon="-0.170669"><ele>3.1</ele></trkpt>
+      <trkpt lat="54.083094" lon="-0.171734"><ele>2.7</ele></trkpt>
+      <trkpt lat="54.082425" lon="-0.172764"><ele>2.4</ele></trkpt>
+      <trkpt lat="54.081791" lon="-0.173855"><ele>2.4</ele></trkpt>
+      <trkpt lat="54.081152" lon="-0.174937"><ele>2.8</ele></trkpt>
+      <trkpt lat="54.080484" lon="-0.175968"><ele>2.8</ele></trkpt>
+      <trkpt lat="54.079787" lon="-0.176941"><ele>2.8</ele></trkpt>
+      <trkpt lat="54.079075" lon="-0.177883"><ele>2.8</ele></trkpt>
+      <trkpt lat="54.078372" lon="-0.178843"><ele>2.6</ele></trkpt>
+      <trkpt lat="54.077644" lon="-0.179746"><ele>2.6</ele></trkpt>
+      <trkpt lat="54.076930" lon="-0.180683"><ele>2.9</ele></trkpt>
+      <trkpt lat="54.076313" lon="-0.181803"><ele>3.1</ele></trkpt>
+      <trkpt lat="54.075730" lon="-0.182973"><ele>2.7</ele></trkpt>
+      <trkpt lat="54.075230" lon="-0.184250"><ele>2.2</ele></trkpt>
+      <trkpt lat="54.074837" lon="-0.185632"><ele>2.3</ele></trkpt>
+      <trkpt lat="54.074405" lon="-0.186979"><ele>2.3</ele></trkpt>
+      <trkpt lat="54.073959" lon="-0.188313"><ele>2.3</ele></trkpt>
+      <trkpt lat="54.073480" lon="-0.189614"><ele>2.0</ele></trkpt>
+      <trkpt lat="54.073010" lon="-0.190924"><ele>2.6</ele></trkpt>
+      <trkpt lat="54.072631" lon="-0.192317"><ele>2.6</ele></trkpt>
+      <trkpt lat="54.072331" lon="-0.193765"><ele>3.0</ele></trkpt>
+      <trkpt lat="54.072159" lon="-0.195272"><ele>3.0</ele></trkpt>
+      <trkpt lat="54.072114" lon="-0.196805"><ele>3.0</ele></trkpt>
+      <trkpt lat="54.072123" lon="-0.198340"><ele>2.6</ele></trkpt>
+      <trkpt lat="54.072243" lon="-0.199862"><ele>2.8</ele></trkpt>
+      <trkpt lat="54.072318" lon="-0.201392"><ele>3.5</ele></trkpt>
+      <trkpt lat="54.072439" lon="-0.202914"><ele>5.0</ele></trkpt>
+      <trkpt lat="54.072603" lon="-0.204423"><ele>6.3</ele></trkpt>
+      <trkpt lat="54.072901" lon="-0.205872"><ele>8.2</ele></trkpt>
+      <trkpt lat="54.073150" lon="-0.207348"><ele>9.9</ele></trkpt>
+      <trkpt lat="54.073338" lon="-0.208850"><ele>11.0</ele></trkpt>
+      <trkpt lat="54.073479" lon="-0.210366"><ele>12.4</ele></trkpt>
+      <trkpt lat="54.073735" lon="-0.211838"><ele>14.2</ele></trkpt>
+      <trkpt lat="54.074089" lon="-0.213250"><ele>15.6</ele></trkpt>
+      <trkpt lat="54.074501" lon="-0.214615"><ele>16.7</ele></trkpt>
+      <trkpt lat="54.074987" lon="-0.215909"><ele>17.8</ele></trkpt>
+      <trkpt lat="54.075549" lon="-0.217108"><ele>18.7</ele></trkpt>
+      <trkpt lat="54.076109" lon="-0.218311"><ele>19.9</ele></trkpt>
+      <trkpt lat="54.076694" lon="-0.219479"><ele>21.8</ele></trkpt>
+      <trkpt lat="54.077350" lon="-0.220531"><ele>23.0</ele></trkpt>
+      <trkpt lat="54.077957" lon="-0.221666"><ele>24.5</ele></trkpt>
+      <trkpt lat="54.078554" lon="-0.222816"><ele>25.7</ele></trkpt>
+      <trkpt lat="54.079243" lon="-0.223805"><ele>27.2</ele></trkpt>
+      <trkpt lat="54.080000" lon="-0.224639"><ele>29.0</ele></trkpt>
+      <trkpt lat="54.080767" lon="-0.225443"><ele>29.4</ele></trkpt>
+      <trkpt lat="54.081580" lon="-0.226107"><ele>29.9</ele></trkpt>
+      <trkpt lat="54.082386" lon="-0.226791"><ele>30.6</ele></trkpt>
+      <trkpt lat="54.083240" lon="-0.227278"><ele>32.9</ele></trkpt>
+      <trkpt lat="54.084085" lon="-0.227811"><ele>35.5</ele></trkpt>
+      <trkpt lat="54.084941" lon="-0.228291"><ele>38.2</ele></trkpt>
+      <trkpt lat="54.085812" lon="-0.228684"><ele>40.7</ele></trkpt>
+      <trkpt lat="54.086704" lon="-0.228896"><ele>43.2</ele></trkpt>
+      <trkpt lat="54.087589" lon="-0.229189"><ele>46.3</ele></trkpt>
+      <trkpt lat="54.088472" lon="-0.229489"><ele>50.1</ele></trkpt>
+      <trkpt lat="54.089363" lon="-0.229726"><ele>53.2</ele></trkpt>
+      <trkpt lat="54.090263" lon="-0.229775"><ele>57.1</ele></trkpt>
+      <trkpt lat="54.091162" lon="-0.229670"><ele>61.5</ele></trkpt>
+      <trkpt lat="54.092059" lon="-0.229526"><ele>66.3</ele></trkpt>
+      <trkpt lat="54.092959" lon="-0.229493"><ele>70.7</ele></trkpt>
+      <trkpt lat="54.093860" lon="-0.229527"><ele>75.4</ele></trkpt>
+      <trkpt lat="54.094759" lon="-0.229624"><ele>79.1</ele></trkpt>
+      <trkpt lat="54.095660" lon="-0.229656"><ele>82.9</ele></trkpt>
+      <trkpt lat="54.096560" lon="-0.229713"><ele>87.8</ele></trkpt>
+      <trkpt lat="54.097461" lon="-0.229665"><ele>91.7</ele></trkpt>
+      <trkpt lat="54.098359" lon="-0.229541"><ele>95.5</ele></trkpt>
+      <trkpt lat="54.099254" lon="-0.229371"><ele>99.1</ele></trkpt>
+      <trkpt lat="54.100149" lon="-0.229196"><ele>102.4</ele></trkpt>
+      <trkpt lat="54.101049" lon="-0.229121"><ele>106.5</ele></trkpt>
+      <trkpt lat="54.101947" lon="-0.229008"><ele>109.1</ele></trkpt>
+      <trkpt lat="54.102835" lon="-0.228743"><ele>111.8</ele></trkpt>
+      <trkpt lat="54.103691" lon="-0.228267"><ele>115.0</ele></trkpt>
+      <trkpt lat="54.104509" lon="-0.227622"><ele>118.8</ele></trkpt>
+      <trkpt lat="54.105291" lon="-0.226860"><ele>122.6</ele></trkpt>
+      <trkpt lat="54.106034" lon="-0.225990"><ele>127.1</ele></trkpt>
+      <trkpt lat="54.106785" lon="-0.225142"><ele>131.3</ele></trkpt>
+      <trkpt lat="54.107485" lon="-0.224173"><ele>135.3</ele></trkpt>
+      <trkpt lat="54.108219" lon="-0.223284"><ele>137.8</ele></trkpt>
+      <trkpt lat="54.108917" lon="-0.222311"><ele>139.8</ele></trkpt>
+      <trkpt lat="54.109548" lon="-0.221215"><ele>141.3</ele></trkpt>
+      <trkpt lat="54.110171" lon="-0.220104"><ele>142.4</ele></trkpt>
+      <trkpt lat="54.110765" lon="-0.218950"><ele>143.4</ele></trkpt>
+      <trkpt lat="54.111346" lon="-0.217774"><ele>145.5</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
+EOF_ASSETS_TIDEWELL_GPX_NORTH_CLIFFS_GPX
+cat > "${WEBROOT}/assets/tidewell/gpx/oyster-creeks.gpx" <<'EOF_ASSETS_TIDEWELL_GPX_OYSTER_CREEKS_GPX'
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tidewell atlas" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Oyster Creeks</name><desc>Quiet lanes and a sea wall around the oyster creeks; the sea wall section is gated at high tide.</desc></metadata>
+  <trk><name>Oyster Creeks</name><type>ride</type>
+    <trkseg>
+      <trkpt lat="51.759142" lon="0.920444"><ele>2.0</ele></trkpt>
+      <trkpt lat="51.758306" lon="0.920988"><ele>2.1</ele></trkpt>
+      <trkpt lat="51.757471" lon="0.921534"><ele>2.2</ele></trkpt>
+      <trkpt lat="51.756639" lon="0.922093"><ele>2.2</ele></trkpt>
+      <trkpt lat="51.755830" lon="0.922730"><ele>2.3</ele></trkpt>
+      <trkpt lat="51.755037" lon="0.923422"><ele>2.4</ele></trkpt>
+      <trkpt lat="51.754217" lon="0.924024"><ele>2.4</ele></trkpt>
+      <trkpt lat="51.753362" lon="0.924482"><ele>2.4</ele></trkpt>
+      <trkpt lat="51.752526" lon="0.925026"><ele>2.4</ele></trkpt>
+      <trkpt lat="51.751684" lon="0.925545"><ele>2.4</ele></trkpt>
+      <trkpt lat="51.750830" lon="0.926006"><ele>2.5</ele></trkpt>
+      <trkpt lat="51.749955" lon="0.926354"><ele>2.5</ele></trkpt>
+      <trkpt lat="51.749092" lon="0.926770"><ele>2.6</ele></trkpt>
+      <trkpt lat="51.748205" lon="0.927025"><ele>2.6</ele></trkpt>
+      <trkpt lat="51.747311" lon="0.927201"><ele>2.7</ele></trkpt>
+      <trkpt lat="51.746414" lon="0.927344"><ele>2.7</ele></trkpt>
+      <trkpt lat="51.745513" lon="0.927374"><ele>2.8</ele></trkpt>
+      <trkpt lat="51.744615" lon="0.927473"><ele>2.8</ele></trkpt>
+      <trkpt lat="51.743716" lon="0.927580"><ele>2.8</ele></trkpt>
+      <trkpt lat="51.742826" lon="0.927809"><ele>2.9</ele></trkpt>
+      <trkpt lat="51.741933" lon="0.927994"><ele>3.1</ele></trkpt>
+      <trkpt lat="51.741049" lon="0.928279"><ele>3.2</ele></trkpt>
+      <trkpt lat="51.740169" lon="0.928586"><ele>3.3</ele></trkpt>
+      <trkpt lat="51.739289" lon="0.928899"><ele>3.4</ele></trkpt>
+      <trkpt lat="51.738401" lon="0.929143"><ele>3.6</ele></trkpt>
+      <trkpt lat="51.737511" lon="0.929375"><ele>3.7</ele></trkpt>
+      <trkpt lat="51.736614" lon="0.929498"><ele>3.8</ele></trkpt>
+      <trkpt lat="51.735715" lon="0.929606"><ele>4.0</ele></trkpt>
+      <trkpt lat="51.734826" lon="0.929836"><ele>4.1</ele></trkpt>
+      <trkpt lat="51.733955" lon="0.930210"><ele>4.2</ele></trkpt>
+      <trkpt lat="51.733082" lon="0.930570"><ele>4.5</ele></trkpt>
+      <trkpt lat="51.732192" lon="0.930788"><ele>4.8</ele></trkpt>
+      <trkpt lat="51.731294" lon="0.930906"><ele>5.1</ele></trkpt>
+      <trkpt lat="51.730393" lon="0.930960"><ele>5.3</ele></trkpt>
+      <trkpt lat="51.729495" lon="0.930845"><ele>5.6</ele></trkpt>
+      <trkpt lat="51.728601" lon="0.930665"><ele>5.9</ele></trkpt>
+      <trkpt lat="51.727707" lon="0.930492"><ele>6.2</ele></trkpt>
+      <trkpt lat="51.726807" lon="0.930430"><ele>6.5</ele></trkpt>
+      <trkpt lat="51.725906" lon="0.930448"><ele>6.8</ele></trkpt>
+      <trkpt lat="51.725006" lon="0.930395"><ele>7.0</ele></trkpt>
+      <trkpt lat="51.724105" lon="0.930399"><ele>7.3</ele></trkpt>
+      <trkpt lat="51.723205" lon="0.930472"><ele>7.6</ele></trkpt>
+      <trkpt lat="51.722306" lon="0.930372"><ele>7.9</ele></trkpt>
+      <trkpt lat="51.721406" lon="0.930441"><ele>8.1</ele></trkpt>
+      <trkpt lat="51.720513" lon="0.930632"><ele>8.4</ele></trkpt>
+      <trkpt lat="51.719615" lon="0.930741"><ele>8.7</ele></trkpt>
+      <trkpt lat="51.718718" lon="0.930876"><ele>9.1</ele></trkpt>
+      <trkpt lat="51.717820" lon="0.930989"><ele>9.3</ele></trkpt>
+      <trkpt lat="51.716932" lon="0.931241"><ele>9.7</ele></trkpt>
+      <trkpt lat="51.716037" lon="0.931400"><ele>10.1</ele></trkpt>
+      <trkpt lat="51.715144" lon="0.931592"><ele>10.5</ele></trkpt>
+      <trkpt lat="51.714252" lon="0.931793"><ele>11.0</ele></trkpt>
+      <trkpt lat="51.713352" lon="0.931864"><ele>11.5</ele></trkpt>
+      <trkpt lat="51.712459" lon="0.932057"><ele>12.1</ele></trkpt>
+      <trkpt lat="51.711560" lon="0.932150"><ele>12.6</ele></trkpt>
+      <trkpt lat="51.710659" lon="0.932163"><ele>13.1</ele></trkpt>
+      <trkpt lat="51.709764" lon="0.932330"><ele>13.6</ele></trkpt>
+      <trkpt lat="51.708863" lon="0.932347"><ele>14.1</ele></trkpt>
+      <trkpt lat="51.707963" lon="0.932282"><ele>14.5</ele></trkpt>
+      <trkpt lat="51.707063" lon="0.932208"><ele>14.9</ele></trkpt>
+      <trkpt lat="51.706162" lon="0.932218"><ele>15.4</ele></trkpt>
+      <trkpt lat="51.705264" lon="0.932109"><ele>15.8</ele></trkpt>
+      <trkpt lat="51.704373" lon="0.931897"><ele>16.3</ele></trkpt>
+      <trkpt lat="51.703476" lon="0.931755"><ele>16.8</ele></trkpt>
+      <trkpt lat="51.702575" lon="0.931764"><ele>17.2</ele></trkpt>
+      <trkpt lat="51.701675" lon="0.931737"><ele>17.5</ele></trkpt>
+      <trkpt lat="51.700776" lon="0.931634"><ele>17.7</ele></trkpt>
+      <trkpt lat="51.699876" lon="0.931563"><ele>17.9</ele></trkpt>
+      <trkpt lat="51.698980" lon="0.931408"><ele>18.1</ele></trkpt>
+      <trkpt lat="51.698079" lon="0.931423"><ele>18.3</ele></trkpt>
+      <trkpt lat="51.697180" lon="0.931333"><ele>18.6</ele></trkpt>
+      <trkpt lat="51.696279" lon="0.931328"><ele>18.9</ele></trkpt>
+      <trkpt lat="51.695380" lon="0.931422"><ele>19.2</ele></trkpt>
+      <trkpt lat="51.694490" lon="0.931641"><ele>19.5</ele></trkpt>
+      <trkpt lat="51.693601" lon="0.931883"><ele>19.7</ele></trkpt>
+      <trkpt lat="51.692704" lon="0.932005"><ele>19.9</ele></trkpt>
+      <trkpt lat="51.691812" lon="0.932211"><ele>19.9</ele></trkpt>
+      <trkpt lat="51.690914" lon="0.932321"><ele>20.1</ele></trkpt>
+      <trkpt lat="51.690026" lon="0.932574"><ele>20.2</ele></trkpt>
+      <trkpt lat="51.689129" lon="0.932697"><ele>20.5</ele></trkpt>
+      <trkpt lat="51.688228" lon="0.932663"><ele>20.6</ele></trkpt>
+      <trkpt lat="51.687336" lon="0.932464"><ele>20.9</ele></trkpt>
+      <trkpt lat="51.686440" lon="0.932312"><ele>21.1</ele></trkpt>
+      <trkpt lat="51.685547" lon="0.932112"><ele>21.3</ele></trkpt>
+      <trkpt lat="51.684671" lon="0.931772"><ele>21.5</ele></trkpt>
+      <trkpt lat="51.683817" lon="0.931313"><ele>21.7</ele></trkpt>
+      <trkpt lat="51.682959" lon="0.930868"><ele>21.7</ele></trkpt>
+      <trkpt lat="51.682112" lon="0.930374"><ele>21.7</ele></trkpt>
+      <trkpt lat="51.681244" lon="0.929984"><ele>21.7</ele></trkpt>
+      <trkpt lat="51.680354" lon="0.929757"><ele>21.7</ele></trkpt>
+      <trkpt lat="51.679474" lon="0.929445"><ele>21.7</ele></trkpt>
+      <trkpt lat="51.678598" lon="0.929106"><ele>21.7</ele></trkpt>
+      <trkpt lat="51.677711" lon="0.928854"><ele>21.6</ele></trkpt>
+      <trkpt lat="51.676830" lon="0.928553"><ele>21.5</ele></trkpt>
+      <trkpt lat="51.675935" lon="0.928378"><ele>21.4</ele></trkpt>
+      <trkpt lat="51.675040" lon="0.928223"><ele>21.2</ele></trkpt>
+      <trkpt lat="51.674142" lon="0.928094"><ele>21.0</ele></trkpt>
+      <trkpt lat="51.673245" lon="0.927960"><ele>20.7</ele></trkpt>
+      <trkpt lat="51.672344" lon="0.927953"><ele>20.3</ele></trkpt>
+      <trkpt lat="51.671445" lon="0.928036"><ele>20.1</ele></trkpt>
+      <trkpt lat="51.670556" lon="0.928271"><ele>19.8</ele></trkpt>
+      <trkpt lat="51.669659" lon="0.928404"><ele>19.6</ele></trkpt>
+      <trkpt lat="51.668760" lon="0.928498"><ele>19.4</ele></trkpt>
+      <trkpt lat="51.667860" lon="0.928421"><ele>19.2</ele></trkpt>
+      <trkpt lat="51.666970" lon="0.928199"><ele>19.0</ele></trkpt>
+      <trkpt lat="51.666085" lon="0.927922"><ele>18.7</ele></trkpt>
+      <trkpt lat="51.665204" lon="0.927621"><ele>18.4</ele></trkpt>
+      <trkpt lat="51.664311" lon="0.927435"><ele>18.1</ele></trkpt>
+      <trkpt lat="51.663437" lon="0.927080"><ele>17.7</ele></trkpt>
+      <trkpt lat="51.662559" lon="0.926754"><ele>17.4</ele></trkpt>
+      <trkpt lat="51.661702" lon="0.926305"><ele>17.1</ele></trkpt>
+      <trkpt lat="51.660849" lon="0.925841"><ele>16.9</ele></trkpt>
+      <trkpt lat="51.659970" lon="0.925517"><ele>16.7</ele></trkpt>
+      <trkpt lat="51.659092" lon="0.925198"><ele>16.5</ele></trkpt>
+      <trkpt lat="51.658227" lon="0.924790"><ele>16.2</ele></trkpt>
+      <trkpt lat="51.657349" lon="0.924463"><ele>16.1</ele></trkpt>
+      <trkpt lat="51.656459" lon="0.924239"><ele>15.8</ele></trkpt>
+      <trkpt lat="51.655564" lon="0.924075"><ele>15.7</ele></trkpt>
+      <trkpt lat="51.654674" lon="0.923845"><ele>15.7</ele></trkpt>
+      <trkpt lat="51.653802" lon="0.923481"><ele>15.7</ele></trkpt>
+      <trkpt lat="51.652910" lon="0.923276"><ele>15.7</ele></trkpt>
+      <trkpt lat="51.652010" lon="0.923222"><ele>15.7</ele></trkpt>
+      <trkpt lat="51.651119" lon="0.923004"><ele>15.8</ele></trkpt>
+      <trkpt lat="51.650220" lon="0.922929"><ele>15.8</ele></trkpt>
+      <trkpt lat="51.649319" lon="0.922937"><ele>15.7</ele></trkpt>
+      <trkpt lat="51.648418" lon="0.922953"><ele>15.5</ele></trkpt>
+      <trkpt lat="51.647520" lon="0.922839"><ele>15.3</ele></trkpt>
+      <trkpt lat="51.646620" lon="0.922783"><ele>15.1</ele></trkpt>
+      <trkpt lat="51.645719" lon="0.922831"><ele>14.7</ele></trkpt>
+      <trkpt lat="51.644823" lon="0.922981"><ele>14.5</ele></trkpt>
+      <trkpt lat="51.643937" lon="0.923239"><ele>14.1</ele></trkpt>
+      <trkpt lat="51.643041" lon="0.923390"><ele>13.8</ele></trkpt>
+      <trkpt lat="51.642143" lon="0.923510"><ele>13.4</ele></trkpt>
+      <trkpt lat="51.641242" lon="0.923521"><ele>13.0</ele></trkpt>
+      <trkpt lat="51.640345" lon="0.923379"><ele>12.6</ele></trkpt>
+      <trkpt lat="51.639453" lon="0.923177"><ele>12.1</ele></trkpt>
+      <trkpt lat="51.638557" lon="0.923032"><ele>11.7</ele></trkpt>
+      <trkpt lat="51.637657" lon="0.922948"><ele>11.3</ele></trkpt>
+      <trkpt lat="51.636766" lon="0.922742"><ele>11.0</ele></trkpt>
+      <trkpt lat="51.635869" lon="0.922595"><ele>10.7</ele></trkpt>
+      <trkpt lat="51.634988" lon="0.922291"><ele>10.3</ele></trkpt>
+      <trkpt lat="51.634106" lon="0.921997"><ele>10.0</ele></trkpt>
+      <trkpt lat="51.633218" lon="0.921750"><ele>9.7</ele></trkpt>
+      <trkpt lat="51.632320" lon="0.921635"><ele>9.4</ele></trkpt>
+      <trkpt lat="51.631426" lon="0.921460"><ele>9.1</ele></trkpt>
+      <trkpt lat="51.630531" lon="0.921288"><ele>8.8</ele></trkpt>
+      <trkpt lat="51.629632" lon="0.921192"><ele>8.4</ele></trkpt>
+      <trkpt lat="51.628732" lon="0.921219"><ele>8.2</ele></trkpt>
+      <trkpt lat="51.627832" lon="0.921286"><ele>8.0</ele></trkpt>
+      <trkpt lat="51.626931" lon="0.921264"><ele>7.8</ele></trkpt>
+      <trkpt lat="51.626030" lon="0.921245"><ele>7.7</ele></trkpt>
+      <trkpt lat="51.625130" lon="0.921202"><ele>7.6</ele></trkpt>
+      <trkpt lat="51.624239" lon="0.920987"><ele>7.4</ele></trkpt>
+      <trkpt lat="51.623358" lon="0.920682"><ele>7.4</ele></trkpt>
+      <trkpt lat="51.622473" lon="0.920413"><ele>7.4</ele></trkpt>
+      <trkpt lat="51.621575" lon="0.920280"><ele>7.4</ele></trkpt>
+      <trkpt lat="51.620675" lon="0.920302"><ele>7.4</ele></trkpt>
+      <trkpt lat="51.619775" lon="0.920234"><ele>7.6</ele></trkpt>
+      <trkpt lat="51.618881" lon="0.920047"><ele>7.7</ele></trkpt>
+      <trkpt lat="51.618002" lon="0.919731"><ele>7.9</ele></trkpt>
+      <trkpt lat="51.617149" lon="0.919265"><ele>8.0</ele></trkpt>
+      <trkpt lat="51.616295" lon="0.918805"><ele>8.1</ele></trkpt>
+      <trkpt lat="51.615422" lon="0.918445"><ele>8.3</ele></trkpt>
+      <trkpt lat="51.614559" lon="0.918027"><ele>8.4</ele></trkpt>
+      <trkpt lat="51.613699" lon="0.917594"><ele>8.5</ele></trkpt>
+      <trkpt lat="51.612825" lon="0.917246"><ele>8.6</ele></trkpt>
+      <trkpt lat="51.611951" lon="0.916891"><ele>8.7</ele></trkpt>
+      <trkpt lat="51.611093" lon="0.916450"><ele>8.8</ele></trkpt>
+      <trkpt lat="51.610230" lon="0.916034"><ele>8.9</ele></trkpt>
+      <trkpt lat="51.609362" lon="0.915643"><ele>9.0</ele></trkpt>
+      <trkpt lat="51.608497" lon="0.915238"><ele>9.1</ele></trkpt>
+      <trkpt lat="51.607624" lon="0.914882"><ele>9.2</ele></trkpt>
+      <trkpt lat="51.606736" lon="0.914633"><ele>9.3</ele></trkpt>
+      <trkpt lat="51.605843" lon="0.914448"><ele>9.4</ele></trkpt>
+      <trkpt lat="51.604943" lon="0.914372"><ele>9.5</ele></trkpt>
+      <trkpt lat="51.604042" lon="0.914355"><ele>9.5</ele></trkpt>
+      <trkpt lat="51.603144" lon="0.914475"><ele>9.6</ele></trkpt>
+      <trkpt lat="51.602244" lon="0.914482"><ele>9.7</ele></trkpt>
+      <trkpt lat="51.601343" lon="0.914443"><ele>9.8</ele></trkpt>
+      <trkpt lat="51.600450" lon="0.914246"><ele>10.0</ele></trkpt>
+      <trkpt lat="51.599565" lon="0.913980"><ele>10.1</ele></trkpt>
+      <trkpt lat="51.598667" lon="0.913862"><ele>10.3</ele></trkpt>
+      <trkpt lat="51.597767" lon="0.913807"><ele>10.3</ele></trkpt>
+      <trkpt lat="51.596866" lon="0.913854"><ele>10.3</ele></trkpt>
+      <trkpt lat="51.595975" lon="0.914064"><ele>10.3</ele></trkpt>
+      <trkpt lat="51.595080" lon="0.914231"><ele>10.3</ele></trkpt>
+      <trkpt lat="51.594183" lon="0.914359"><ele>10.5</ele></trkpt>
+      <trkpt lat="51.593282" lon="0.914344"><ele>10.7</ele></trkpt>
+      <trkpt lat="51.592386" lon="0.914500"><ele>10.8</ele></trkpt>
+      <trkpt lat="51.591493" lon="0.914694"><ele>10.9</ele></trkpt>
+      <trkpt lat="51.590599" lon="0.914866"><ele>11.0</ele></trkpt>
+      <trkpt lat="51.589702" lon="0.914998"><ele>11.1</ele></trkpt>
+      <trkpt lat="51.588807" lon="0.915163"><ele>11.1</ele></trkpt>
+      <trkpt lat="51.587908" lon="0.915272"><ele>11.1</ele></trkpt>
+      <trkpt lat="51.587011" lon="0.915406"><ele>11.2</ele></trkpt>
+      <trkpt lat="51.586117" lon="0.915581"><ele>11.3</ele></trkpt>
+      <trkpt lat="51.585216" lon="0.915618"><ele>11.5</ele></trkpt>
+      <trkpt lat="51.584316" lon="0.915671"><ele>11.6</ele></trkpt>
+      <trkpt lat="51.583424" lon="0.915878"><ele>11.5</ele></trkpt>
+      <trkpt lat="51.582532" lon="0.916079"><ele>11.5</ele></trkpt>
+      <trkpt lat="51.581658" lon="0.916429"><ele>11.4</ele></trkpt>
+      <trkpt lat="51.580773" lon="0.916699"><ele>11.5</ele></trkpt>
+      <trkpt lat="51.579906" lon="0.917096"><ele>11.5</ele></trkpt>
+      <trkpt lat="51.579016" lon="0.917323"><ele>11.6</ele></trkpt>
+      <trkpt lat="51.578121" lon="0.917489"><ele>11.7</ele></trkpt>
+      <trkpt lat="51.577240" lon="0.917788"><ele>11.8</ele></trkpt>
+      <trkpt lat="51.576343" lon="0.917927"><ele>12.0</ele></trkpt>
+      <trkpt lat="51.575446" lon="0.918052"><ele>12.0</ele></trkpt>
+      <trkpt lat="51.574550" lon="0.918214"><ele>12.1</ele></trkpt>
+      <trkpt lat="51.573670" lon="0.918519"><ele>12.2</ele></trkpt>
+      <trkpt lat="51.572784" lon="0.918786"><ele>12.4</ele></trkpt>
+      <trkpt lat="51.571885" lon="0.918885"><ele>12.7</ele></trkpt>
+      <trkpt lat="51.570985" lon="0.918924"><ele>12.9</ele></trkpt>
+      <trkpt lat="51.570084" lon="0.918944"><ele>13.2</ele></trkpt>
+      <trkpt lat="51.569187" lon="0.918814"><ele>13.3</ele></trkpt>
+      <trkpt lat="51.568296" lon="0.918595"><ele>13.5</ele></trkpt>
+      <trkpt lat="51.567402" lon="0.918417"><ele>13.7</ele></trkpt>
+      <trkpt lat="51.566508" lon="0.918238"><ele>13.9</ele></trkpt>
+      <trkpt lat="51.565609" lon="0.918137"><ele>14.0</ele></trkpt>
+      <trkpt lat="51.564715" lon="0.917961"><ele>14.3</ele></trkpt>
+      <trkpt lat="51.563814" lon="0.917942"><ele>14.6</ele></trkpt>
+      <trkpt lat="51.562913" lon="0.917951"><ele>14.9</ele></trkpt>
+      <trkpt lat="51.562016" lon="0.918085"><ele>15.2</ele></trkpt>
+      <trkpt lat="51.561120" lon="0.918232"><ele>15.3</ele></trkpt>
+      <trkpt lat="51.560220" lon="0.918304"><ele>15.5</ele></trkpt>
+      <trkpt lat="51.559320" lon="0.918371"><ele>15.6</ele></trkpt>
+      <trkpt lat="51.558424" lon="0.918515"><ele>15.8</ele></trkpt>
+      <trkpt lat="51.557537" lon="0.918769"><ele>16.0</ele></trkpt>
+      <trkpt lat="51.556652" lon="0.919041"><ele>16.3</ele></trkpt>
+      <trkpt lat="51.555780" lon="0.919402"><ele>16.5</ele></trkpt>
+      <trkpt lat="51.554909" lon="0.919772"><ele>16.7</ele></trkpt>
+      <trkpt lat="51.554038" lon="0.920144"><ele>16.9</ele></trkpt>
+      <trkpt lat="51.553165" lon="0.920500"><ele>16.9</ele></trkpt>
+      <trkpt lat="51.552293" lon="0.920867"><ele>16.9</ele></trkpt>
+      <trkpt lat="51.551407" lon="0.921125"><ele>16.9</ele></trkpt>
+      <trkpt lat="51.550520" lon="0.921384"><ele>16.9</ele></trkpt>
+      <trkpt lat="51.549621" lon="0.921485"><ele>17.0</ele></trkpt>
+      <trkpt lat="51.548721" lon="0.921440"><ele>17.0</ele></trkpt>
+      <trkpt lat="51.547828" lon="0.921250"><ele>17.0</ele></trkpt>
+      <trkpt lat="51.546941" lon="0.920993"><ele>17.0</ele></trkpt>
+      <trkpt lat="51.546059" lon="0.920697"><ele>17.1</ele></trkpt>
+      <trkpt lat="51.545172" lon="0.920444"><ele>17.2</ele></trkpt>
+      <trkpt lat="51.544288" lon="0.920171"><ele>17.2</ele></trkpt>
+      <trkpt lat="51.543426" lon="0.919746"><ele>17.3</ele></trkpt>
+      <trkpt lat="51.542541" lon="0.919474"><ele>17.4</ele></trkpt>
+      <trkpt lat="51.541678" lon="0.919061"><ele>17.5</ele></trkpt>
+      <trkpt lat="51.540825" lon="0.918594"><ele>17.7</ele></trkpt>
+      <trkpt lat="51.539995" lon="0.918030"><ele>17.8</ele></trkpt>
+      <trkpt lat="51.539190" lon="0.917379"><ele>17.9</ele></trkpt>
+      <trkpt lat="51.538419" lon="0.916631"><ele>18.1</ele></trkpt>
+      <trkpt lat="51.537693" lon="0.915772"><ele>18.2</ele></trkpt>
+      <trkpt lat="51.536977" lon="0.914894"><ele>18.5</ele></trkpt>
+      <trkpt lat="51.536214" lon="0.914123"><ele>18.6</ele></trkpt>
+      <trkpt lat="51.535420" lon="0.913439"><ele>18.7</ele></trkpt>
+      <trkpt lat="51.534593" lon="0.912864"><ele>18.7</ele></trkpt>
+      <trkpt lat="51.533794" lon="0.912198"><ele>18.8</ele></trkpt>
+      <trkpt lat="51.533003" lon="0.911503"><ele>19.0</ele></trkpt>
+      <trkpt lat="51.532248" lon="0.910713"><ele>19.1</ele></trkpt>
+      <trkpt lat="51.531509" lon="0.909885"><ele>19.4</ele></trkpt>
+      <trkpt lat="51.530722" lon="0.909181"><ele>19.6</ele></trkpt>
+      <trkpt lat="51.529939" lon="0.908465"><ele>19.8</ele></trkpt>
+      <trkpt lat="51.529191" lon="0.907657"><ele>20.2</ele></trkpt>
+      <trkpt lat="51.528453" lon="0.906826"><ele>20.4</ele></trkpt>
+      <trkpt lat="51.527709" lon="0.906010"><ele>20.7</ele></trkpt>
+      <trkpt lat="51.526964" lon="0.905196"><ele>21.0</ele></trkpt>
+      <trkpt lat="51.526250" lon="0.904312"><ele>21.3</ele></trkpt>
+      <trkpt lat="51.525540" lon="0.903420"><ele>21.7</ele></trkpt>
+      <trkpt lat="51.524867" lon="0.902458"><ele>22.0</ele></trkpt>
+      <trkpt lat="51.524226" lon="0.901442"><ele>22.2</ele></trkpt>
+      <trkpt lat="51.523592" lon="0.900412"><ele>22.4</ele></trkpt>
+      <trkpt lat="51.522994" lon="0.899329"><ele>22.6</ele></trkpt>
+      <trkpt lat="51.522327" lon="0.898356"><ele>22.7</ele></trkpt>
+      <trkpt lat="51.521622" lon="0.897455"><ele>22.9</ele></trkpt>
+      <trkpt lat="51.520973" lon="0.896451"><ele>23.0</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
+EOF_ASSETS_TIDEWELL_GPX_OYSTER_CREEKS_GPX
+cat > "${WEBROOT}/assets/tidewell/gpx/saltmarsh-loop.gpx" <<'EOF_ASSETS_TIDEWELL_GPX_SALTMARSH_LOOP_GPX'
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tidewell atlas" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Saltmarsh Loop</name><desc>A flat loop along the sea dyke and back through the marsh, best two hours either side of high water.</desc></metadata>
+  <trk><name>Saltmarsh Loop</name><type>walk</type>
+    <trkseg>
+      <trkpt lat="53.412249" lon="5.232453"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.412456" lon="5.233923"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.412597" lon="5.235416"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.412686" lon="5.236921"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.412662" lon="5.238431"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.412630" lon="5.239942"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.412483" lon="5.241433"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.412385" lon="5.242936"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.412139" lon="5.244390"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.411823" lon="5.245805"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.411559" lon="5.247250"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.411339" lon="5.248716"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.411125" lon="5.250184"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.410870" lon="5.251633"><ele>7.2</ele></trkpt>
+      <trkpt lat="53.410499" lon="5.253011"><ele>7.4</ele></trkpt>
+      <trkpt lat="53.410058" lon="5.254328"><ele>7.7</ele></trkpt>
+      <trkpt lat="53.409544" lon="5.255570"><ele>8.2</ele></trkpt>
+      <trkpt lat="53.409029" lon="5.256810"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.408393" lon="5.257881"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.407695" lon="5.258835"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.407002" lon="5.259800"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.406337" lon="5.260820"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.405653" lon="5.261805"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.404954" lon="5.262757"><ele>13.0</ele></trkpt>
+      <trkpt lat="53.404183" lon="5.263539"><ele>13.6</ele></trkpt>
+      <trkpt lat="53.403418" lon="5.264339"><ele>14.1</ele></trkpt>
+      <trkpt lat="53.402632" lon="5.265076"><ele>14.6</ele></trkpt>
+      <trkpt lat="53.401833" lon="5.265773"><ele>15.1</ele></trkpt>
+      <trkpt lat="53.401001" lon="5.266352"><ele>15.5</ele></trkpt>
+      <trkpt lat="53.400169" lon="5.266932"><ele>15.8</ele></trkpt>
+      <trkpt lat="53.399332" lon="5.267490"><ele>15.9</ele></trkpt>
+      <trkpt lat="53.398461" lon="5.267881"><ele>16.0</ele></trkpt>
+      <trkpt lat="53.397592" lon="5.268280"><ele>15.9</ele></trkpt>
+      <trkpt lat="53.396736" lon="5.268752"><ele>15.8</ele></trkpt>
+      <trkpt lat="53.395887" lon="5.269255"><ele>15.7</ele></trkpt>
+      <trkpt lat="53.395026" lon="5.269698"><ele>15.4</ele></trkpt>
+      <trkpt lat="53.394141" lon="5.269979"><ele>15.3</ele></trkpt>
+      <trkpt lat="53.393244" lon="5.270125"><ele>15.0</ele></trkpt>
+      <trkpt lat="53.392345" lon="5.270217"><ele>14.6</ele></trkpt>
+      <trkpt lat="53.391445" lon="5.270309"><ele>14.4</ele></trkpt>
+      <trkpt lat="53.390547" lon="5.270208"><ele>14.0</ele></trkpt>
+      <trkpt lat="53.389666" lon="5.269887"><ele>13.4</ele></trkpt>
+      <trkpt lat="53.388792" lon="5.269522"><ele>12.9</ele></trkpt>
+      <trkpt lat="53.387941" lon="5.269028"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.387153" lon="5.268296"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.386363" lon="5.267568"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.385580" lon="5.266822"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.384777" lon="5.266138"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.384006" lon="5.265356"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.383275" lon="5.264473"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.382568" lon="5.263538"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.381890" lon="5.262543"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.381304" lon="5.261396"><ele>8.3</ele></trkpt>
+      <trkpt lat="53.380698" lon="5.260277"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.380186" lon="5.259035"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.379659" lon="5.257810"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.379257" lon="5.256459"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.378990" lon="5.255016"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.378793" lon="5.253542"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.378561" lon="5.252083"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.378476" lon="5.250580"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.378485" lon="5.249069"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.378613" lon="5.247574"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.378746" lon="5.246081"><ele>3.0</ele></trkpt>
+      <trkpt lat="53.378975" lon="5.244620"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.379194" lon="5.243155"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.379533" lon="5.241756"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.379874" lon="5.240358"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.380202" lon="5.238951"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.380530" lon="5.237544"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.380814" lon="5.236111"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.381119" lon="5.234690"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.381396" lon="5.233253"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.381797" lon="5.231900"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.382270" lon="5.230615"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.382800" lon="5.229394"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.383289" lon="5.228125"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.383887" lon="5.226995"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.384588" lon="5.226047"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.385337" lon="5.225206"><ele>2.7</ele></trkpt>
+      <trkpt lat="53.386136" lon="5.224508"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.386995" lon="5.224055"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.387870" lon="5.223697"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.388768" lon="5.223564"><ele>4.0</ele></trkpt>
+      <trkpt lat="53.389668" lon="5.223589"><ele>4.5</ele></trkpt>
+      <trkpt lat="53.390556" lon="5.223846"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.391424" lon="5.224249"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.392249" lon="5.224858"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.393022" lon="5.225634"><ele>7.0</ele></trkpt>
+      <trkpt lat="53.393759" lon="5.226502"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.394482" lon="5.227402"><ele>8.4</ele></trkpt>
+      <trkpt lat="53.395160" lon="5.228399"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.395782" lon="5.229492"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.396302" lon="5.230725"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.396801" lon="5.231983"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.397244" lon="5.233299"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.397575" lon="5.234704"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.397808" lon="5.236164"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.397971" lon="5.237650"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.398142" lon="5.239133"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.398266" lon="5.240630"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.398249" lon="5.242140"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.398288" lon="5.243650"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.398239" lon="5.245159"><ele>12.7</ele></trkpt>
+      <trkpt lat="53.398211" lon="5.246669"><ele>13.0</ele></trkpt>
+      <trkpt lat="53.398100" lon="5.248168"><ele>13.3</ele></trkpt>
+      <trkpt lat="53.397857" lon="5.249623"><ele>13.5</ele></trkpt>
+      <trkpt lat="53.397533" lon="5.251033"><ele>13.8</ele></trkpt>
+      <trkpt lat="53.397177" lon="5.252421"><ele>14.0</ele></trkpt>
+      <trkpt lat="53.396698" lon="5.253700"><ele>14.1</ele></trkpt>
+      <trkpt lat="53.396198" lon="5.254957"><ele>14.3</ele></trkpt>
+      <trkpt lat="53.395689" lon="5.256204"><ele>14.5</ele></trkpt>
+      <trkpt lat="53.395142" lon="5.257404"><ele>14.6</ele></trkpt>
+      <trkpt lat="53.394500" lon="5.258465"><ele>14.7</ele></trkpt>
+      <trkpt lat="53.393764" lon="5.259336"><ele>15.0</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
+EOF_ASSETS_TIDEWELL_GPX_SALTMARSH_LOOP_GPX
+cat > "${WEBROOT}/assets/tidewell/gpx/wadden-200.gpx" <<'EOF_ASSETS_TIDEWELL_GPX_WADDEN_200_GPX'
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tidewell atlas" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Wadden 200</name><desc>A long day or a relaxed weekend along the sea dykes, with ferries to two islands as optional extras.</desc></metadata>
+  <trk><name>Wadden 200</name><type>ride</type>
+    <trkseg>
+      <trkpt lat="53.180608" lon="5.401109"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.181149" lon="5.402312"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.181665" lon="5.403543"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.182114" lon="5.404847"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.182624" lon="5.406086"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.183042" lon="5.407418"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.183494" lon="5.408718"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.183956" lon="5.410009"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.184451" lon="5.411265"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.184976" lon="5.412487"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.185477" lon="5.413736"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.185981" lon="5.414983"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.186471" lon="5.416245"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.187032" lon="5.417421"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.187560" lon="5.418639"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.188054" lon="5.419896"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.188615" lon="5.421073"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.189140" lon="5.422294"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.189714" lon="5.423454"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.190364" lon="5.424494"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.191044" lon="5.425481"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.191702" lon="5.426507"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.192369" lon="5.427520"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.193014" lon="5.428569"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.193670" lon="5.429600"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.194258" lon="5.430738"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.194815" lon="5.431920"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.195358" lon="5.433120"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.195965" lon="5.434231"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.196569" lon="5.435347"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.197090" lon="5.436575"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.197676" lon="5.437716"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.198340" lon="5.438733"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.199030" lon="5.439700"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.199654" lon="5.440786"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.200235" lon="5.441935"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.200788" lon="5.443122"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.201348" lon="5.444300"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.201978" lon="5.445375"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.202667" lon="5.446344"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.203411" lon="5.447193"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.204178" lon="5.447981"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.204994" lon="5.448620"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.205809" lon="5.449261"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.206662" lon="5.449743"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.207514" lon="5.450234"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.208378" lon="5.450660"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.209254" lon="5.451008"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.210143" lon="5.451256"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.211039" lon="5.451406"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.211934" lon="5.451576"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.212825" lon="5.451799"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.213726" lon="5.451843"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.214625" lon="5.451936"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.215516" lon="5.452153"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.216413" lon="5.452298"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.217313" lon="5.452370"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.218213" lon="5.452297"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.219113" lon="5.452360"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.220003" lon="5.452593"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.220879" lon="5.452944"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.221771" lon="5.453154"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.222670" lon="5.453260"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.223564" lon="5.453438"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.224443" lon="5.453767"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.225295" lon="5.454257"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.226167" lon="5.454637"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.227017" lon="5.455136"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.227826" lon="5.455796"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.228611" lon="5.456535"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.229406" lon="5.457245"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.230191" lon="5.457981"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.230999" lon="5.458647"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.231792" lon="5.459363"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.232596" lon="5.460040"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.233411" lon="5.460683"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.234196" lon="5.461423"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.235020" lon="5.462031"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.235859" lon="5.462578"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.236713" lon="5.463055"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.237578" lon="5.463476"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.238465" lon="5.463740"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.239363" lon="5.463857"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.240264" lon="5.463801"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.241160" lon="5.463651"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.242061" lon="5.463600"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.242961" lon="5.463615"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.243860" lon="5.463502"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.244759" lon="5.463399"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.245655" lon="5.463256"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.246553" lon="5.463127"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.247446" lon="5.462922"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.248343" lon="5.462795"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.249244" lon="5.462763"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.250145" lon="5.462728"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.251040" lon="5.462559"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.251940" lon="5.462516"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.252839" lon="5.462421"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.253739" lon="5.462502"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.254638" lon="5.462606"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.255532" lon="5.462783"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.256426" lon="5.462974"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.257311" lon="5.463253"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.258195" lon="5.463542"><ele>5.1</ele></trkpt>
+      <trkpt lat="53.259089" lon="5.463729"><ele>5.1</ele></trkpt>
+      <trkpt lat="53.259988" lon="5.463847"><ele>5.1</ele></trkpt>
+      <trkpt lat="53.260888" lon="5.463849"><ele>5.1</ele></trkpt>
+      <trkpt lat="53.261786" lon="5.463717"><ele>5.1</ele></trkpt>
+      <trkpt lat="53.262684" lon="5.463609"><ele>5.1</ele></trkpt>
+      <trkpt lat="53.263585" lon="5.463638"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.264486" lon="5.463587"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.265386" lon="5.463594"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.266286" lon="5.463515"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.267183" lon="5.463366"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.268064" lon="5.463052"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.268944" lon="5.462729"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.269824" lon="5.462409"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.270711" lon="5.462143"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.271604" lon="5.461951"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.272495" lon="5.461729"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.273385" lon="5.461492"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.274282" lon="5.461354"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.275169" lon="5.461092"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.276047" lon="5.460755"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.276920" lon="5.460384"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.277806" lon="5.460107"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.278697" lon="5.459879"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.279576" lon="5.459551"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.280469" lon="5.459356"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.281369" lon="5.459294"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.282266" lon="5.459156"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.283163" lon="5.459008"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.284052" lon="5.458768"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.284928" lon="5.458417"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.285818" lon="5.458177"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.286701" lon="5.457878"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.287574" lon="5.457504"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.288463" lon="5.457263"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.289333" lon="5.456869"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.290202" lon="5.456477"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.291089" lon="5.456213"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.291979" lon="5.455972"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.292855" lon="5.455622"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.293739" lon="5.455336"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.294637" lon="5.455207"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.295537" lon="5.455144"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.296437" lon="5.455199"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.297335" lon="5.455327"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.298230" lon="5.455502"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.299108" lon="5.455842"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.300000" lon="5.456045"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.300892" lon="5.456261"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.301788" lon="5.456419"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.302677" lon="5.456659"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.303568" lon="5.456881"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.304465" lon="5.457027"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.305354" lon="5.457269"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.306249" lon="5.457442"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.307140" lon="5.457662"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.308013" lon="5.458035"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.308863" lon="5.458534"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.309708" lon="5.459060"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.310574" lon="5.459475"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.311461" lon="5.459740"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.312332" lon="5.460122"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.313188" lon="5.460593"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.314010" lon="5.461211"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.314835" lon="5.461816"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.315627" lon="5.462535"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.316398" lon="5.463316"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.317131" lon="5.464193"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.317910" lon="5.464950"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.318676" lon="5.465744"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.319489" lon="5.466391"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.320287" lon="5.467091"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.321105" lon="5.467723"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.321874" lon="5.468509"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.322583" lon="5.469439"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.323308" lon="5.470335"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.324053" lon="5.471183"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.324793" lon="5.472044"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.325482" lon="5.473016"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.326234" lon="5.473846"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.326986" lon="5.474677"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.327697" lon="5.475604"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.328338" lon="5.476663"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.329031" lon="5.477628"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.329686" lon="5.478663"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.330388" lon="5.479609"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.331116" lon="5.480499"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.331793" lon="5.481493"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.332533" lon="5.482353"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.333272" lon="5.483215"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.333949" lon="5.484212"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.334588" lon="5.485275"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.335194" lon="5.486392"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.335827" lon="5.487464"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.336466" lon="5.488529"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.337133" lon="5.489543"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.337863" lon="5.490427"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.338546" lon="5.491410"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.339236" lon="5.492382"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.339979" lon="5.493234"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.340672" lon="5.494198"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.341335" lon="5.495219"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.342014" lon="5.496211"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.342658" lon="5.497267"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.343234" lon="5.498427"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.343756" lon="5.499656"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.344362" lon="5.500774"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.345028" lon="5.501790"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.345718" lon="5.502761"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.346470" lon="5.503590"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.347216" lon="5.504438"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.347943" lon="5.505327"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.348704" lon="5.506135"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.349479" lon="5.506904"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.350252" lon="5.507680"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.351069" lon="5.508317"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.351907" lon="5.508871"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.352748" lon="5.509412"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.353619" lon="5.509795"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.354464" lon="5.510320"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.355312" lon="5.510831"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.356181" lon="5.511225"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.357065" lon="5.511519"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.357922" lon="5.511985"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.358794" lon="5.512362"><ele>6.2</ele></trkpt>
+      <trkpt lat="53.359686" lon="5.512576"><ele>6.2</ele></trkpt>
+      <trkpt lat="53.360558" lon="5.512956"><ele>6.2</ele></trkpt>
+      <trkpt lat="53.361416" lon="5.513415"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.362243" lon="5.514016"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.363070" lon="5.514614"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.363888" lon="5.515248"><ele>6.4</ele></trkpt>
+      <trkpt lat="53.364730" lon="5.515781"><ele>6.4</ele></trkpt>
+      <trkpt lat="53.365543" lon="5.516434"><ele>6.4</ele></trkpt>
+      <trkpt lat="53.366334" lon="5.517155"><ele>6.4</ele></trkpt>
+      <trkpt lat="53.367100" lon="5.517950"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.367912" lon="5.518604"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.368747" lon="5.519170"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.369615" lon="5.519576"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.370475" lon="5.520028"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.371356" lon="5.520341"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.372236" lon="5.520661"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.373094" lon="5.521122"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.373967" lon="5.521497"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.374823" lon="5.521968"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.375688" lon="5.522387"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.376575" lon="5.522653"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.377471" lon="5.522813"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.378361" lon="5.523052"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.379244" lon="5.523346"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.380121" lon="5.523696"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.380968" lon="5.524210"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.381838" lon="5.524601"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.382703" lon="5.525021"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.383570" lon="5.525434"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.384456" lon="5.525710"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.385350" lon="5.525888"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.386227" lon="5.526236"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.387080" lon="5.526723"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.387940" lon="5.527170"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.388810" lon="5.527563"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.389666" lon="5.528034"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.390486" lon="5.528660"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.391328" lon="5.529195"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.392188" lon="5.529646"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.393040" lon="5.530137"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.393909" lon="5.530537"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.394782" lon="5.530909"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.395673" lon="5.531132"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.396567" lon="5.531317"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.397468" lon="5.531368"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.398366" lon="5.531486"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.399258" lon="5.531693"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.400133" lon="5.532058"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.401015" lon="5.532362"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.401907" lon="5.532570"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.402792" lon="5.532856"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.403689" lon="5.533001"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.404576" lon="5.533266"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.405447" lon="5.533651"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.406337" lon="5.533884"><ele>6.9</ele></trkpt>
+      <trkpt lat="53.407230" lon="5.534086"><ele>6.9</ele></trkpt>
+      <trkpt lat="53.408118" lon="5.534336"><ele>6.9</ele></trkpt>
+      <trkpt lat="53.409004" lon="5.534610"><ele>6.9</ele></trkpt>
+      <trkpt lat="53.409880" lon="5.534968"><ele>7.0</ele></trkpt>
+      <trkpt lat="53.410743" lon="5.535398"><ele>7.0</ele></trkpt>
+      <trkpt lat="53.411580" lon="5.535959"><ele>7.0</ele></trkpt>
+      <trkpt lat="53.412385" lon="5.536635"><ele>7.1</ele></trkpt>
+      <trkpt lat="53.413233" lon="5.537147"><ele>7.1</ele></trkpt>
+      <trkpt lat="53.414053" lon="5.537773"><ele>7.1</ele></trkpt>
+      <trkpt lat="53.414900" lon="5.538288"><ele>7.2</ele></trkpt>
+      <trkpt lat="53.415717" lon="5.538926"><ele>7.2</ele></trkpt>
+      <trkpt lat="53.416570" lon="5.539411"><ele>7.2</ele></trkpt>
+      <trkpt lat="53.417436" lon="5.539828"><ele>7.2</ele></trkpt>
+      <trkpt lat="53.418283" lon="5.540343"><ele>7.2</ele></trkpt>
+      <trkpt lat="53.419157" lon="5.540710"><ele>7.2</ele></trkpt>
+      <trkpt lat="53.420033" lon="5.541061"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.420884" lon="5.541558"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.421724" lon="5.542107"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.422558" lon="5.542675"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.423365" lon="5.543349"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.424173" lon="5.544017"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.424989" lon="5.544658"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.425803" lon="5.545305"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.426619" lon="5.545947"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.427396" lon="5.546712"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.428170" lon="5.547487"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.428936" lon="5.548281"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.429715" lon="5.549040"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.430536" lon="5.549665"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.431386" lon="5.550164"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.432197" lon="5.550822"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.433042" lon="5.551350"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.433888" lon="5.551869"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.434751" lon="5.552304"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.435594" lon="5.552834"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.436459" lon="5.553256"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.437298" lon="5.553809"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.438100" lon="5.554498"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.438851" lon="5.555334"><ele>7.4</ele></trkpt>
+      <trkpt lat="53.439574" lon="5.556235"><ele>7.4</ele></trkpt>
+      <trkpt lat="53.440319" lon="5.557086"><ele>7.4</ele></trkpt>
+      <trkpt lat="53.441012" lon="5.558052"><ele>7.4</ele></trkpt>
+      <trkpt lat="53.441643" lon="5.559132"><ele>7.5</ele></trkpt>
+      <trkpt lat="53.442244" lon="5.560258"><ele>7.5</ele></trkpt>
+      <trkpt lat="53.442895" lon="5.561304"><ele>7.5</ele></trkpt>
+      <trkpt lat="53.443503" lon="5.562420"><ele>7.5</ele></trkpt>
+      <trkpt lat="53.444158" lon="5.563459"><ele>7.6</ele></trkpt>
+      <trkpt lat="53.444793" lon="5.564533"><ele>7.6</ele></trkpt>
+      <trkpt lat="53.445473" lon="5.565524"><ele>7.6</ele></trkpt>
+      <trkpt lat="53.446199" lon="5.566419"><ele>7.7</ele></trkpt>
+      <trkpt lat="53.446901" lon="5.567367"><ele>7.7</ele></trkpt>
+      <trkpt lat="53.447535" lon="5.568443"><ele>7.7</ele></trkpt>
+      <trkpt lat="53.448191" lon="5.569480"><ele>7.7</ele></trkpt>
+      <trkpt lat="53.448831" lon="5.570544"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.449422" lon="5.571686"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.450054" lon="5.572764"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.450608" lon="5.573956"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.451135" lon="5.575183"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.451625" lon="5.576453"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.452088" lon="5.577751"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.452578" lon="5.579021"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.452990" lon="5.580366"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.453482" lon="5.581634"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.453979" lon="5.582896"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.454527" lon="5.584096"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.455002" lon="5.585382"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.455389" lon="5.586748"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.455755" lon="5.588131"><ele>8.2</ele></trkpt>
+      <trkpt lat="53.456049" lon="5.589560"><ele>8.2</ele></trkpt>
+      <trkpt lat="53.456292" lon="5.591018"><ele>8.2</ele></trkpt>
+      <trkpt lat="53.456607" lon="5.592435"><ele>8.2</ele></trkpt>
+      <trkpt lat="53.456908" lon="5.593861"><ele>8.3</ele></trkpt>
+      <trkpt lat="53.457119" lon="5.595332"><ele>8.3</ele></trkpt>
+      <trkpt lat="53.457270" lon="5.596824"><ele>8.3</ele></trkpt>
+      <trkpt lat="53.457449" lon="5.598307"><ele>8.3</ele></trkpt>
+      <trkpt lat="53.457696" lon="5.599762"><ele>8.3</ele></trkpt>
+      <trkpt lat="53.457876" lon="5.601244"><ele>8.4</ele></trkpt>
+      <trkpt lat="53.458116" lon="5.602702"><ele>8.4</ele></trkpt>
+      <trkpt lat="53.458458" lon="5.604103"><ele>8.4</ele></trkpt>
+      <trkpt lat="53.458871" lon="5.605447"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.459338" lon="5.606742"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.459794" lon="5.608046"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.460288" lon="5.609311"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.460690" lon="5.610666"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.461102" lon="5.612012"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.461490" lon="5.613378"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.461803" lon="5.614796"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.462119" lon="5.616213"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.462390" lon="5.617657"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.462564" lon="5.619141"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.462815" lon="5.620595"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.463159" lon="5.621993"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.463543" lon="5.623362"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.463923" lon="5.624734"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.464221" lon="5.626162"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.464450" lon="5.627626"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.464587" lon="5.629122"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.464686" lon="5.630626"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.464735" lon="5.632137"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.464884" lon="5.633629"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.464947" lon="5.635139"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.464947" lon="5.636652"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.464908" lon="5.638164"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.464973" lon="5.639674"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.465121" lon="5.641166"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.465181" lon="5.642676"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.465141" lon="5.644188"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.465098" lon="5.645700"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.465031" lon="5.647209"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.465023" lon="5.648722"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.464937" lon="5.650229"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.464806" lon="5.651726"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.464777" lon="5.653238"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.464780" lon="5.654752"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.464853" lon="5.656260"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.464885" lon="5.657772"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.464971" lon="5.659279"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.465163" lon="5.660758"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.465365" lon="5.662232"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.465466" lon="5.663736"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.465512" lon="5.665247"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.465640" lon="5.666745"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.465850" lon="5.668217"><ele>9.0</ele></trkpt>
+      <trkpt lat="53.465968" lon="5.669717"><ele>9.0</ele></trkpt>
+      <trkpt lat="53.466042" lon="5.671226"><ele>9.0</ele></trkpt>
+      <trkpt lat="53.466160" lon="5.672726"><ele>9.0</ele></trkpt>
+      <trkpt lat="53.466367" lon="5.674199"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.466660" lon="5.675630"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.466937" lon="5.677070"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.467138" lon="5.678545"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.467427" lon="5.679979"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.467657" lon="5.681442"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.467963" lon="5.682866"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.468233" lon="5.684309"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.468451" lon="5.685778"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.468720" lon="5.687222"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.468999" lon="5.688662"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.469224" lon="5.690127"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.469476" lon="5.691580"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.469734" lon="5.693030"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.469990" lon="5.694481"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.470259" lon="5.695926"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.470509" lon="5.697380"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.470761" lon="5.698833"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.470960" lon="5.700309"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.471250" lon="5.701742"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.471523" lon="5.703184"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.471801" lon="5.704624"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.471976" lon="5.706109"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.472229" lon="5.707562"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.472555" lon="5.708973"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.472954" lon="5.710330"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.473443" lon="5.711601"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.473839" lon="5.712961"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.474274" lon="5.714286"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.474688" lon="5.715630"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.475137" lon="5.716942"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.475576" lon="5.718264"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.475949" lon="5.719643"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.476287" lon="5.721046"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.476639" lon="5.722439"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.476896" lon="5.723890"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.477178" lon="5.725328"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.477356" lon="5.726812"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.477468" lon="5.728314"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.477648" lon="5.729797"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.477870" lon="5.731264"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.478060" lon="5.732743"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.478228" lon="5.734231"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.478500" lon="5.735674"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.478724" lon="5.737141"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.478949" lon="5.738606"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.479273" lon="5.740019"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.479570" lon="5.741448"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.479883" lon="5.742867"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.480237" lon="5.744259"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.480673" lon="5.745584"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.481145" lon="5.746874"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.481646" lon="5.748132"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.482155" lon="5.749381"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.482631" lon="5.750666"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.483128" lon="5.751930"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.483618" lon="5.753200"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.484051" lon="5.754528"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.484409" lon="5.755917"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.484852" lon="5.757236"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.485273" lon="5.758574"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.485754" lon="5.759855"><ele>10.5</ele></trkpt>
+      <trkpt lat="53.486144" lon="5.761219"><ele>10.5</ele></trkpt>
+      <trkpt lat="53.486578" lon="5.762546"><ele>10.5</ele></trkpt>
+      <trkpt lat="53.486961" lon="5.763916"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.487271" lon="5.765338"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.487599" lon="5.766748"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.487843" lon="5.768206"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.488177" lon="5.769612"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.488448" lon="5.771056"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.488673" lon="5.772522"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.488953" lon="5.773961"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.489311" lon="5.775351"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.489741" lon="5.776681"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.490235" lon="5.777948"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.490667" lon="5.779277"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.491111" lon="5.780595"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.491642" lon="5.781817"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.492172" lon="5.783042"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.492722" lon="5.784241"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.493338" lon="5.785346"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.493951" lon="5.786457"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.494522" lon="5.787627"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.495008" lon="5.788903"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.495436" lon="5.790235"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.495799" lon="5.791621"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.496163" lon="5.793007"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.496568" lon="5.794360"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.497062" lon="5.795626"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.497628" lon="5.796803"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.498139" lon="5.798052"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.498628" lon="5.799323"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.499185" lon="5.800514"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.499692" lon="5.801766"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.500175" lon="5.803044"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.500722" lon="5.804248"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.501237" lon="5.805491"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.501721" lon="5.806768"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.502123" lon="5.808124"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.502426" lon="5.809550"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.502646" lon="5.811019"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.502865" lon="5.812488"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.503088" lon="5.813955"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.503327" lon="5.815416"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.503644" lon="5.816834"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.504014" lon="5.818215"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.504405" lon="5.819579"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.504759" lon="5.820972"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.505022" lon="5.822421"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.505255" lon="5.823884"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.505509" lon="5.825338"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.505746" lon="5.826799"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.506029" lon="5.828237"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.506368" lon="5.829641"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.506707" lon="5.831044"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.507108" lon="5.832401"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.507595" lon="5.833675"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.508110" lon="5.834918"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.508582" lon="5.836208"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.509055" lon="5.837497"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.509532" lon="5.838783"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.509970" lon="5.840107"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.510348" lon="5.841482"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.510693" lon="5.842881"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.511087" lon="5.844244"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.511555" lon="5.845538"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.512075" lon="5.846776"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.512642" lon="5.847953"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.513172" lon="5.849178"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.513637" lon="5.850475"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.514102" lon="5.851773"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.514482" lon="5.853147"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.514899" lon="5.854490"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.515394" lon="5.855756"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.515871" lon="5.857041"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.516430" lon="5.858229"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.516926" lon="5.859495"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.517443" lon="5.860734"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.517956" lon="5.861980"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.518447" lon="5.863251"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.518999" lon="5.864448"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.519609" lon="5.865563"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.520179" lon="5.866736"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.520755" lon="5.867902"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.521366" lon="5.869016"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.521916" lon="5.870216"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.522472" lon="5.871409"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.522955" lon="5.872688"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.523505" lon="5.873888"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.524019" lon="5.875132"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.524475" lon="5.876440"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.524951" lon="5.877726"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.525514" lon="5.878910"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.526104" lon="5.880054"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.526635" lon="5.881279"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.527247" lon="5.882390"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.527777" lon="5.883616"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.528382" lon="5.884738"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.528990" lon="5.885857"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.529536" lon="5.887062"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.530070" lon="5.888284"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.530586" lon="5.889526"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.531049" lon="5.890826"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.531468" lon="5.892168"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.531930" lon="5.893469"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.532469" lon="5.894683"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.532996" lon="5.895913"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.533492" lon="5.897179"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.533952" lon="5.898481"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.534401" lon="5.899795"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.534827" lon="5.901131"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.535278" lon="5.902443"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.535692" lon="5.903790"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.536115" lon="5.905128"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.536525" lon="5.906478"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.536845" lon="5.907895"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.537112" lon="5.909343"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.537415" lon="5.910771"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.537681" lon="5.912219"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.538038" lon="5.913610"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.538422" lon="5.914981"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.538754" lon="5.916391"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.538986" lon="5.917856"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.539235" lon="5.919313"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.539547" lon="5.920735"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.539899" lon="5.922130"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.540185" lon="5.923568"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.540563" lon="5.924944"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.540852" lon="5.926380"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.541216" lon="5.927767"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.541516" lon="5.929196"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.541754" lon="5.930659"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.541888" lon="5.932158"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.542031" lon="5.933655"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.542254" lon="5.935123"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.542418" lon="5.936614"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.542552" lon="5.938114"><ele>12.5</ele></trkpt>
+      <trkpt lat="53.542587" lon="5.939628"><ele>12.5</ele></trkpt>
+      <trkpt lat="53.542729" lon="5.941125"><ele>12.5</ele></trkpt>
+      <trkpt lat="53.542794" lon="5.942638"><ele>12.5</ele></trkpt>
+      <trkpt lat="53.542804" lon="5.944154"><ele>12.5</ele></trkpt>
+      <trkpt lat="53.542729" lon="5.945664"><ele>12.5</ele></trkpt>
+      <trkpt lat="53.542733" lon="5.947181"><ele>12.5</ele></trkpt>
+      <trkpt lat="53.542781" lon="5.948695"><ele>12.5</ele></trkpt>
+      <trkpt lat="53.542835" lon="5.950208"><ele>12.5</ele></trkpt>
+      <trkpt lat="53.542852" lon="5.951724"><ele>12.5</ele></trkpt>
+      <trkpt lat="53.542781" lon="5.953235"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.542811" lon="5.954750"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.542818" lon="5.956266"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.542920" lon="5.957773"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.543122" lon="5.959250"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.543410" lon="5.960686"><ele>12.4</ele></trkpt>
+      <trkpt lat="53.543703" lon="5.962120"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.544012" lon="5.963545"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.544325" lon="5.964966"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.544626" lon="5.966395"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.544983" lon="5.967787"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.545263" lon="5.969228"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.545475" lon="5.970702"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.545675" lon="5.972180"><ele>12.3</ele></trkpt>
+      <trkpt lat="53.545926" lon="5.973636"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.546181" lon="5.975091"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.546459" lon="5.976533"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.546690" lon="5.977999"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.546833" lon="5.979495"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.546951" lon="5.980999"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.547107" lon="5.982492"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.547191" lon="5.984002"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.547330" lon="5.985500"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.547505" lon="5.986987"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.547639" lon="5.988487"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.547749" lon="5.989992"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.547953" lon="5.991468"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548111" lon="5.992961"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548193" lon="5.994471"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548356" lon="5.995963"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548435" lon="5.997473"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548424" lon="5.998989"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548423" lon="6.000506"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548353" lon="6.002017"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548322" lon="6.003533"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548342" lon="6.005049"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548422" lon="6.006559"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548410" lon="6.008075"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548331" lon="6.009586"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548214" lon="6.011089"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548095" lon="6.012592"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548054" lon="6.014107"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548052" lon="6.015623"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.547993" lon="6.017136"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.547977" lon="6.018652"><ele>12.2</ele></trkpt>
+      <trkpt lat="53.548003" lon="6.020168"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.547967" lon="6.021683"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.547988" lon="6.023199"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.548078" lon="6.024707"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.548186" lon="6.026213"><ele>12.1</ele></trkpt>
+      <trkpt lat="53.548195" lon="6.027729"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.548247" lon="6.029243"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.548229" lon="6.030759"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.548148" lon="6.032269"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.548138" lon="6.033785"><ele>12.0</ele></trkpt>
+      <trkpt lat="53.548171" lon="6.035300"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.548245" lon="6.036812"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.548293" lon="6.038326"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.548321" lon="6.039841"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.548305" lon="6.041357"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.548289" lon="6.042873"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.548340" lon="6.044387"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.548318" lon="6.045903"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.548233" lon="6.047412"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548202" lon="6.048928"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548174" lon="6.050443"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548134" lon="6.051958"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548168" lon="6.053473"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548157" lon="6.054990"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548242" lon="6.056499"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548387" lon="6.057996"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548493" lon="6.059501"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548581" lon="6.061010"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548572" lon="6.062527"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548492" lon="6.064037"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548425" lon="6.065549"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548289" lon="6.067048"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548192" lon="6.068555"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548164" lon="6.070071"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548210" lon="6.071585"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548223" lon="6.073101"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548284" lon="6.074614"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548401" lon="6.076117"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548474" lon="6.077629"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548572" lon="6.079136"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.548759" lon="6.080619"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.548853" lon="6.082127"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.548936" lon="6.083637"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.549080" lon="6.085134"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.549257" lon="6.086621"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.549514" lon="6.088074"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.549672" lon="6.089567"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.549906" lon="6.091031"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.550184" lon="6.092473"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.550518" lon="6.093882"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.550825" lon="6.095308"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.551037" lon="6.096781"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.551266" lon="6.098248"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.551530" lon="6.099698"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.551750" lon="6.101168"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.551992" lon="6.102629"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.552174" lon="6.104114"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.552294" lon="6.105617"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.552336" lon="6.107132"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.552377" lon="6.108647"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.552317" lon="6.110160"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.552198" lon="6.111663"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.552029" lon="6.113152"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.551880" lon="6.114648"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.551797" lon="6.116158"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.551736" lon="6.117671"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.551755" lon="6.119187"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.551711" lon="6.120702"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.551562" lon="6.122197"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.551420" lon="6.123695"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.551230" lon="6.125177"><ele>11.9</ele></trkpt>
+      <trkpt lat="53.551057" lon="6.126665"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.550892" lon="6.128156"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.550644" lon="6.129613"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.550375" lon="6.131061"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.550185" lon="6.132543"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.550060" lon="6.134045"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.549845" lon="6.135517"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.549607" lon="6.136980"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.549465" lon="6.138477"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.549218" lon="6.139935"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548911" lon="6.141361"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548606" lon="6.142788"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.548244" lon="6.144176"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.547959" lon="6.145614"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.547692" lon="6.147063"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.547358" lon="6.148470"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.547117" lon="6.149931"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.546899" lon="6.151403"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.546773" lon="6.152904"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.546577" lon="6.154384"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.546469" lon="6.155890"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.546304" lon="6.157380"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.546245" lon="6.158893"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.546161" lon="6.160403"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.546092" lon="6.161915"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545962" lon="6.163415"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545847" lon="6.164919"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545725" lon="6.166421"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545619" lon="6.167927"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545583" lon="6.169442"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545473" lon="6.170946"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545314" lon="6.172439"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545260" lon="6.173952"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545242" lon="6.175468"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545266" lon="6.176984"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545247" lon="6.178500"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545301" lon="6.180013"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545290" lon="6.181529"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545346" lon="6.183042"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545394" lon="6.184556"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545550" lon="6.186050"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545664" lon="6.187554"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.545853" lon="6.189036"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.546139" lon="6.190474"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.546524" lon="6.191845"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.546956" lon="6.193176"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.547447" lon="6.194446"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.547939" lon="6.195717"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.548510" lon="6.196890"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.549023" lon="6.198136"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.549510" lon="6.199412"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.550065" lon="6.200607"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.550547" lon="6.201887"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.550999" lon="6.203199"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.551420" lon="6.204540"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.551876" lon="6.205848"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.552383" lon="6.207101"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.552819" lon="6.208428"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.553261" lon="6.209749"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.553745" lon="6.211029"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.554273" lon="6.212257"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.554836" lon="6.213441"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.555400" lon="6.214624"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.556027" lon="6.215713"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.556594" lon="6.216892"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.557076" lon="6.218173"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.557506" lon="6.219506"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.557988" lon="6.220787"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.558551" lon="6.221972"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.559120" lon="6.223147"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.559728" lon="6.224267"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.560390" lon="6.225295"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.561117" lon="6.226190"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.561844" lon="6.227085"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.562617" lon="6.227866"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.563369" lon="6.228702"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.564147" lon="6.229466"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.564961" lon="6.230117"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.565736" lon="6.230890"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.566498" lon="6.231699"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.567277" lon="6.232461"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.568023" lon="6.233310"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.568821" lon="6.234014"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.569634" lon="6.234670"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.570485" lon="6.235165"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.571319" lon="6.235739"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.572160" lon="6.236284"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.573003" lon="6.236817"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.573847" lon="6.237350"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.574664" lon="6.237991"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.575497" lon="6.238566"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.576305" lon="6.239237"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.577152" lon="6.239757"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.578019" lon="6.240168"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.578881" lon="6.240609"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.579712" lon="6.241196"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.580567" lon="6.241670"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.581412" lon="6.242197"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.582268" lon="6.242671"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.583102" lon="6.243246"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.583894" lon="6.243968"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.584686" lon="6.244692"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.585460" lon="6.245467"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.586205" lon="6.246323"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.586971" lon="6.247119"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.587772" lon="6.247816"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.588580" lon="6.248488"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.589338" lon="6.249308"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.590054" lon="6.250229"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.590811" lon="6.251053"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.591523" lon="6.251982"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.592251" lon="6.252877"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.592992" lon="6.253738"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.593690" lon="6.254698"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.594392" lon="6.255650"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.595096" lon="6.256597"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.595816" lon="6.257509"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.596577" lon="6.258323"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.597378" lon="6.259017"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.598222" lon="6.259548"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.599082" lon="6.259998"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.599963" lon="6.260314"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.600855" lon="6.260535"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.601746" lon="6.260755"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.602642" lon="6.260919"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.603524" lon="6.261227"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.604405" lon="6.261548"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.605261" lon="6.262018"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.606115" lon="6.262503"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.606986" lon="6.262888"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.607853" lon="6.263302"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.608731" lon="6.263642"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.609606" lon="6.264004"><ele>10.5</ele></trkpt>
+      <trkpt lat="53.610483" lon="6.264350"><ele>10.5</ele></trkpt>
+      <trkpt lat="53.611331" lon="6.264862"><ele>10.5</ele></trkpt>
+      <trkpt lat="53.612151" lon="6.265490"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.612971" lon="6.266123"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.613768" lon="6.266828"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.614588" lon="6.267460"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.615392" lon="6.268144"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.616235" lon="6.268678"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.617037" lon="6.269372"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.617828" lon="6.270099"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.618651" lon="6.270716"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.619466" lon="6.271364"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.620275" lon="6.272030"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.621102" lon="6.272634"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.621936" lon="6.273210"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.622772" lon="6.273774"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.623613" lon="6.274318"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.624480" lon="6.274733"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.625322" lon="6.275272"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.626181" lon="6.275731"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.627061" lon="6.276053"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.627957" lon="6.276218"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.628847" lon="6.276453"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.629742" lon="6.276623"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.630637" lon="6.276804"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.631531" lon="6.276992"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.632416" lon="6.277274"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.633282" lon="6.277690"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.634161" lon="6.278026"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.635026" lon="6.278452"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.635891" lon="6.278876"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.636724" lon="6.279453"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.637524" lon="6.280152"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.638361" lon="6.280714"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.639180" lon="6.281347"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.639986" lon="6.282028"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.640823" lon="6.282587"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.641689" lon="6.283008"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.642536" lon="6.283526"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.643410" lon="6.283896"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.644277" lon="6.284309"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.645140" lon="6.284743"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.646019" lon="6.285077"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.646900" lon="6.285398"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.647769" lon="6.285795"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.648638" lon="6.286200"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.649488" lon="6.286699"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.650299" lon="6.287362"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.651073" lon="6.288140"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.651859" lon="6.288882"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.652683" lon="6.289499"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.653521" lon="6.290055"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.654383" lon="6.290500"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.655234" lon="6.290998"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.656090" lon="6.291470"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.656971" lon="6.291792"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.657861" lon="6.292026"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.658755" lon="6.292205"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.659656" lon="6.292205"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.660557" lon="6.292178"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.661457" lon="6.292239"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.662358" lon="6.292239"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.663256" lon="6.292361"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.664140" lon="6.292658"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.665037" lon="6.292801"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.665925" lon="6.293052"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.666825" lon="6.293125"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.667725" lon="6.293190"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.668625" lon="6.293118"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.669524" lon="6.293201"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.670421" lon="6.293342"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.671322" lon="6.293335"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.672223" lon="6.293338"><ele>9.0</ele></trkpt>
+      <trkpt lat="53.673124" lon="6.293326"><ele>9.0</ele></trkpt>
+      <trkpt lat="53.674021" lon="6.293472"><ele>9.0</ele></trkpt>
+      <trkpt lat="53.674916" lon="6.293646"><ele>9.0</ele></trkpt>
+      <trkpt lat="53.675809" lon="6.293848"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.676700" lon="6.294073"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.677576" lon="6.294424"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.678471" lon="6.294596"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.679372" lon="6.294593"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.680269" lon="6.294744"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.681167" lon="6.294865"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.682062" lon="6.295040"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.682938" lon="6.295393"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.683805" lon="6.295808"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.684669" lon="6.296239"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.685540" lon="6.296629"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.686427" lon="6.296887"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.687327" lon="6.296966"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.688228" lon="6.296924"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.689123" lon="6.296747"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.690023" lon="6.296685"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.690920" lon="6.296555"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.691821" lon="6.296597"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.692721" lon="6.296540"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.693611" lon="6.296302"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.694511" lon="6.296229"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.695412" lon="6.296205"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.696308" lon="6.296352"><ele>8.4</ele></trkpt>
+      <trkpt lat="53.697209" lon="6.296354"><ele>8.4</ele></trkpt>
+      <trkpt lat="53.698109" lon="6.296292"><ele>8.4</ele></trkpt>
+      <trkpt lat="53.699010" lon="6.296324"><ele>8.3</ele></trkpt>
+      <trkpt lat="53.699902" lon="6.296535"><ele>8.3</ele></trkpt>
+      <trkpt lat="53.700786" lon="6.296830"><ele>8.3</ele></trkpt>
+      <trkpt lat="53.701660" lon="6.297198"><ele>8.2</ele></trkpt>
+      <trkpt lat="53.702552" lon="6.297409"><ele>8.2</ele></trkpt>
+      <trkpt lat="53.703453" lon="6.297448"><ele>8.2</ele></trkpt>
+      <trkpt lat="53.704349" lon="6.297615"><ele>8.2</ele></trkpt>
+      <trkpt lat="53.705228" lon="6.297943"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.706098" lon="6.298342"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.706987" lon="6.298587"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.707875" lon="6.298842"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.708764" lon="6.299088"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.709637" lon="6.299462"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.710488" lon="6.299965"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.711298" lon="6.300631"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.712141" lon="6.301168"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.712961" lon="6.301798"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.713772" lon="6.302461"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.714553" lon="6.303220"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.715376" lon="6.303837"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.716157" lon="6.304595"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.716965" lon="6.305269"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.717728" lon="6.306081"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.718513" lon="6.306825"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.719275" lon="6.307638"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.720015" lon="6.308506"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.720746" lon="6.309397"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.721484" lon="6.310270"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.722247" lon="6.311078"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.722983" lon="6.311958"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.723740" lon="6.312783"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.724458" lon="6.313703"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.725137" lon="6.314704"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.725767" lon="6.315793"><ele>7.7</ele></trkpt>
+      <trkpt lat="53.726327" lon="6.316985"><ele>7.7</ele></trkpt>
+      <trkpt lat="53.726867" lon="6.318204"><ele>7.7</ele></trkpt>
+      <trkpt lat="53.727365" lon="6.319473"><ele>7.6</ele></trkpt>
+      <trkpt lat="53.727875" lon="6.320728"><ele>7.6</ele></trkpt>
+      <trkpt lat="53.728402" lon="6.321963"><ele>7.6</ele></trkpt>
+      <trkpt lat="53.728870" lon="6.323265"><ele>7.6</ele></trkpt>
+      <trkpt lat="53.729424" lon="6.324464"><ele>7.5</ele></trkpt>
+      <trkpt lat="53.730055" lon="6.325551"><ele>7.5</ele></trkpt>
+      <trkpt lat="53.730623" lon="6.326734"><ele>7.5</ele></trkpt>
+      <trkpt lat="53.731110" lon="6.328015"><ele>7.4</ele></trkpt>
+      <trkpt lat="53.731574" lon="6.329321"><ele>7.4</ele></trkpt>
+      <trkpt lat="53.731958" lon="6.330698"><ele>7.4</ele></trkpt>
+      <trkpt lat="53.732434" lon="6.331991"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.732908" lon="6.333287"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.733338" lon="6.334625"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.733750" lon="6.335979"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.734210" lon="6.337289"><ele>7.2</ele></trkpt>
+      <trkpt lat="53.734628" lon="6.338638"><ele>7.2</ele></trkpt>
+      <trkpt lat="53.734953" lon="6.340058"><ele>7.2</ele></trkpt>
+      <trkpt lat="53.735205" lon="6.341521"><ele>7.2</ele></trkpt>
+      <trkpt lat="53.735535" lon="6.342937"><ele>7.1</ele></trkpt>
+      <trkpt lat="53.735863" lon="6.344356"><ele>7.1</ele></trkpt>
+      <trkpt lat="53.736158" lon="6.345795"><ele>7.1</ele></trkpt>
+      <trkpt lat="53.736442" lon="6.347240"><ele>7.0</ele></trkpt>
+      <trkpt lat="53.736784" lon="6.348650"><ele>7.0</ele></trkpt>
+      <trkpt lat="53.737175" lon="6.350022"><ele>7.0</ele></trkpt>
+      <trkpt lat="53.737481" lon="6.351455"><ele>6.9</ele></trkpt>
+      <trkpt lat="53.737735" lon="6.352916"><ele>6.9</ele></trkpt>
+      <trkpt lat="53.737884" lon="6.354418"><ele>6.9</ele></trkpt>
+      <trkpt lat="53.737997" lon="6.355929"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.738146" lon="6.357431"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.738350" lon="6.358915"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.738540" lon="6.360404"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.738684" lon="6.361907"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.738739" lon="6.363428"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.738687" lon="6.364948"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.738578" lon="6.366460"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.738554" lon="6.367983"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.738627" lon="6.369501"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.738722" lon="6.371016"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.738754" lon="6.372538"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.738788" lon="6.374060"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.738732" lon="6.375580"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.738684" lon="6.377101"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.738694" lon="6.378624"><ele>6.4</ele></trkpt>
+      <trkpt lat="53.738727" lon="6.380146"><ele>6.4</ele></trkpt>
+      <trkpt lat="53.738849" lon="6.381655"><ele>6.4</ele></trkpt>
+      <trkpt lat="53.739058" lon="6.383137"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.739288" lon="6.384610"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.739541" lon="6.386072"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.739698" lon="6.387571"><ele>6.2</ele></trkpt>
+      <trkpt lat="53.739826" lon="6.389079"><ele>6.2</ele></trkpt>
+      <trkpt lat="53.739965" lon="6.390584"><ele>6.2</ele></trkpt>
+      <trkpt lat="53.740191" lon="6.392059"><ele>6.2</ele></trkpt>
+      <trkpt lat="53.740400" lon="6.393540"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.740663" lon="6.394997"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.740835" lon="6.396493"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.741076" lon="6.397960"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.741399" lon="6.399382"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.741743" lon="6.400790"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.742120" lon="6.402174"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.742493" lon="6.403560"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.742925" lon="6.404896"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.743309" lon="6.406275"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.743770" lon="6.407584"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.744138" lon="6.408974"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.744566" lon="6.410314"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.744932" lon="6.411707"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.745269" lon="6.413119"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.745548" lon="6.414568"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.745793" lon="6.416034"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.746029" lon="6.417504"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.746268" lon="6.418973"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.746546" lon="6.420422"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.746772" lon="6.421897"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.746988" lon="6.423376"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.747158" lon="6.424872"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.747332" lon="6.426367"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.747496" lon="6.427864"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.747615" lon="6.429375"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.747836" lon="6.430852"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.747961" lon="6.432361"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.748012" lon="6.433882"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.748038" lon="6.435404"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.748077" lon="6.436927"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.748069" lon="6.438450"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.748124" lon="6.439971"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.748281" lon="6.441471"><ele>5.1</ele></trkpt>
+      <trkpt lat="53.748467" lon="6.442962"><ele>5.1</ele></trkpt>
+      <trkpt lat="53.748725" lon="6.444421"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.749046" lon="6.445845"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.749353" lon="6.447277"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.749638" lon="6.448722"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.749913" lon="6.450173"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.750139" lon="6.451648"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.750446" lon="6.453080"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.750677" lon="6.454553"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.750968" lon="6.455995"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.751324" lon="6.457395"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.751734" lon="6.458751"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.752194" lon="6.460061"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.752657" lon="6.461369"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.753166" lon="6.462626"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.753637" lon="6.463924"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.754038" lon="6.465289"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.754453" lon="6.466641"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.754848" lon="6.468011"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.755270" lon="6.469357"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.755608" lon="6.470770"><ele>4.5</ele></trkpt>
+      <trkpt lat="53.755920" lon="6.472199"><ele>4.5</ele></trkpt>
+      <trkpt lat="53.756270" lon="6.473603"><ele>4.5</ele></trkpt>
+      <trkpt lat="53.756553" lon="6.475050"><ele>4.5</ele></trkpt>
+      <trkpt lat="53.756886" lon="6.476466"><ele>4.5</ele></trkpt>
+      <trkpt lat="53.757124" lon="6.477935"><ele>4.5</ele></trkpt>
+      <trkpt lat="53.757427" lon="6.479371"><ele>4.4</ele></trkpt>
+      <trkpt lat="53.757672" lon="6.480837"><ele>4.4</ele></trkpt>
+      <trkpt lat="53.757852" lon="6.482330"><ele>4.4</ele></trkpt>
+      <trkpt lat="53.758002" lon="6.483833"><ele>4.4</ele></trkpt>
+      <trkpt lat="53.758045" lon="6.485355"><ele>4.3</ele></trkpt>
+      <trkpt lat="53.758059" lon="6.486878"><ele>4.3</ele></trkpt>
+      <trkpt lat="53.758073" lon="6.488402"><ele>4.3</ele></trkpt>
+      <trkpt lat="53.758188" lon="6.489914"><ele>4.3</ele></trkpt>
+      <trkpt lat="53.758270" lon="6.491431"><ele>4.3</ele></trkpt>
+      <trkpt lat="53.758306" lon="6.492954"><ele>4.3</ele></trkpt>
+      <trkpt lat="53.758256" lon="6.494475"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.758149" lon="6.495988"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.758024" lon="6.497497"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.757793" lon="6.498971"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.757656" lon="6.500477"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.757494" lon="6.501976"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.757238" lon="6.503437"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.756994" lon="6.504903"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.756819" lon="6.506398"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.756545" lon="6.507850"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.756261" lon="6.509296"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.755890" lon="6.510685"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.755450" lon="6.512014"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.755026" lon="6.513359"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.754522" lon="6.514621"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.753954" lon="6.515805"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.753387" lon="6.516989"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.752872" lon="6.518238"><ele>4.1</ele></trkpt>
+      <trkpt lat="53.752333" lon="6.519460"><ele>4.1</ele></trkpt>
+      <trkpt lat="53.751861" lon="6.520757"><ele>4.1</ele></trkpt>
+      <trkpt lat="53.751364" lon="6.522028"><ele>4.1</ele></trkpt>
+      <trkpt lat="53.750818" lon="6.523240"><ele>4.0</ele></trkpt>
+      <trkpt lat="53.750221" lon="6.524380"><ele>4.0</ele></trkpt>
+      <trkpt lat="53.749627" lon="6.525526"><ele>4.0</ele></trkpt>
+      <trkpt lat="53.749073" lon="6.526727"><ele>3.9</ele></trkpt>
+      <trkpt lat="53.748575" lon="6.527998"><ele>3.9</ele></trkpt>
+      <trkpt lat="53.748033" lon="6.529215"><ele>3.9</ele></trkpt>
+      <trkpt lat="53.747465" lon="6.530396"><ele>3.9</ele></trkpt>
+      <trkpt lat="53.746979" lon="6.531679"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.746424" lon="6.532879"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.745912" lon="6.534133"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.745422" lon="6.535412"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.744960" lon="6.536719"><ele>3.7</ele></trkpt>
+      <trkpt lat="53.744453" lon="6.537979"><ele>3.7</ele></trkpt>
+      <trkpt lat="53.743866" lon="6.539134"><ele>3.7</ele></trkpt>
+      <trkpt lat="53.743267" lon="6.540271"><ele>3.7</ele></trkpt>
+      <trkpt lat="53.742638" lon="6.541363"><ele>3.7</ele></trkpt>
+      <trkpt lat="53.741999" lon="6.542436"><ele>3.7</ele></trkpt>
+      <trkpt lat="53.741336" lon="6.543468"><ele>3.7</ele></trkpt>
+      <trkpt lat="53.740620" lon="6.544393"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.739866" lon="6.545226"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.739139" lon="6.546124"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.738467" lon="6.547140"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.737734" lon="6.548024"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.736995" lon="6.548896"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.736315" lon="6.549896"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.735614" lon="6.550852"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.734931" lon="6.551844"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.734284" lon="6.552904"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.733703" lon="6.554068"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.733111" lon="6.555216"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.732574" lon="6.556439"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.732081" lon="6.557713"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.731541" lon="6.558932"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.730953" lon="6.560086"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.730439" lon="6.561338"><ele>3.4</ele></trkpt>
+      <trkpt lat="53.729885" lon="6.562538"><ele>3.4</ele></trkpt>
+      <trkpt lat="53.729275" lon="6.563659"><ele>3.4</ele></trkpt>
+      <trkpt lat="53.728703" lon="6.564836"><ele>3.4</ele></trkpt>
+      <trkpt lat="53.728116" lon="6.565991"><ele>3.4</ele></trkpt>
+      <trkpt lat="53.727555" lon="6.567182"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.726927" lon="6.568275"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.726244" lon="6.569266"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.725584" lon="6.570302"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.724906" lon="6.571307"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.724187" lon="6.572224"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.723477" lon="6.573160"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.722749" lon="6.574058"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.721967" lon="6.574814"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.721199" lon="6.575608"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.720439" lon="6.576425"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.719697" lon="6.577289"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.718903" lon="6.578010"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.718127" lon="6.578783"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.717338" lon="6.579519"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.716527" lon="6.580180"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.715720" lon="6.580857"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.714951" lon="6.581650"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.714203" lon="6.582499"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.713514" lon="6.583478"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.712879" lon="6.584559"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.712258" lon="6.585662"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.711625" lon="6.586745"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.711014" lon="6.587863"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.710382" lon="6.588949"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.709761" lon="6.590051"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.709147" lon="6.591165"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.708477" lon="6.592182"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.707825" lon="6.593233"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.707129" lon="6.594198"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.706391" lon="6.595072"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.705632" lon="6.595893"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.704854" lon="6.596659"><ele>3.0</ele></trkpt>
+      <trkpt lat="53.704130" lon="6.597565"><ele>3.0</ele></trkpt>
+      <trkpt lat="53.703364" lon="6.598367"><ele>3.0</ele></trkpt>
+      <trkpt lat="53.702552" lon="6.599024"><ele>3.0</ele></trkpt>
+      <trkpt lat="53.701704" lon="6.599540"><ele>3.0</ele></trkpt>
+      <trkpt lat="53.700841" lon="6.599976"><ele>3.0</ele></trkpt>
+      <trkpt lat="53.699971" lon="6.600369"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.699092" lon="6.600705"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.698204" lon="6.600957"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.697339" lon="6.601381"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.696473" lon="6.601802"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.695600" lon="6.602176"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.694709" lon="6.602411"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.693812" lon="6.602535"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.692915" lon="6.602678"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.692015" lon="6.602766"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.691115" lon="6.602814"><ele>2.7</ele></trkpt>
+      <trkpt lat="53.690214" lon="6.602827"><ele>2.7</ele></trkpt>
+      <trkpt lat="53.689316" lon="6.602697"><ele>2.7</ele></trkpt>
+      <trkpt lat="53.688429" lon="6.602433"><ele>2.7</ele></trkpt>
+      <trkpt lat="53.687547" lon="6.602127"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.686659" lon="6.601866"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.685768" lon="6.601645"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.684879" lon="6.601391"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.684010" lon="6.600991"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.683145" lon="6.600568"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.682260" lon="6.600283"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.681385" lon="6.599919"><ele>2.4</ele></trkpt>
+      <trkpt lat="53.680494" lon="6.599697"><ele>2.4</ele></trkpt>
+      <trkpt lat="53.679596" lon="6.599579"><ele>2.4</ele></trkpt>
+      <trkpt lat="53.678705" lon="6.599348"><ele>2.4</ele></trkpt>
+      <trkpt lat="53.677814" lon="6.599124"><ele>2.4</ele></trkpt>
+      <trkpt lat="53.676926" lon="6.598865"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.676060" lon="6.598446"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.675225" lon="6.597875"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.674424" lon="6.597182"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.673611" lon="6.596524"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.672782" lon="6.595928"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.671984" lon="6.595225"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.671173" lon="6.594562"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.670397" lon="6.593790"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.669651" lon="6.592936"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.668960" lon="6.591960"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.668265" lon="6.590993"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.667590" lon="6.589987"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.666859" lon="6.589096"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.666072" lon="6.588357"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.665265" lon="6.587682"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.664420" lon="6.587157"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.663587" lon="6.586575"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.662757" lon="6.585984"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.661914" lon="6.585449"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.661080" lon="6.584872"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.660230" lon="6.584372"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.659372" lon="6.583908"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.658533" lon="6.583352"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.657682" lon="6.582856"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.656851" lon="6.582268"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.656044" lon="6.581592"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.655228" lon="6.580947"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.654384" lon="6.580415"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.653551" lon="6.579836"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.652734" lon="6.579195"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.651927" lon="6.578522"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.651090" lon="6.577959"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.650245" lon="6.577430"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.649427" lon="6.576792"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.648570" lon="6.576323"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.647727" lon="6.575787"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.646867" lon="6.575336"><ele>2.0</ele></trkpt>
+      <trkpt lat="53.646030" lon="6.574773"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.645166" lon="6.574346"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.644295" lon="6.573959"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.643434" lon="6.573509"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.642559" lon="6.573149"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.641681" lon="6.572804"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.640786" lon="6.572632"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.639885" lon="6.572638"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.638985" lon="6.572578"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.638084" lon="6.572599"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.637184" lon="6.572534"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.636285" lon="6.572453"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.635385" lon="6.572377"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.634496" lon="6.572131"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.633619" lon="6.571782"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.632766" lon="6.571293"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.631929" lon="6.570731"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.631096" lon="6.570154"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.630246" lon="6.569651"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.629370" lon="6.569292"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.628478" lon="6.569086"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.627593" lon="6.568801"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.626700" lon="6.568601"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.625818" lon="6.568292"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.624921" lon="6.568153"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.624020" lon="6.568109"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.623120" lon="6.568185"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.622221" lon="6.568283"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.621328" lon="6.568479"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.620427" lon="6.568508"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.619532" lon="6.568679"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.618632" lon="6.568758"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.617733" lon="6.568839"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.616834" lon="6.568941"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.615933" lon="6.568906"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.615032" lon="6.568868"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.614134" lon="6.568767"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.613238" lon="6.568598"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.612337" lon="6.568567"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.611437" lon="6.568527"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.610538" lon="6.568626"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.609639" lon="6.568738"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.608743" lon="6.568886"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.607855" lon="6.569146"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.606957" lon="6.569252"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.606059" lon="6.569383"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.605158" lon="6.569423"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.604261" lon="6.569296"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.603360" lon="6.569315"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.602459" lon="6.569330"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.601563" lon="6.569166"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.600667" lon="6.569013"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.599786" lon="6.568698"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.598900" lon="6.568423"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.598011" lon="6.568173"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.597136" lon="6.567816"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.596265" lon="6.567426"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.595383" lon="6.567115"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.594491" lon="6.566907"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.593591" lon="6.566817"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.592691" lon="6.566887"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.591791" lon="6.566937"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.590898" lon="6.567140"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.589998" lon="6.567187"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.589104" lon="6.567375"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.588205" lon="6.567486"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.587305" lon="6.567418"><ele>2.1</ele></trkpt>
+      <trkpt lat="53.586404" lon="6.567410"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.585505" lon="6.567331"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.584608" lon="6.567185"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.583722" lon="6.566909"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.582824" lon="6.566786"><ele>2.2</ele></trkpt>
+      <trkpt lat="53.581924" lon="6.566841"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.581023" lon="6.566857"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.580123" lon="6.566934"><ele>2.3</ele></trkpt>
+      <trkpt lat="53.579224" lon="6.566846"><ele>2.4</ele></trkpt>
+      <trkpt lat="53.578329" lon="6.566665"><ele>2.4</ele></trkpt>
+      <trkpt lat="53.577429" lon="6.566655"><ele>2.4</ele></trkpt>
+      <trkpt lat="53.576528" lon="6.566651"><ele>2.4</ele></trkpt>
+      <trkpt lat="53.575629" lon="6.566758"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.574734" lon="6.566927"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.573850" lon="6.567220"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.572960" lon="6.567459"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.572071" lon="6.567704"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.571184" lon="6.567973"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.570313" lon="6.568359"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.569454" lon="6.568815"><ele>2.5</ele></trkpt>
+      <trkpt lat="53.568569" lon="6.569103"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.567701" lon="6.569506"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.566823" lon="6.569848"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.565939" lon="6.570136"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.565040" lon="6.570248"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.564139" lon="6.570255"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.563242" lon="6.570385"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.562341" lon="6.570426"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.561447" lon="6.570616"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.560553" lon="6.570801"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.559668" lon="6.571080"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.558769" lon="6.571181"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.557869" lon="6.571104"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.556979" lon="6.570873"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.556097" lon="6.570562"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.555212" lon="6.570279"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.554351" lon="6.569833"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.553472" lon="6.569496"><ele>2.6</ele></trkpt>
+      <trkpt lat="53.552608" lon="6.569070"><ele>2.7</ele></trkpt>
+      <trkpt lat="53.551724" lon="6.568771"><ele>2.7</ele></trkpt>
+      <trkpt lat="53.550837" lon="6.568508"><ele>2.7</ele></trkpt>
+      <trkpt lat="53.549940" lon="6.568376"><ele>2.7</ele></trkpt>
+      <trkpt lat="53.549041" lon="6.568279"><ele>2.7</ele></trkpt>
+      <trkpt lat="53.548155" lon="6.568005"><ele>2.7</ele></trkpt>
+      <trkpt lat="53.547293" lon="6.567565"><ele>2.7</ele></trkpt>
+      <trkpt lat="53.546425" lon="6.567155"><ele>2.7</ele></trkpt>
+      <trkpt lat="53.545560" lon="6.566730"><ele>2.7</ele></trkpt>
+      <trkpt lat="53.544688" lon="6.566350"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.543838" lon="6.565850"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.542972" lon="6.565428"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.542091" lon="6.565114"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.541220" lon="6.564725"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.540367" lon="6.564238"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.539551" lon="6.563597"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.538709" lon="6.563056"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.537839" lon="6.562660"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.536960" lon="6.562331"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.536092" lon="6.561924"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.535206" lon="6.561652"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.534337" lon="6.561255"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.533464" lon="6.560878"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.532582" lon="6.560569"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.531711" lon="6.560181"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.530827" lon="6.559886"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.529944" lon="6.559593"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.529065" lon="6.559259"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.528179" lon="6.558986"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.527296" lon="6.558680"><ele>2.8</ele></trkpt>
+      <trkpt lat="53.526413" lon="6.558382"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.525519" lon="6.558198"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.524619" lon="6.558107"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.523719" lon="6.558123"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.522821" lon="6.558256"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.521920" lon="6.558251"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.521019" lon="6.558255"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.520121" lon="6.558367"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.519236" lon="6.558655"><ele>2.9</ele></trkpt>
+      <trkpt lat="53.518378" lon="6.559114"><ele>3.0</ele></trkpt>
+      <trkpt lat="53.517525" lon="6.559603"><ele>3.0</ele></trkpt>
+      <trkpt lat="53.516672" lon="6.560092"><ele>3.0</ele></trkpt>
+      <trkpt lat="53.515833" lon="6.560642"><ele>3.0</ele></trkpt>
+      <trkpt lat="53.515006" lon="6.561244"><ele>3.0</ele></trkpt>
+      <trkpt lat="53.514181" lon="6.561851"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.513323" lon="6.562313"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.512477" lon="6.562835"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.511614" lon="6.563268"><ele>3.1</ele></trkpt>
+      <trkpt lat="53.510764" lon="6.563773"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.509941" lon="6.564389"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.509126" lon="6.565033"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.508352" lon="6.565809"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.507592" lon="6.566623"><ele>3.2</ele></trkpt>
+      <trkpt lat="53.506784" lon="6.567291"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.505992" lon="6.568013"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.505156" lon="6.568578"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.504333" lon="6.569193"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.503473" lon="6.569647"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.502609" lon="6.570076"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.501737" lon="6.570453"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.500880" lon="6.570920"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.500008" lon="6.571301"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.499144" lon="6.571733"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.498276" lon="6.572140"><ele>3.3</ele></trkpt>
+      <trkpt lat="53.497417" lon="6.572597"><ele>3.4</ele></trkpt>
+      <trkpt lat="53.496538" lon="6.572928"><ele>3.4</ele></trkpt>
+      <trkpt lat="53.495647" lon="6.573143"><ele>3.4</ele></trkpt>
+      <trkpt lat="53.494747" lon="6.573231"><ele>3.4</ele></trkpt>
+      <trkpt lat="53.493853" lon="6.573417"><ele>3.4</ele></trkpt>
+      <trkpt lat="53.492960" lon="6.573612"><ele>3.4</ele></trkpt>
+      <trkpt lat="53.492084" lon="6.573967"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.491200" lon="6.574256"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.490302" lon="6.574394"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.489405" lon="6.574522"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.488504" lon="6.574482"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.487605" lon="6.574589"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.486705" lon="6.574584"><ele>3.5</ele></trkpt>
+      <trkpt lat="53.485808" lon="6.574441"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.484908" lon="6.574360"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.484008" lon="6.574405"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.483107" lon="6.574397"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.482207" lon="6.574476"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.481308" lon="6.574578"><ele>3.6</ele></trkpt>
+      <trkpt lat="53.480414" lon="6.574762"><ele>3.7</ele></trkpt>
+      <trkpt lat="53.479538" lon="6.575117"><ele>3.7</ele></trkpt>
+      <trkpt lat="53.478692" lon="6.575637"><ele>3.7</ele></trkpt>
+      <trkpt lat="53.477882" lon="6.576299"><ele>3.7</ele></trkpt>
+      <trkpt lat="53.477098" lon="6.577044"><ele>3.7</ele></trkpt>
+      <trkpt lat="53.476309" lon="6.577775"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.475483" lon="6.578379"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.474686" lon="6.579084"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.473875" lon="6.579746"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.473115" lon="6.580558"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.472380" lon="6.581434"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.471676" lon="6.582378"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.471031" lon="6.583434"><ele>3.8</ele></trkpt>
+      <trkpt lat="53.470451" lon="6.584593"><ele>3.9</ele></trkpt>
+      <trkpt lat="53.469852" lon="6.585722"><ele>3.9</ele></trkpt>
+      <trkpt lat="53.469240" lon="6.586834"><ele>3.9</ele></trkpt>
+      <trkpt lat="53.468577" lon="6.587857"><ele>3.9</ele></trkpt>
+      <trkpt lat="53.467917" lon="6.588888"><ele>4.0</ele></trkpt>
+      <trkpt lat="53.467229" lon="6.589864"><ele>4.0</ele></trkpt>
+      <trkpt lat="53.466488" lon="6.590726"><ele>4.0</ele></trkpt>
+      <trkpt lat="53.465741" lon="6.591571"><ele>4.1</ele></trkpt>
+      <trkpt lat="53.465042" lon="6.592527"><ele>4.1</ele></trkpt>
+      <trkpt lat="53.464333" lon="6.593460"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.463606" lon="6.594354"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.462902" lon="6.595297"><ele>4.2</ele></trkpt>
+      <trkpt lat="53.462162" lon="6.596161"><ele>4.3</ele></trkpt>
+      <trkpt lat="53.461373" lon="6.596892"><ele>4.3</ele></trkpt>
+      <trkpt lat="53.460580" lon="6.597611"><ele>4.3</ele></trkpt>
+      <trkpt lat="53.459812" lon="6.598400"><ele>4.4</ele></trkpt>
+      <trkpt lat="53.459023" lon="6.599133"><ele>4.4</ele></trkpt>
+      <trkpt lat="53.458270" lon="6.599964"><ele>4.4</ele></trkpt>
+      <trkpt lat="53.457542" lon="6.600854"><ele>4.4</ele></trkpt>
+      <trkpt lat="53.456823" lon="6.601766"><ele>4.4</ele></trkpt>
+      <trkpt lat="53.456061" lon="6.602572"><ele>4.5</ele></trkpt>
+      <trkpt lat="53.455282" lon="6.603333"><ele>4.5</ele></trkpt>
+      <trkpt lat="53.454465" lon="6.603969"><ele>4.5</ele></trkpt>
+      <trkpt lat="53.453693" lon="6.604748"><ele>4.5</ele></trkpt>
+      <trkpt lat="53.452954" lon="6.605614"><ele>4.5</ele></trkpt>
+      <trkpt lat="53.452184" lon="6.606401"><ele>4.5</ele></trkpt>
+      <trkpt lat="53.451378" lon="6.607076"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.450537" lon="6.607620"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.449679" lon="6.608079"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.448815" lon="6.608509"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.447933" lon="6.608813"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.447036" lon="6.608959"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.446138" lon="6.609073"><ele>4.6</ele></trkpt>
+      <trkpt lat="53.445250" lon="6.609331"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.444351" lon="6.609440"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.443456" lon="6.609610"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.442556" lon="6.609645"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.441655" lon="6.609615"><ele>4.7</ele></trkpt>
+      <trkpt lat="53.440762" lon="6.609410"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.439864" lon="6.609287"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.438964" lon="6.609327"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.438066" lon="6.609208"><ele>4.8</ele></trkpt>
+      <trkpt lat="53.437165" lon="6.609163"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.436266" lon="6.609080"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.435365" lon="6.609070"><ele>4.9</ele></trkpt>
+      <trkpt lat="53.434469" lon="6.608906"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.433570" lon="6.608809"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.432681" lon="6.608567"><ele>5.0</ele></trkpt>
+      <trkpt lat="53.431783" lon="6.608446"><ele>5.1</ele></trkpt>
+      <trkpt lat="53.430887" lon="6.608290"><ele>5.1</ele></trkpt>
+      <trkpt lat="53.429994" lon="6.608090"><ele>5.1</ele></trkpt>
+      <trkpt lat="53.429100" lon="6.607894"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.428206" lon="6.607713"><ele>5.2</ele></trkpt>
+      <trkpt lat="53.427324" lon="6.607409"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.426461" lon="6.606972"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.425586" lon="6.606615"><ele>5.3</ele></trkpt>
+      <trkpt lat="53.424721" lon="6.606188"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.423851" lon="6.605799"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.422995" lon="6.605329"><ele>5.4</ele></trkpt>
+      <trkpt lat="53.422145" lon="6.604827"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.421294" lon="6.604329"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.420415" lon="6.603996"><ele>5.5</ele></trkpt>
+      <trkpt lat="53.419534" lon="6.603683"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.418639" lon="6.603504"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.417742" lon="6.603378"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.416846" lon="6.603209"><ele>5.6</ele></trkpt>
+      <trkpt lat="53.415968" lon="6.602873"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.415106" lon="6.602436"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.414264" lon="6.601898"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.413444" lon="6.601271"><ele>5.7</ele></trkpt>
+      <trkpt lat="53.412656" lon="6.600538"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.411829" lon="6.599940"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.411018" lon="6.599283"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.410195" lon="6.598664"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.409374" lon="6.598045"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.408545" lon="6.597452"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.407728" lon="6.596814"><ele>5.8</ele></trkpt>
+      <trkpt lat="53.406893" lon="6.596250"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.406090" lon="6.595562"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.405269" lon="6.594941"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.404462" lon="6.594269"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.403620" lon="6.593731"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.402796" lon="6.593120"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.401945" lon="6.592623"><ele>5.9</ele></trkpt>
+      <trkpt lat="53.401090" lon="6.592147"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.400251" lon="6.591601"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.399381" lon="6.591205"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.398502" lon="6.590878"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.397615" lon="6.590614"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.396738" lon="6.590264"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.395864" lon="6.589899"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.395003" lon="6.589453"><ele>6.0</ele></trkpt>
+      <trkpt lat="53.394145" lon="6.588995"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.393271" lon="6.588623"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.392402" lon="6.588230"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.391529" lon="6.587852"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.390681" lon="6.587344"><ele>6.1</ele></trkpt>
+      <trkpt lat="53.389803" lon="6.587004"><ele>6.2</ele></trkpt>
+      <trkpt lat="53.388921" lon="6.586694"><ele>6.2</ele></trkpt>
+      <trkpt lat="53.388065" lon="6.586225"><ele>6.2</ele></trkpt>
+      <trkpt lat="53.387228" lon="6.585667"><ele>6.2</ele></trkpt>
+      <trkpt lat="53.386369" lon="6.585210"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.385501" lon="6.584807"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.384613" lon="6.584549"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.383718" lon="6.584382"><ele>6.3</ele></trkpt>
+      <trkpt lat="53.382834" lon="6.584087"><ele>6.4</ele></trkpt>
+      <trkpt lat="53.381958" lon="6.583738"><ele>6.4</ele></trkpt>
+      <trkpt lat="53.381085" lon="6.583365"><ele>6.4</ele></trkpt>
+      <trkpt lat="53.380203" lon="6.583059"><ele>6.4</ele></trkpt>
+      <trkpt lat="53.379313" lon="6.582820"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.378417" lon="6.582666"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.377517" lon="6.582592"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.376616" lon="6.582548"><ele>6.5</ele></trkpt>
+      <trkpt lat="53.375720" lon="6.582396"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.374841" lon="6.582068"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.373967" lon="6.581699"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.373124" lon="6.581167"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.372263" lon="6.580720"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.371402" lon="6.580279"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.370559" lon="6.579746"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.369734" lon="6.579139"><ele>6.6</ele></trkpt>
+      <trkpt lat="53.368880" lon="6.578657"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.368014" lon="6.578240"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.367175" lon="6.577694"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.366330" lon="6.577167"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.365497" lon="6.576593"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.364631" lon="6.576174"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.363795" lon="6.575614"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.362963" lon="6.575036"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.362109" lon="6.574553"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.361259" lon="6.574054"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.360392" lon="6.573646"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.359549" lon="6.573109"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.358692" lon="6.572644"><ele>6.7</ele></trkpt>
+      <trkpt lat="53.357860" lon="6.572068"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.357000" lon="6.571616"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.356169" lon="6.571035"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.355348" lon="6.570412"><ele>6.8</ele></trkpt>
+      <trkpt lat="53.354526" lon="6.569795"><ele>6.9</ele></trkpt>
+      <trkpt lat="53.353683" lon="6.569261"><ele>6.9</ele></trkpt>
+      <trkpt lat="53.352839" lon="6.568735"><ele>6.9</ele></trkpt>
+      <trkpt lat="53.352010" lon="6.568144"><ele>6.9</ele></trkpt>
+      <trkpt lat="53.351172" lon="6.567590"><ele>7.0</ele></trkpt>
+      <trkpt lat="53.350350" lon="6.566971"><ele>7.0</ele></trkpt>
+      <trkpt lat="53.349545" lon="6.566293"><ele>7.0</ele></trkpt>
+      <trkpt lat="53.348709" lon="6.565731"><ele>7.1</ele></trkpt>
+      <trkpt lat="53.347839" lon="6.565338"><ele>7.1</ele></trkpt>
+      <trkpt lat="53.346963" lon="6.564986"><ele>7.1</ele></trkpt>
+      <trkpt lat="53.346071" lon="6.564781"><ele>7.1</ele></trkpt>
+      <trkpt lat="53.345171" lon="6.564695"><ele>7.2</ele></trkpt>
+      <trkpt lat="53.344271" lon="6.564649"><ele>7.2</ele></trkpt>
+      <trkpt lat="53.343370" lon="6.564606"><ele>7.2</ele></trkpt>
+      <trkpt lat="53.342470" lon="6.564649"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.341571" lon="6.564553"><ele>7.3</ele></trkpt>
+      <trkpt lat="53.340672" lon="6.564458"><ele>7.4</ele></trkpt>
+      <trkpt lat="53.339779" lon="6.564249"><ele>7.4</ele></trkpt>
+      <trkpt lat="53.338880" lon="6.564164"><ele>7.4</ele></trkpt>
+      <trkpt lat="53.337986" lon="6.563973"><ele>7.5</ele></trkpt>
+      <trkpt lat="53.337091" lon="6.563808"><ele>7.5</ele></trkpt>
+      <trkpt lat="53.336206" lon="6.563528"><ele>7.5</ele></trkpt>
+      <trkpt lat="53.335332" lon="6.563157"><ele>7.5</ele></trkpt>
+      <trkpt lat="53.334477" lon="6.562681"><ele>7.6</ele></trkpt>
+      <trkpt lat="53.333613" lon="6.562257"><ele>7.6</ele></trkpt>
+      <trkpt lat="53.332737" lon="6.561903"><ele>7.6</ele></trkpt>
+      <trkpt lat="53.331866" lon="6.561518"><ele>7.6</ele></trkpt>
+      <trkpt lat="53.330979" lon="6.561253"><ele>7.7</ele></trkpt>
+      <trkpt lat="53.330101" lon="6.560915"><ele>7.7</ele></trkpt>
+      <trkpt lat="53.329224" lon="6.560573"><ele>7.7</ele></trkpt>
+      <trkpt lat="53.328350" lon="6.560204"><ele>7.7</ele></trkpt>
+      <trkpt lat="53.327479" lon="6.559822"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.326595" lon="6.559529"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.325736" lon="6.559074"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.324912" lon="6.558464"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.324051" lon="6.558020"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.323190" lon="6.557575"><ele>7.8</ele></trkpt>
+      <trkpt lat="53.322359" lon="6.556994"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.321528" lon="6.556412"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.320684" lon="6.555885"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.319831" lon="6.555396"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.318968" lon="6.554965"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.318088" lon="6.554645"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.317235" lon="6.554157"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.316383" lon="6.553667"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.315509" lon="6.553306"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.314630" lon="6.552973"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.313774" lon="6.552504"><ele>7.9</ele></trkpt>
+      <trkpt lat="53.312919" lon="6.552025"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.312098" lon="6.551404"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.311264" lon="6.550836"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.310410" lon="6.550354"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.309539" lon="6.549972"><ele>8.0</ele></trkpt>
+      <trkpt lat="53.308657" lon="6.549666"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.307779" lon="6.549325"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.306919" lon="6.548875"><ele>8.1</ele></trkpt>
+      <trkpt lat="53.306042" lon="6.548528"><ele>8.2</ele></trkpt>
+      <trkpt lat="53.305167" lon="6.548172"><ele>8.2</ele></trkpt>
+      <trkpt lat="53.304276" lon="6.547952"><ele>8.2</ele></trkpt>
+      <trkpt lat="53.303389" lon="6.547685"><ele>8.2</ele></trkpt>
+      <trkpt lat="53.302507" lon="6.547381"><ele>8.3</ele></trkpt>
+      <trkpt lat="53.301635" lon="6.547000"><ele>8.3</ele></trkpt>
+      <trkpt lat="53.300760" lon="6.546640"><ele>8.4</ele></trkpt>
+      <trkpt lat="53.299891" lon="6.546244"><ele>8.4</ele></trkpt>
+      <trkpt lat="53.299048" lon="6.545711"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.298180" lon="6.545310"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.297307" lon="6.544936"><ele>8.5</ele></trkpt>
+      <trkpt lat="53.296460" lon="6.544424"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.295601" lon="6.543970"><ele>8.6</ele></trkpt>
+      <trkpt lat="53.294732" lon="6.543573"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.293866" lon="6.543156"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.292978" lon="6.542902"><ele>8.7</ele></trkpt>
+      <trkpt lat="53.292079" lon="6.542811"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.291178" lon="6.542851"><ele>8.8</ele></trkpt>
+      <trkpt lat="53.290277" lon="6.542856"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.289377" lon="6.542924"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.288478" lon="6.543020"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.287580" lon="6.543141"><ele>8.9</ele></trkpt>
+      <trkpt lat="53.286680" lon="6.543185"><ele>9.0</ele></trkpt>
+      <trkpt lat="53.285779" lon="6.543181"><ele>9.0</ele></trkpt>
+      <trkpt lat="53.284878" lon="6.543217"><ele>9.0</ele></trkpt>
+      <trkpt lat="53.283979" lon="6.543129"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.283084" lon="6.542948"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.282193" lon="6.542732"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.281311" lon="6.542423"><ele>9.1</ele></trkpt>
+      <trkpt lat="53.280453" lon="6.541965"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.279602" lon="6.541469"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.278726" lon="6.541118"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.277842" lon="6.540826"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.276951" lon="6.540606"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.276074" lon="6.540259"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.275216" lon="6.539801"><ele>9.2</ele></trkpt>
+      <trkpt lat="53.274372" lon="6.539274"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.273537" lon="6.538708"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.272672" lon="6.538289"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.271810" lon="6.537847"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.270980" lon="6.537262"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.270133" lon="6.536749"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.269281" lon="6.536259"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.268423" lon="6.535799"><ele>9.3</ele></trkpt>
+      <trkpt lat="53.267562" lon="6.535360"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.266714" lon="6.534850"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.265875" lon="6.534303"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.265016" lon="6.533847"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.264140" lon="6.533494"><ele>9.4</ele></trkpt>
+      <trkpt lat="53.263266" lon="6.533132"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.262389" lon="6.532783"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.261495" lon="6.532593"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.260595" lon="6.532545"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.259700" lon="6.532377"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.258799" lon="6.532337"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.257900" lon="6.532257"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.256999" lon="6.532222"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.256101" lon="6.532107"><ele>9.5</ele></trkpt>
+      <trkpt lat="53.255200" lon="6.532143"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.254304" lon="6.532305"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.253420" lon="6.532590"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.252553" lon="6.533002"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.251712" lon="6.533540"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.250906" lon="6.534214"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.250110" lon="6.534918"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.249357" lon="6.535746"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.248639" lon="6.536655"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.247984" lon="6.537689"><ele>9.6</ele></trkpt>
+      <trkpt lat="53.247335" lon="6.538733"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.246727" lon="6.539844"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.246062" lon="6.540860"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.245373" lon="6.541829"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.244640" lon="6.542705"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.243924" lon="6.543618"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.243199" lon="6.544512"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.242450" lon="6.545348"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.241655" lon="6.546056"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.240878" lon="6.546820"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.240123" lon="6.547640"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.239343" lon="6.548393"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.238588" lon="6.549216"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.237800" lon="6.549943"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.237010" lon="6.550667"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.236209" lon="6.551355"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.235427" lon="6.552104"><ele>9.7</ele></trkpt>
+      <trkpt lat="53.234655" lon="6.552879"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.233924" lon="6.553760"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.233230" lon="6.554720"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.232477" lon="6.555544"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.231770" lon="6.556479"><ele>9.8</ele></trkpt>
+      <trkpt lat="53.231025" lon="6.557324"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.230228" lon="6.558025"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.229423" lon="6.558701"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.228614" lon="6.559365"><ele>9.9</ele></trkpt>
+      <trkpt lat="53.227809" lon="6.560040"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.227031" lon="6.560799"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.226272" lon="6.561609"><ele>10.0</ele></trkpt>
+      <trkpt lat="53.225503" lon="6.562392"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.224704" lon="6.563088"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.223886" lon="6.563720"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.223086" lon="6.564412"><ele>10.1</ele></trkpt>
+      <trkpt lat="53.222276" lon="6.565070"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.221517" lon="6.565880"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.220799" lon="6.566788"><ele>10.2</ele></trkpt>
+      <trkpt lat="53.220086" lon="6.567708"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.219316" lon="6.568490"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.218508" lon="6.569155"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.217744" lon="6.569954"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.216945" lon="6.570646"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.216135" lon="6.571305"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.215364" lon="6.572085"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.214610" lon="6.572908"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.213831" lon="6.573665"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.213004" lon="6.574262"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.212168" lon="6.574819"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.211357" lon="6.575475"><ele>10.3</ele></trkpt>
+      <trkpt lat="53.210542" lon="6.576118"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.209739" lon="6.576799"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.208932" lon="6.577466"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.208151" lon="6.578216"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.207391" lon="6.579023"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.206639" lon="6.579853"><ele>10.4</ele></trkpt>
+      <trkpt lat="53.205840" lon="6.580548"><ele>10.5</ele></trkpt>
+      <trkpt lat="53.205048" lon="6.581265"><ele>10.5</ele></trkpt>
+      <trkpt lat="53.204260" lon="6.581992"><ele>10.5</ele></trkpt>
+      <trkpt lat="53.203514" lon="6.582837"><ele>10.5</ele></trkpt>
+      <trkpt lat="53.202715" lon="6.583529"><ele>10.5</ele></trkpt>
+      <trkpt lat="53.201922" lon="6.584244"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.201144" lon="6.585002"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.200363" lon="6.585754"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.199635" lon="6.586638"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.198861" lon="6.587408"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.198094" lon="6.588197"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.197348" lon="6.589039"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.196575" lon="6.589812"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.195761" lon="6.590457"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.194914" lon="6.590971"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.194056" lon="6.591426"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.193174" lon="6.591739"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.192281" lon="6.591936"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.191387" lon="6.592122"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.190495" lon="6.592334"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.189600" lon="6.592497"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.188710" lon="6.592728"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.187813" lon="6.592879"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.186915" lon="6.592991"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.186015" lon="6.592930"><ele>10.6</ele></trkpt>
+      <trkpt lat="53.185115" lon="6.592863"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.184220" lon="6.592687"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.183324" lon="6.592525"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.182438" lon="6.592260"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.181561" lon="6.591910"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.180670" lon="6.591687"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.179790" lon="6.591368"><ele>10.7</ele></trkpt>
+      <trkpt lat="53.178935" lon="6.590896"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.178064" lon="6.590512"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.177218" lon="6.589997"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.176346" lon="6.589614"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.175476" lon="6.589228"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.174585" lon="6.589001"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.173711" lon="6.588637"><ele>10.8</ele></trkpt>
+      <trkpt lat="53.172833" lon="6.588298"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.171939" lon="6.588113"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.171044" lon="6.587945"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.170144" lon="6.587869"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.169246" lon="6.587762"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.168347" lon="6.587644"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.167455" lon="6.587434"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.166555" lon="6.587390"><ele>10.9</ele></trkpt>
+      <trkpt lat="53.165661" lon="6.587207"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.164773" lon="6.586955"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.163887" lon="6.586680"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.162999" lon="6.586421"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.162119" lon="6.586105"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.161232" lon="6.585836"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.160370" lon="6.585404"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.159535" lon="6.584838"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.158675" lon="6.584388"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.157818" lon="6.583927"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.156954" lon="6.583501"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.156071" lon="6.583207"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.155213" lon="6.582746"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.154330" lon="6.582449"><ele>11.0</ele></trkpt>
+      <trkpt lat="53.153448" lon="6.582140"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.152563" lon="6.581866"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.151667" lon="6.581708"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.150767" lon="6.581647"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.149866" lon="6.581664"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.148966" lon="6.581594"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.148076" lon="6.581358"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.147187" lon="6.581117"><ele>11.1</ele></trkpt>
+      <trkpt lat="53.146293" lon="6.580928"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.145410" lon="6.580632"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.144518" lon="6.580417"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.143618" lon="6.580357"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.142721" lon="6.580227"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.141821" lon="6.580152"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.140920" lon="6.580159"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.140023" lon="6.580025"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.139122" lon="6.579967"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.138223" lon="6.579887"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.137323" lon="6.579817"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.136422" lon="6.579790"><ele>11.2</ele></trkpt>
+      <trkpt lat="53.135523" lon="6.579702"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.134622" lon="6.579649"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.133722" lon="6.579716"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.132821" lon="6.579696"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.131922" lon="6.579604"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.131022" lon="6.579571"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.130123" lon="6.579458"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.129234" lon="6.579217"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.128345" lon="6.578971"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.127445" lon="6.578899"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.126546" lon="6.578827"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.125645" lon="6.578765"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.124746" lon="6.578850"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.123847" lon="6.578959"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.122947" lon="6.579018"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.122048" lon="6.578933"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.121155" lon="6.578728"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.120261" lon="6.578544"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.119362" lon="6.578446"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.118462" lon="6.578514"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.117563" lon="6.578613"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.116665" lon="6.578727"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.115770" lon="6.578891"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.114870" lon="6.578975"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.113971" lon="6.579083"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.113074" lon="6.579222"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.112181" lon="6.579418"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.111295" lon="6.579688"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.110421" lon="6.580053"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.109562" lon="6.580506"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.108678" lon="6.580794"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.107790" lon="6.581047"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.106892" lon="6.581156"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.105992" lon="6.581220"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.105091" lon="6.581175"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.104195" lon="6.581016"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.103314" lon="6.580706"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.102429" lon="6.580423"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.101564" lon="6.580001"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.100678" lon="6.579731"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.099803" lon="6.579374"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.098925" lon="6.579038"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.098031" lon="6.578856"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.097135" lon="6.578703"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.096236" lon="6.578613"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.095335" lon="6.578587"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.094435" lon="6.578517"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.093537" lon="6.578390"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.092637" lon="6.578354"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.091737" lon="6.578430"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.090836" lon="6.578377"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.089939" lon="6.578244"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.089038" lon="6.578232"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.088137" lon="6.578213"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.087243" lon="6.578038"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.086357" lon="6.577763"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.085465" lon="6.577558"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.084565" lon="6.577493"><ele>11.8</ele></trkpt>
+      <trkpt lat="53.083666" lon="6.577385"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.082766" lon="6.577436"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.081866" lon="6.577344"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.080973" lon="6.577144"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.080086" lon="6.576887"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.079193" lon="6.576690"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.078312" lon="6.576377"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.077459" lon="6.575893"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.076646" lon="6.575245"><ele>11.7</ele></trkpt>
+      <trkpt lat="53.075820" lon="6.574648"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.075028" lon="6.573935"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.074227" lon="6.573247"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.073465" lon="6.572447"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.072684" lon="6.571701"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.071908" lon="6.570939"><ele>11.6</ele></trkpt>
+      <trkpt lat="53.071168" lon="6.570082"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.070388" lon="6.569332"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.069656" lon="6.568458"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.068893" lon="6.567662"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.068085" lon="6.566999"><ele>11.5</ele></trkpt>
+      <trkpt lat="53.067259" lon="6.566401"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.066466" lon="6.565688"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.065635" lon="6.565110"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.064803" lon="6.564536"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.063999" lon="6.563858"><ele>11.4</ele></trkpt>
+      <trkpt lat="53.063247" lon="6.563032"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.062499" lon="6.562198"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.061764" lon="6.561331"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.061036" lon="6.560448"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.060250" lon="6.559714"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.059433" lon="6.559084"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.058665" lon="6.558300"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.057929" lon="6.557435"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.057165" lon="6.556640"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.056375" lon="6.555920"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.055630" lon="6.555078"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.054935" lon="6.554123"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.054309" lon="6.553046"><ele>11.3</ele></trkpt>
+      <trkpt lat="53.053611" lon="6.552099"><ele>11.3</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
+EOF_ASSETS_TIDEWELL_GPX_WADDEN_200_GPX
+cat > "${WEBROOT}/assets/tidewell/lists/day-ride.txt" <<'EOF_ASSETS_TIDEWELL_LISTS_DAY_RIDE_TXT'
+Tidewell gear list: Day ride
+[ ] Helmet
+[ ] Lights front and rear
+[ ] Spare tube and pump
+[ ] Tyre levers and multitool
+[ ] Two bottles
+[ ] Windproof
+[ ] Food every hour
+[ ] Lock for café stops
+[ ] Phone and GPX
+EOF_ASSETS_TIDEWELL_LISTS_DAY_RIDE_TXT
+cat > "${WEBROOT}/assets/tidewell/lists/day-walk.txt" <<'EOF_ASSETS_TIDEWELL_LISTS_DAY_WALK_TXT'
+Tidewell gear list: Day walk
+[ ] Waterproof jacket
+[ ] Warm layer
+[ ] 1 litre of water per 10 km
+[ ] Snacks
+[ ] Phone with the GPX loaded
+[ ] Paper map of the area
+[ ] Tide times written down
+[ ] Sun cream and hat
+[ ] Small first-aid kit
+EOF_ASSETS_TIDEWELL_LISTS_DAY_WALK_TXT
+cat > "${WEBROOT}/assets/tidewell/lists/overnight-ride.txt" <<'EOF_ASSETS_TIDEWELL_LISTS_OVERNIGHT_RIDE_TXT'
+Tidewell gear list: Overnight ride
+[ ] Everything from the day ride list
+[ ] Sleeping bag rated for the night temperature
+[ ] Mat
+[ ] Shelter or booking confirmation
+[ ] Stove or a plan for dinner
+[ ] Power bank
+[ ] Chain lube
+[ ] Spare brake pads
+EOF_ASSETS_TIDEWELL_LISTS_OVERNIGHT_RIDE_TXT
+cat > "${WEBROOT}/conditions.html" <<'EOF_CONDITIONS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daylight, wind and seasonal notes for coastal routes.">
+<title>Seasons &amp; wind | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html" class="on">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<h1>Seasons and wind</h1><p class="intro">What to expect on the coast through the year.</p>
+<table class="list"><thead><tr><th>Season</th><th>Daylight</th><th>Typical wind</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Spring</td><td>11–15 h</td><td>Variable, often cold north-easterly</td><td>Ground-nesting birds: dogs on leads on marsh routes.</td></tr>
+<tr><td>Summer</td><td>15–17 h</td><td>Light sea breezes in the afternoon</td><td>Busy car parks; forest roads may close for fire risk.</td></tr>
+<tr><td>Autumn</td><td>10–13 h</td><td>Westerly, gusty</td><td>Best light; first storm surges.</td></tr>
+<tr><td>Winter</td><td>7–9 h</td><td>Strong westerlies</td><td>Short days, closed cafés, superb birdwatching.</td></tr></tbody></table>
+<h2>Wind on a flat coast</h2><p>On dyke roads the wind is the climb. See <a href="/guides/wind-and-bikes.html">riding with the wind</a> for loop planning.</p>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_CONDITIONS_HTML
+cat > "${WEBROOT}/gear.html" <<'EOF_GEAR_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Printable gear lists for coastal walks and rides.">
+<title>Gear lists | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html" class="on">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<h1>Gear lists</h1><p class="intro">What we carry on survey days.</p><div class="cols"><section><h2>Day walk</h2><ul class="check"><li>Waterproof jacket</li><li>Warm layer</li><li>1 litre of water per 10 km</li><li>Snacks</li><li>Phone with the GPX loaded</li><li>Paper map of the area</li><li>Tide times written down</li><li>Sun cream and hat</li><li>Small first-aid kit</li></ul><p><a href="/assets/tidewell/lists/day-walk.txt" download>Download as text</a></p></section><section><h2>Day ride</h2><ul class="check"><li>Helmet</li><li>Lights front and rear</li><li>Spare tube and pump</li><li>Tyre levers and multitool</li><li>Two bottles</li><li>Windproof</li><li>Food every hour</li><li>Lock for café stops</li><li>Phone and GPX</li></ul><p><a href="/assets/tidewell/lists/day-ride.txt" download>Download as text</a></p></section><section><h2>Overnight ride</h2><ul class="check"><li>Everything from the day ride list</li><li>Sleeping bag rated for the night temperature</li><li>Mat</li><li>Shelter or booking confirmation</li><li>Stove or a plan for dinner</li><li>Power bank</li><li>Chain lube</li><li>Spare brake pads</li></ul><p><a href="/assets/tidewell/lists/overnight-ride.txt" download>Download as text</a></p></section></div>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_GEAR_HTML
+cat > "${WEBROOT}/guides.html" <<'EOF_GUIDES_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guides to tidal walking, GPX files, wind and winter on the coast.">
+<title>Guides | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html" class="on">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<h1>Guides</h1><ul class="cards"><li><a href="/guides/first-tidal-walk.html">Your first tidal walk</a><p>Tidal routes look easy on a map and are serious on the ground.</p></li><li><a href="/guides/reading-gpx.html">Using our GPX files</a><p>Every route has a GPX track you can load into a phone app or bike computer.</p></li><li><a href="/guides/wind-and-bikes.html">Riding with the wind</a><p>On a flat coast the wind decides the day.</p></li><li><a href="/guides/winter-coast.html">The coast in winter</a><p>Winter is the best time for birds and the worst time for daylight.</p></li></ul>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_GUIDES_HTML
+cat > "${WEBROOT}/guides/first-tidal-walk.html" <<'EOF_GUIDES_FIRST_TIDAL_WALK_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tidal routes look easy on a map and are serious on the ground.">
+<title>Your first tidal walk | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html" class="on">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<p class="path"><a href="/guides.html">Guides</a> › Your first tidal walk</p><h1>Your first tidal walk</h1><p>Tidal routes look easy on a map and are serious on the ground.</p><p>Pick a route with a fixed path inland, check the planner for the day, and turn around at the time you set at home, not the time you feel like.</p><p>Tell someone your route and your turn-around time.</p>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_GUIDES_FIRST_TIDAL_WALK_HTML
+cat > "${WEBROOT}/guides/reading-gpx.html" <<'EOF_GUIDES_READING_GPX_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every route has a GPX track you can load into a phone app or bike computer.">
+<title>Using our GPX files | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html" class="on">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<p class="path"><a href="/guides.html">Guides</a> › Using our GPX files</p><h1>Using our GPX files</h1><p>Every route has a GPX track you can load into a phone app or bike computer.</p><p>Tracks are recorded on the ground and smoothed to remove GPS wander. Elevation comes from the same recording.</p><p>If a path has moved since we surveyed it, follow the signs on the ground and tell us about it.</p>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_GUIDES_READING_GPX_HTML
+cat > "${WEBROOT}/guides/wind-and-bikes.html" <<'EOF_GUIDES_WIND_AND_BIKES_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="On a flat coast the wind decides the day.">
+<title>Riding with the wind | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html" class="on">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<p class="path"><a href="/guides.html">Guides</a> › Riding with the wind</p><h1>Riding with the wind</h1><p>On a flat coast the wind decides the day.</p><p>Plan loops so the headwind comes first while legs are fresh, or pick a point-to-point route with a train home.</p><p>A 25 km/h headwind roughly doubles the effort on a dyke road.</p>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_GUIDES_WIND_AND_BIKES_HTML
+cat > "${WEBROOT}/guides/winter-coast.html" <<'EOF_GUIDES_WINTER_COAST_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Winter is the best time for birds and the worst time for daylight.">
+<title>The coast in winter | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html" class="on">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<p class="path"><a href="/guides.html">Guides</a> › The coast in winter</p><h1>The coast in winter</h1><p>Winter is the best time for birds and the worst time for daylight.</p><p>Shorten routes to fit four hours of good light, carry a head torch, and expect closed cafés.</p><p>Storm surges can close dyke paths at short notice.</p>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_GUIDES_WINTER_COAST_HTML
+cat > "${WEBROOT}/index.html" <<'EOF_INDEX_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tidewell: an independent atlas of surveyed coastal walking and cycling routes with GPX tracks.">
+<title>Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html" class="on">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<section class="lead"><h1>Walk and ride the edge of the land.</h1>
+<p class="intro">Tidewell is an independent atlas of coastal routes. Every route is surveyed on the ground, timed against real tides and published with a GPX track.</p>
+<p><a class="btn" href="/routes.html">Browse routes</a> <a class="btn ghost" href="/planner.html">Plan around the tide</a></p></section>
+<h2>Start here</h2><ul class="cards"><li><a href="/routes/saltmarsh-loop.html">Saltmarsh Loop</a><span>Walk · 11.4 km</span><p>A flat loop along the sea dyke and back through the marsh, best two hours either side of high water.</p></li><li><a href="/routes/lighthouse-spit.html">Lighthouse Spit</a><span>Walk · 8.2 km</span><p>Out along the spit to the lighthouse and back on the inland track. Sand all the way: allow extra time.</p></li><li><a href="/routes/north-cliffs.html">North Cliffs Path</a><span>Walk · 14.9 km</span><p>The hilliest walk in the atlas: three headlands, two coves and a long staircase down to the harbour.</p></li><li><a href="/routes/estuary-ride.html">Estuary Ride</a><span>Ride · 38 km</span><p>A gentle ride around the estuary on quiet lanes and an old railway line, with two ferry options to shorten it.</p></li></ul>
+<div class="cols"><section><h2>Why tides matter</h2><p>Three of our routes cross ground that the sea covers twice a day. We publish safe windows and explain how to read a tide table yourself.</p><p><a href="/tides.html">Reading tides</a></p></section>
+<section><h2>Gear lists</h2><p>Printable lists for a day walk, a day ride and an overnight ride.</p><p><a href="/gear.html">Gear lists</a></p></section></div>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_INDEX_HTML
+cat > "${WEBROOT}/planner.html" <<'EOF_PLANNER_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Work out safe start times for tidal routes from the time of high water.">
+<title>Tide planner | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html" class="on">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<h1>Tide planner</h1><p class="intro">Enter the time of high water from your local tide table. The planner shows when each tidal route is safe to start and when you must be off the tidal section.</p>
+<form class="planner" data-planner><label>Route <select name="route"><option value="saltmarsh-loop">Saltmarsh Loop</option><option value="lighthouse-spit">Lighthouse Spit</option><option value="causeway-crossing">Causeway Crossing</option><option value="oyster-creeks">Oyster Creeks</option></select></label>
+<label>High water <input type="time" name="hw" value="14:20"></label><label>Your pace <select name="pace"><option value="1">Usual</option><option value="1.3">Relaxed</option><option value="0.85">Brisk</option></select></label>
+<output class="result"></output></form>
+<div class="warn">The planner is a planning aid, not a safety device. Weather, surges and wind can bring the sea in early. If in doubt, do not cross.</div>
+<h2>How the windows are worked out</h2><p>For each tidal section we recorded the water level at which the path floods and the time it takes to walk or ride it at a usual pace. The safe window ends early enough that you are off the section with a one-hour margin.</p>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_PLANNER_HTML
+cat > "${WEBROOT}/privacy.html" <<'EOF_PRIVACY_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Privacy notice for the atlas.">
+<title>Privacy | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<h1>Privacy</h1><p>No cookies, no analytics, no accounts. The server keeps access logs for up to fourteen days for security, then deletes them. GPX downloads are not logged per person.</p>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_PRIVACY_HTML
+cat > "${WEBROOT}/robots.txt" <<'EOF_ROBOTS_TXT'
+User-agent: *
+Allow: /
+EOF_ROBOTS_TXT
+cat > "${WEBROOT}/routes.html" <<'EOF_ROUTES_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Surveyed coastal walking and cycling routes with GPX tracks.">
+<title>Routes | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html" class="on">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<h1>Routes</h1><p class="intro">10 surveyed routes: short tidal walks to a two-day ride. Every route has a GPX track and an elevation profile.</p>
+<div class="filter" data-route-filter><label>Type <select name="mode"><option value="">All</option><option>Walk</option><option>Ride</option></select></label>
+<label>Max distance <select name="km"><option value="">Any</option><option value="15">15 km</option><option value="50">50 km</option><option value="100">100 km</option></select></label>
+<label><input type="checkbox" name="tidal"> Hide tidal routes</label><span class="count"></span></div>
+<table class="list"><thead><tr><th>Route</th><th>Type</th><th class="num">Distance</th><th class="num">Climb</th><th>Tide</th></tr></thead><tbody><tr data-mode="Walk" data-km="11.4" data-tidal="yes"><td><a href="/routes/saltmarsh-loop.html">Saltmarsh Loop</a></td><td>Walk</td><td class="num">11.4 km</td><td class="num">24 m</td><td>Tidal</td></tr><tr data-mode="Walk" data-km="8.2" data-tidal="yes"><td><a href="/routes/lighthouse-spit.html">Lighthouse Spit</a></td><td>Walk</td><td class="num">8.2 km</td><td class="num">11 m</td><td>Tidal</td></tr><tr data-mode="Walk" data-km="14.9" data-tidal="no"><td><a href="/routes/north-cliffs.html">North Cliffs Path</a></td><td>Walk</td><td class="num">14.9 km</td><td class="num">217 m</td><td>—</td></tr><tr data-mode="Ride" data-km="38.0" data-tidal="no"><td><a href="/routes/estuary-ride.html">Estuary Ride</a></td><td>Ride</td><td class="num">38 km</td><td class="num">80 m</td><td>—</td></tr><tr data-mode="Ride" data-km="46.5" data-tidal="no"><td><a href="/routes/dune-gravel.html">Dune Gravel Traverse</a></td><td>Ride</td><td class="num">46.5 km</td><td class="num">55 m</td><td>—</td></tr><tr data-mode="Ride" data-km="61.2" data-tidal="no"><td><a href="/routes/harbour-to-harbour.html">Harbour to Harbour</a></td><td>Ride</td><td class="num">61.2 km</td><td class="num">267 m</td><td>—</td></tr><tr data-mode="Walk" data-km="6.8" data-tidal="yes"><td><a href="/routes/causeway-crossing.html">Causeway Crossing</a></td><td>Walk</td><td class="num">6.8 km</td><td class="num">10 m</td><td>Tidal</td></tr><tr data-mode="Ride" data-km="27.3" data-tidal="yes"><td><a href="/routes/oyster-creeks.html">Oyster Creeks</a></td><td>Ride</td><td class="num">27.3 km</td><td class="num">36 m</td><td>Tidal</td></tr><tr data-mode="Walk" data-km="12.6" data-tidal="no"><td><a href="/routes/chalk-headland.html">Chalk Headland Circuit</a></td><td>Walk</td><td class="num">12.6 km</td><td class="num">188 m</td><td>—</td></tr><tr data-mode="Ride" data-km="198.0" data-tidal="no"><td><a href="/routes/wadden-200.html">Wadden 200</a></td><td>Ride</td><td class="num">198 km</td><td class="num">19 m</td><td>—</td></tr></tbody></table>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_ROUTES_HTML
+cat > "${WEBROOT}/routes/causeway-crossing.html" <<'EOF_ROUTES_CAUSEWAY_CROSSING_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A walk across the tidal causeway to the island and back, timed between two low waters.">
+<title>Causeway Crossing | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html" class="on">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<p class="path"><a href="/routes.html">Routes</a> › Causeway Crossing</p>
+<h1>Causeway Crossing</h1><p class="intro">A walk across the tidal causeway to the island and back, timed between two low waters.</p><div class="warn"><strong>Tidal route.</strong> Parts of this route are cut off around high water. Work out a safe window in the <a href="/planner.html">tide planner</a> before you go.</div>
+<dl class="facts"><div><dt>Type</dt><dd>Walk</dd></div><div><dt>Distance</dt><dd>6.8 km</dd></div><div><dt>Climb</dt><dd>10 m</dd></div>
+<div><dt>Highest</dt><dd>8 m</dd></div><div><dt>Surface</dt><dd>Causeway, sand</dd></div><div><dt>Allow</dt><dd>1.6 h</dd></div></dl>
+<svg class="map" viewBox="0 0 640 380" role="img" aria-label="Sketch map of Causeway Crossing"><rect width="640" height="380" fill="#e8f2f1"/><g stroke="#d3e4e2" stroke-width="1"><line x1="0" y1="0" x2="0" y2="380"/><line x1="64" y1="0" x2="64" y2="380"/><line x1="128" y1="0" x2="128" y2="380"/><line x1="192" y1="0" x2="192" y2="380"/><line x1="256" y1="0" x2="256" y2="380"/><line x1="320" y1="0" x2="320" y2="380"/><line x1="384" y1="0" x2="384" y2="380"/><line x1="448" y1="0" x2="448" y2="380"/><line x1="512" y1="0" x2="512" y2="380"/><line x1="576" y1="0" x2="576" y2="380"/><line x1="0" y1="0" x2="640" y2="0"/><line x1="0" y1="64" x2="640" y2="64"/><line x1="0" y1="128" x2="640" y2="128"/><line x1="0" y1="192" x2="640" y2="192"/><line x1="0" y1="256" x2="640" y2="256"/><line x1="0" y1="320" x2="640" y2="320"/></g><polyline points="269.2,-36.8 290.1,-23.8 309.0,-7.9 327.8,7.9 345.7,24.9 362.9,42.4 379.3,60.8 391.7,82.1 399.4,105.5 403.0,129.8 406.4,154.2 407.3,178.8 407.5,203.4 403.3,227.7 397.9,251.7 387.9,274.2 373.4,294.1 355.8,311.3 335.2,324.8 313.8,337.0 290.9,345.9 266.6,349.9 241.9,350.0 217.3,349.4 193.3,343.9 169.7,336.9 147.5,326.3 126.7,313.1 107.4,297.9 90.2,280.2 74.0,261.7 61.5,240.5 49.8,218.8 41.6,195.6 35.3,171.8 32.1,147.4 30.0,122.9 33.0,98.4 35.5,73.9 41.4,50.0 50.6,27.2 62.5,5.6 74.7,-15.7 87.1,-37.0 100.0,-58.0 115.0,-77.5 133.5,-93.8 151.6,-110.4 169.7,-127.1 190.5,-140.5 212.0,-152.3 233.5,-164.3 255.4,-175.7 277.7,-186.2 300.3,-195.8 323.8,-203.3 347.8,-208.8 372.3,-211.8 396.8,-209.9 421.3,-207.3 445.8,-204.2 470.3,-201.7 494.4,-196.5 517.0,-186.9 538.5,-174.9 558.6,-160.7 577.8,-145.2 594.5,-127.1 610.0,-108.0" fill="none" stroke="#c2462e" stroke-width="3" stroke-linejoin="round"/><circle cx="269.2" cy="-36.8" r="6" fill="#0d6e6e"/><text x="279.2" y="-44.8" font-size="12" fill="#123">Start</text></svg>
+<h2>Elevation</h2><svg class="profile" viewBox="0 0 640 160" role="img" aria-label="Elevation profile of Causeway Crossing"><polygon points="0,160 0.0,116.3 9.4,114.7 18.8,114.2 28.2,112.7 37.6,110.8 47.1,108.3 56.5,105.8 65.9,101.7 75.3,98.4 84.7,95.2 94.1,91.8 103.5,88.2 112.9,85.3 122.4,83.7 131.8,82.2 141.2,80.5 150.6,79.0 160.0,77.9 169.4,77.8 178.8,78.4 188.2,80.1 197.6,81.4 207.1,83.5 216.5,85.0 225.9,87.5 235.3,89.6 244.7,92.0 254.1,94.9 263.5,98.2 272.9,101.9 282.4,106.6 291.8,110.9 301.2,114.9 310.6,118.7 320.0,121.9 329.4,124.7 338.8,128.4 348.2,132.3 357.6,135.6 367.1,137.5 376.5,138.5 385.9,138.1 395.3,137.4 404.7,135.5 414.1,134.4 423.5,132.9 432.9,130.7 442.4,129.4 451.8,127.2 461.2,124.4 470.6,120.7 480.0,117.2 489.4,113.6 498.8,110.5 508.2,108.1 517.6,105.5 527.1,103.3 536.5,100.7 545.9,97.7 555.3,94.7 564.7,90.6 574.1,87.3 583.5,83.9 592.9,82.2 602.4,80.5 611.8,79.2 621.2,77.5 630.6,75.4 640.0,73.8 640,160" fill="#cfe6e3"/><polyline points="0.0,116.3 9.4,114.7 18.8,114.2 28.2,112.7 37.6,110.8 47.1,108.3 56.5,105.8 65.9,101.7 75.3,98.4 84.7,95.2 94.1,91.8 103.5,88.2 112.9,85.3 122.4,83.7 131.8,82.2 141.2,80.5 150.6,79.0 160.0,77.9 169.4,77.8 178.8,78.4 188.2,80.1 197.6,81.4 207.1,83.5 216.5,85.0 225.9,87.5 235.3,89.6 244.7,92.0 254.1,94.9 263.5,98.2 272.9,101.9 282.4,106.6 291.8,110.9 301.2,114.9 310.6,118.7 320.0,121.9 329.4,124.7 338.8,128.4 348.2,132.3 357.6,135.6 367.1,137.5 376.5,138.5 385.9,138.1 395.3,137.4 404.7,135.5 414.1,134.4 423.5,132.9 432.9,130.7 442.4,129.4 451.8,127.2 461.2,124.4 470.6,120.7 480.0,117.2 489.4,113.6 498.8,110.5 508.2,108.1 517.6,105.5 527.1,103.3 536.5,100.7 545.9,97.7 555.3,94.7 564.7,90.6 574.1,87.3 583.5,83.9 592.9,82.2 602.4,80.5 611.8,79.2 621.2,77.5 630.6,75.4 640.0,73.8" fill="none" stroke="#0d6e6e" stroke-width="2"/><text x="6" y="14" font-size="11" fill="#355">13 m</text><text x="634" y="154" font-size="11" fill="#355" text-anchor="end">6.8 km</text></svg>
+<p><a class="btn" href="/assets/tidewell/gpx/causeway-crossing.gpx" download>Download GPX track</a> <span class="small">69 points · recorded and smoothed</span></p>
+<h2>Waypoints</h2><ol class="stops"><li>Causeway start</li><li>Refuge box</li><li>Island village</li><li>Castle lane</li></ol><h2>Know before you go</h2><ul><li>Never start across within three hours of high water. The refuge box is for emergencies only.</li><li>Crossing times change every day: use the tide planner.</li></ul>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_ROUTES_CAUSEWAY_CROSSING_HTML
+cat > "${WEBROOT}/routes/chalk-headland.html" <<'EOF_ROUTES_CHALK_HEADLAND_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Up onto the downs, along the chalk edge and down to the beach for the return along the promenade.">
+<title>Chalk Headland Circuit | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html" class="on">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<p class="path"><a href="/routes.html">Routes</a> › Chalk Headland Circuit</p>
+<h1>Chalk Headland Circuit</h1><p class="intro">Up onto the downs, along the chalk edge and down to the beach for the return along the promenade.</p>
+<dl class="facts"><div><dt>Type</dt><dd>Walk</dd></div><div><dt>Distance</dt><dd>12.6 km</dd></div><div><dt>Climb</dt><dd>188 m</dd></div>
+<div><dt>Highest</dt><dd>104 m</dd></div><div><dt>Surface</dt><dd>Grass downland</dd></div><div><dt>Allow</dt><dd>3.4 h</dd></div></dl>
+<svg class="map" viewBox="0 0 640 380" role="img" aria-label="Sketch map of Chalk Headland Circuit"><rect width="640" height="380" fill="#e8f2f1"/><g stroke="#d3e4e2" stroke-width="1"><line x1="0" y1="0" x2="0" y2="380"/><line x1="64" y1="0" x2="64" y2="380"/><line x1="128" y1="0" x2="128" y2="380"/><line x1="192" y1="0" x2="192" y2="380"/><line x1="256" y1="0" x2="256" y2="380"/><line x1="320" y1="0" x2="320" y2="380"/><line x1="384" y1="0" x2="384" y2="380"/><line x1="448" y1="0" x2="448" y2="380"/><line x1="512" y1="0" x2="512" y2="380"/><line x1="576" y1="0" x2="576" y2="380"/><line x1="0" y1="0" x2="640" y2="0"/><line x1="0" y1="64" x2="640" y2="64"/><line x1="0" y1="128" x2="640" y2="128"/><line x1="0" y1="192" x2="640" y2="192"/><line x1="0" y1="256" x2="640" y2="256"/><line x1="0" y1="320" x2="640" y2="320"/></g><polyline points="581.8,291.9 569.3,299.1 555.9,304.2 542.6,309.7 529.3,315.3 516.1,321.0 502.9,326.6 489.3,331.2 475.9,336.7 462.3,341.2 448.2,344.4 434.1,347.1 419.8,348.3 405.4,349.2 391.1,350.0 376.7,349.0 362.7,345.7 348.9,341.6 335.8,335.8 322.4,330.5 308.8,325.8 294.9,322.1 281.2,317.7 267.7,312.7 254.3,307.5 241.7,300.5 229.1,293.6 216.6,286.5 204.8,278.2 192.8,270.3 180.9,262.1 169.4,253.5 158.8,243.8 148.0,234.4 138.2,223.8 127.9,213.7 118.6,202.8 109.6,191.6 100.0,180.8 90.5,170.0 80.5,159.7 72.0,148.1 62.9,136.9 54.8,125.0 46.9,113.0 41.1,99.8 36.1,86.4 33.3,72.2 31.3,58.0 30.9,43.6 30.3,29.2 30.4,14.9 30.0,0.5 30.4,-13.9 32.8,-28.1 37.4,-41.7 43.3,-54.8 49.8,-67.7 56.9,-80.2 65.6,-91.6 74.7,-102.7 84.5,-113.3 94.1,-124.0 104.0,-134.5 114.1,-144.8 125.4,-153.6 136.3,-163.0 147.7,-171.8 158.6,-181.3 169.5,-190.6 181.1,-199.2 192.6,-207.7 205.5,-214.3 219.2,-218.7 233.2,-221.8 247.5,-223.5 261.9,-223.2 276.3,-223.8 290.7,-223.2 304.9,-221.2 319.2,-219.2 333.4,-217.2 347.6,-214.6 361.7,-211.6 375.5,-207.6 388.8,-202.0 402.1,-196.5 414.4,-189.0 426.4,-181.1 437.9,-172.4 449.7,-164.2 461.9,-156.6 473.7,-148.3 484.0,-138.3 493.8,-127.8 503.8,-117.4 513.8,-107.1 523.6,-96.5 532.7,-85.4 542.1,-74.5 552.1,-64.1 561.6,-53.3 570.2,-41.8 577.4,-29.3 582.7,-15.9 587.3,-2.3 591.5,11.4 595.4,25.3 599.8,39.0 605.2,52.3 608.3,66.4 608.9,80.8 610.0,95.1 608.9,109.4 608.5,123.8 605.8,138.0 604.0,152.2 600.4,166.1 596.7,180.0 593.0,194.0 587.2,207.1 581.1,220.1 573.9,232.6 566.9,245.2 560.5,258.0 552.5,270.1 543.8,281.5" fill="none" stroke="#c2462e" stroke-width="3" stroke-linejoin="round"/><circle cx="581.8" cy="291.9" r="6" fill="#0d6e6e"/><text x="591.8" y="283.9" font-size="12" fill="#123">Start</text></svg>
+<h2>Elevation</h2><svg class="profile" viewBox="0 0 640 160" role="img" aria-label="Elevation profile of Chalk Headland Circuit"><polygon points="0,160 0.0,156.3 5.1,156.6 10.2,156.8 15.2,157.0 20.3,155.6 25.4,155.4 30.5,154.1 35.6,152.4 40.6,148.8 45.7,143.4 50.8,138.3 55.9,132.1 61.0,125.7 66.0,118.4 71.1,110.1 76.2,101.4 81.3,93.3 86.3,85.9 91.4,76.1 96.5,65.8 101.6,57.3 106.7,51.2 111.7,46.7 116.8,42.0 121.9,37.5 127.0,33.3 132.1,31.0 137.1,28.9 142.2,28.1 147.3,26.5 152.4,26.5 157.5,28.6 162.5,33.3 167.6,36.9 172.7,39.5 177.8,41.1 182.9,42.1 187.9,45.7 193.0,48.7 198.1,49.5 203.2,51.1 208.3,52.7 213.3,56.2 218.4,58.2 223.5,61.0 228.6,62.4 233.7,64.7 238.7,68.6 243.8,72.7 248.9,77.3 254.0,81.4 259.0,86.6 264.1,94.7 269.2,103.5 274.3,110.6 279.4,115.5 284.4,121.2 289.5,126.5 294.6,132.3 299.7,136.3 304.8,139.3 309.8,143.2 314.9,147.3 320.0,150.4 325.1,152.8 330.2,153.5 335.2,153.5 340.3,154.3 345.4,155.7 350.5,156.5 355.6,156.5 360.6,156.2 365.7,157.1 370.8,157.2 375.9,157.4 381.0,157.3 386.0,157.3 391.1,157.2 396.2,157.2 401.3,156.6 406.3,156.4 411.4,156.4 416.5,156.4 421.6,155.4 426.7,155.3 431.7,155.3 436.8,155.9 441.9,155.5 447.0,155.6 452.1,155.6 457.1,154.5 462.2,153.9 467.3,154.5 472.4,153.9 477.5,151.9 482.5,150.7 487.6,148.8 492.7,144.6 497.8,140.2 502.9,134.9 507.9,127.9 513.0,121.4 518.1,114.7 523.2,108.3 528.3,99.6 533.3,90.6 538.4,83.2 543.5,78.0 548.6,71.1 553.7,65.6 558.7,62.7 563.8,58.7 568.9,54.2 574.0,52.4 579.0,50.7 584.1,50.1 589.2,50.2 594.3,51.5 599.4,51.0 604.4,50.5 609.5,49.7 614.6,49.3 619.7,49.5 624.8,48.3 629.8,48.1 634.9,50.6 640.0,52.4 640,160" fill="#cfe6e3"/><polyline points="0.0,156.3 5.1,156.6 10.2,156.8 15.2,157.0 20.3,155.6 25.4,155.4 30.5,154.1 35.6,152.4 40.6,148.8 45.7,143.4 50.8,138.3 55.9,132.1 61.0,125.7 66.0,118.4 71.1,110.1 76.2,101.4 81.3,93.3 86.3,85.9 91.4,76.1 96.5,65.8 101.6,57.3 106.7,51.2 111.7,46.7 116.8,42.0 121.9,37.5 127.0,33.3 132.1,31.0 137.1,28.9 142.2,28.1 147.3,26.5 152.4,26.5 157.5,28.6 162.5,33.3 167.6,36.9 172.7,39.5 177.8,41.1 182.9,42.1 187.9,45.7 193.0,48.7 198.1,49.5 203.2,51.1 208.3,52.7 213.3,56.2 218.4,58.2 223.5,61.0 228.6,62.4 233.7,64.7 238.7,68.6 243.8,72.7 248.9,77.3 254.0,81.4 259.0,86.6 264.1,94.7 269.2,103.5 274.3,110.6 279.4,115.5 284.4,121.2 289.5,126.5 294.6,132.3 299.7,136.3 304.8,139.3 309.8,143.2 314.9,147.3 320.0,150.4 325.1,152.8 330.2,153.5 335.2,153.5 340.3,154.3 345.4,155.7 350.5,156.5 355.6,156.5 360.6,156.2 365.7,157.1 370.8,157.2 375.9,157.4 381.0,157.3 386.0,157.3 391.1,157.2 396.2,157.2 401.3,156.6 406.3,156.4 411.4,156.4 416.5,156.4 421.6,155.4 426.7,155.3 431.7,155.3 436.8,155.9 441.9,155.5 447.0,155.6 452.1,155.6 457.1,154.5 462.2,153.9 467.3,154.5 472.4,153.9 477.5,151.9 482.5,150.7 487.6,148.8 492.7,144.6 497.8,140.2 502.9,134.9 507.9,127.9 513.0,121.4 518.1,114.7 523.2,108.3 528.3,99.6 533.3,90.6 538.4,83.2 543.5,78.0 548.6,71.1 553.7,65.6 558.7,62.7 563.8,58.7 568.9,54.2 574.0,52.4 579.0,50.7 584.1,50.1 589.2,50.2 594.3,51.5 599.4,51.0 604.4,50.5 609.5,49.7 614.6,49.3 619.7,49.5 624.8,48.3 629.8,48.1 634.9,50.6 640.0,52.4" fill="none" stroke="#0d6e6e" stroke-width="2"/><text x="6" y="14" font-size="11" fill="#355">108 m</text><text x="634" y="154" font-size="11" fill="#355" text-anchor="end">12.6 km</text></svg>
+<p><a class="btn" href="/assets/tidewell/gpx/chalk-headland.gpx" download>Download GPX track</a> <span class="small">127 points · recorded and smoothed</span></p>
+<h2>Waypoints</h2><ol class="stops"><li>Beach huts</li><li>Downland gate</li><li>Trig point</li><li>Cliff edge path</li><li>Promenade</li></ol><h2>Know before you go</h2><ul><li>Keep well back from the cliff edge; it falls without warning.</li><li>Exposed in westerlies: see seasons &amp; wind.</li></ul>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_ROUTES_CHALK_HEADLAND_HTML
+cat > "${WEBROOT}/routes/dune-gravel.html" <<'EOF_ROUTES_DUNE_GRAVEL_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Gravel tracks through the dune forest with one sandy push near the beach café.">
+<title>Dune Gravel Traverse | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html" class="on">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<p class="path"><a href="/routes.html">Routes</a> › Dune Gravel Traverse</p>
+<h1>Dune Gravel Traverse</h1><p class="intro">Gravel tracks through the dune forest with one sandy push near the beach café.</p>
+<dl class="facts"><div><dt>Type</dt><dd>Ride</dd></div><div><dt>Distance</dt><dd>46.5 km</dd></div><div><dt>Climb</dt><dd>55 m</dd></div>
+<div><dt>Highest</dt><dd>34 m</dd></div><div><dt>Surface</dt><dd>Gravel, sand tracks</dd></div><div><dt>Allow</dt><dd>2.8 h</dd></div></dl>
+<svg class="map" viewBox="0 0 640 380" role="img" aria-label="Sketch map of Dune Gravel Traverse"><rect width="640" height="380" fill="#e8f2f1"/><g stroke="#d3e4e2" stroke-width="1"><line x1="0" y1="0" x2="0" y2="380"/><line x1="64" y1="0" x2="64" y2="380"/><line x1="128" y1="0" x2="128" y2="380"/><line x1="192" y1="0" x2="192" y2="380"/><line x1="256" y1="0" x2="256" y2="380"/><line x1="320" y1="0" x2="320" y2="380"/><line x1="384" y1="0" x2="384" y2="380"/><line x1="448" y1="0" x2="448" y2="380"/><line x1="512" y1="0" x2="512" y2="380"/><line x1="576" y1="0" x2="576" y2="380"/><line x1="0" y1="0" x2="640" y2="0"/><line x1="0" y1="64" x2="640" y2="64"/><line x1="0" y1="128" x2="640" y2="128"/><line x1="0" y1="192" x2="640" y2="192"/><line x1="0" y1="256" x2="640" y2="256"/><line x1="0" y1="320" x2="640" y2="320"/></g><polyline points="30.0,350.0 30.6,348.3 30.9,346.6 31.4,344.9 32.0,343.3 32.6,341.7 33.0,340.0 33.4,338.3 33.9,336.6 34.4,334.9 34.8,333.2 35.2,331.5 35.4,329.8 35.6,328.1 35.9,326.4 36.2,324.6 36.7,323.0 37.4,321.4 37.9,319.7 38.7,318.1 39.5,316.6 40.3,315.0 40.9,313.4 41.4,311.7 42.0,310.1 42.5,308.4 42.9,306.7 43.3,305.0 43.6,303.3 43.8,301.5 44.0,299.8 43.9,298.1 44.0,296.3 44.0,294.6 43.9,292.8 43.9,291.1 43.9,289.3 44.0,287.6 44.0,285.9 44.0,284.1 43.8,282.4 43.7,280.6 43.7,278.9 43.6,277.1 43.5,275.4 43.1,273.7 42.9,272.0 42.5,270.3 42.2,268.5 41.9,266.8 41.7,265.1 41.6,263.3 41.7,261.6 41.6,259.9 41.5,258.1 41.5,256.4 41.7,254.6 41.8,252.9 42.0,251.2 42.1,249.4 42.0,247.7 42.1,245.9 42.3,244.2 42.4,242.5 42.4,240.7 42.3,239.0 42.3,237.2 42.4,235.5 42.6,233.7 42.9,232.0 43.3,230.3 43.8,228.6 44.3,227.0 44.7,225.3 45.1,223.6 45.4,221.9 45.7,220.2 46.1,218.4 46.4,216.7 46.9,215.1 47.4,213.4 47.7,211.7 48.2,210.0 48.9,208.4 49.7,206.8 50.5,205.3 51.4,203.8 52.4,202.4 53.5,201.0 54.5,199.6 55.4,198.0 56.2,196.5 56.9,194.9 57.7,193.4 58.5,191.8 59.2,190.2 60.0,188.7 60.9,187.2 62.0,185.8 63.1,184.4 64.0,182.9 65.1,181.6 66.1,180.2 67.2,178.8 68.4,177.5 69.6,176.3 70.9,175.1 72.1,173.8 73.2,172.5 74.6,171.3 75.9,170.2 77.1,168.9 78.3,167.7 79.6,166.5 80.9,165.3 82.1,164.1 83.4,162.9 84.7,161.7 85.9,160.5 87.2,159.3 88.4,158.1 89.6,156.7 90.8,155.5 92.1,154.3 93.4,153.1 94.7,152.0 96.0,150.9 97.4,149.8 98.9,148.8 100.4,148.0 101.9,147.1 103.4,146.2 104.8,145.1 106.1,143.9 107.3,142.7 108.4,141.3 109.5,140.0 110.6,138.6 111.7,137.2 112.6,135.8 113.8,134.4 114.9,133.1 116.2,131.9 117.4,130.7 118.8,129.6 120.2,128.5 121.4,127.3 122.6,126.0 123.8,124.7 124.9,123.4 126.1,122.1 127.2,120.7 128.3,119.4 129.6,118.2 130.9,117.0 132.2,115.9 133.6,114.9 135.0,113.7 136.2,112.4 137.4,111.2 138.6,109.9 139.7,108.6 140.7,107.1 141.6,105.7 142.7,104.3 143.6,102.8 144.4,101.2 145.3,99.7 146.2,98.3 147.2,96.8 148.1,95.3 149.1,93.9 150.3,92.6 151.5,91.3 152.6,90.0 153.6,88.6 154.7,87.2 156.0,86.0 157.3,84.8 158.6,83.6 160.0,82.6 161.3,81.5 162.7,80.4 164.1,79.3 165.5,78.4 167.1,77.5 168.6,76.7 170.3,76.1 171.8,75.3 173.3,74.4 174.8,73.5 176.3,72.5 177.8,71.6 179.3,70.7 180.8,69.9 182.5,69.3 184.0,68.6 185.6,67.7 187.0,66.7 188.5,65.8 190.2,65.2 191.8,64.5 193.4,63.8 195.0,63.0 196.6,62.4 198.3,61.9 199.9,61.3 201.6,60.8 203.2,60.1 204.9,59.7 206.5,59.1 208.1,58.3 209.7,57.6 211.3,56.9 213.0,56.4 214.7,56.0 216.5,55.8 218.2,55.6 219.9,55.3 221.7,55.1 223.4,55.0 225.2,54.9 226.9,55.0 228.7,55.0 230.4,54.9 232.2,55.0 233.9,55.0 235.7,54.8 237.4,54.6 239.1,54.5 240.9,54.2 242.6,53.8 244.3,53.5 246.0,53.1 247.7,52.7 249.4,52.4 251.2,52.2 252.9,52.0 254.7,51.9 256.4,51.8 258.2,51.7 259.9,51.9 261.7,52.1 263.4,52.4 265.1,52.9 266.8,53.2 268.5,53.5 270.2,53.7 272.0,54.1 273.7,54.4 275.4,54.7 277.2,54.8 278.9,54.9 280.6,55.3 282.4,55.5 284.1,55.8 285.8,56.3 287.4,56.8 289.1,57.2 290.8,57.8 292.4,58.5 294.1,59.0 295.7,59.6 297.3,60.4 298.9,61.1 300.5,61.8 302.1,62.6 303.6,63.3 305.2,64.0 306.8,64.9 308.2,65.9 309.6,66.9 310.9,68.1 312.1,69.4 313.3,70.7 314.4,72.0 315.6,73.2 316.9,74.4 318.3,75.5 319.5,76.8 320.8,77.9 322.2,79.1 323.5,80.2 324.8,81.4 326.2,82.4 327.6,83.4 329.1,84.3 330.7,85.0 332.3,85.8 334.0,86.4 335.6,86.9 337.3,87.4 339.0,87.9 340.6,88.6 342.2,89.2 343.9,89.8 345.5,90.4 347.2,90.9 348.9,91.3 350.6,91.9 352.2,92.5 353.8,93.1 355.5,93.8 357.0,94.6 358.5,95.4 360.0,96.4 361.4,97.5 362.6,98.7 364.0,99.8 365.2,101.0 366.4,102.4 367.5,103.7 368.7,105.0 370.0,106.1 371.3,107.3 372.5,108.5 373.9,109.6 375.3,110.7 376.5,112.0 377.8,113.1 379.2,114.2 380.5,115.3 381.9,116.4 383.3,117.4 384.9,118.3 386.4,119.2 387.8,120.1 389.2,121.2 390.4,122.4 391.8,123.5 393.3,124.4 394.8,125.4 396.2,126.4 397.7,127.3 399.1,128.4 400.5,129.4 401.8,130.5 403.2,131.6 404.5,132.7 406.0,133.7 407.4,134.7 408.9,135.6 410.5,136.4 411.9,137.4 413.3,138.5 414.8,139.4 416.3,140.2 417.9,141.0 419.4,141.9 420.8,143.0 422.3,143.8 423.8,144.7 425.4,145.5 426.9,146.3 428.5,147.1 430.1,147.7 431.7,148.4 433.4,148.9 435.1,149.5 436.7,150.2 438.2,151.0 439.8,151.7 441.5,152.3 443.0,153.0 444.7,153.6 446.3,154.3 447.9,154.9 449.6,155.5 451.3,156.0 453.0,156.4 454.6,156.9 456.2,157.6 457.8,158.4 459.5,158.9 461.2,159.4 462.8,160.0 464.5,160.5 466.1,161.1 467.8,161.6 469.5,162.1 471.2,162.5 472.9,162.9 474.5,163.5 476.2,164.0 477.9,164.4 479.6,165.0 481.2,165.7 482.7,166.5 484.3,167.3 485.9,168.0 487.5,168.7 489.0,169.7 490.5,170.5 492.0,171.3 493.6,172.0 495.3,172.5 497.0,173.1 498.6,173.7 500.2,174.3 501.8,175.0 503.4,175.9 504.8,176.9 506.2,178.0 507.5,179.1 509.0,180.0 510.4,181.0 512.0,181.9 513.5,182.6 515.1,183.5 516.6,184.3 518.2,185.1 519.7,185.9 521.3,186.5 523.0,187.1 524.6,187.9 526.2,188.5 527.8,189.2 529.5,189.7 531.1,190.3 532.8,190.8 534.5,191.3 536.1,191.9 537.8,192.5 539.5,192.9 541.1,193.5 542.8,193.9 544.5,194.2 546.3,194.3 548.0,194.2 549.8,194.1 551.5,193.8 553.2,193.3 554.8,192.8 556.5,192.2 558.2,191.7 559.8,191.1 561.5,190.6 563.2,190.1 564.8,189.5 566.5,189.0 568.1,188.4 569.8,187.8 571.4,187.3 573.1,186.7 574.8,186.3 576.5,185.9 578.1,185.3 579.7,184.6 581.4,183.9 583.0,183.4 584.6,182.8 586.2,182.0 587.9,181.5 589.6,181.0 591.3,180.7 593.0,180.3 594.7,180.0 596.4,179.6 598.1,179.1 599.8,178.7 601.5,178.5 603.2,178.1 604.9,177.6 606.6,177.2 608.3,176.8 610.0,176.3" fill="none" stroke="#c2462e" stroke-width="3" stroke-linejoin="round"/><circle cx="30.0" cy="350.0" r="6" fill="#0d6e6e"/><text x="40.0" y="342.0" font-size="12" fill="#123">Start</text></svg>
+<h2>Elevation</h2><svg class="profile" viewBox="0 0 640 160" role="img" aria-label="Elevation profile of Dune Gravel Traverse"><polygon points="0,160 0.0,152.7 1.4,152.4 2.8,152.0 4.1,151.5 5.5,151.1 6.9,150.8 8.3,150.6 9.6,149.8 11.0,149.2 12.4,148.6 13.8,148.0 15.1,147.6 16.5,147.3 17.9,146.8 19.3,146.5 20.6,146.2 22.0,146.2 23.4,146.0 24.8,145.8 26.2,145.6 27.5,145.2 28.9,145.0 30.3,144.8 31.7,144.4 33.0,143.9 34.4,143.1 35.8,142.3 37.2,141.5 38.5,140.6 39.9,139.6 41.3,138.6 42.7,137.5 44.0,136.4 45.4,135.3 46.8,134.3 48.2,133.3 49.5,132.3 50.9,131.3 52.3,130.5 53.7,129.8 55.1,129.0 56.4,128.4 57.8,127.8 59.2,126.9 60.6,126.0 61.9,125.3 63.3,124.8 64.7,124.2 66.1,123.6 67.4,123.2 68.8,122.7 70.2,122.2 71.6,121.6 72.9,121.0 74.3,120.4 75.7,119.9 77.1,119.5 78.5,119.1 79.8,118.7 81.2,118.1 82.6,117.5 84.0,116.9 85.3,116.4 86.7,116.0 88.1,115.5 89.5,115.0 90.8,114.3 92.2,113.8 93.6,113.1 95.0,112.4 96.3,112.1 97.7,111.4 99.1,110.7 100.5,110.0 101.8,109.3 103.2,108.5 104.6,107.7 106.0,107.0 107.4,106.4 108.7,106.1 110.1,105.5 111.5,105.0 112.9,104.5 114.2,103.8 115.6,103.2 117.0,102.7 118.4,102.1 119.7,101.5 121.1,100.9 122.5,100.1 123.9,99.2 125.2,98.3 126.6,97.4 128.0,96.5 129.4,95.6 130.8,94.5 132.1,93.7 133.5,93.0 134.9,92.4 136.3,91.9 137.6,91.2 139.0,90.4 140.4,89.6 141.8,89.0 143.1,88.3 144.5,87.4 145.9,86.6 147.3,85.8 148.6,85.0 150.0,84.0 151.4,83.0 152.8,81.8 154.2,80.6 155.5,79.4 156.9,78.3 158.3,77.3 159.7,76.2 161.0,74.8 162.4,73.7 163.8,72.4 165.2,71.3 166.5,70.3 167.9,69.1 169.3,68.1 170.7,67.1 172.0,66.0 173.4,65.2 174.8,64.3 176.2,63.4 177.5,62.5 178.9,61.8 180.3,61.2 181.7,60.8 183.1,60.4 184.4,60.0 185.8,59.7 187.2,59.4 188.6,59.1 189.9,58.9 191.3,58.4 192.7,57.9 194.1,57.5 195.4,57.2 196.8,56.8 198.2,56.3 199.6,55.7 200.9,55.3 202.3,54.6 203.7,54.0 205.1,53.6 206.5,53.4 207.8,53.1 209.2,53.0 210.6,53.0 212.0,53.0 213.3,52.9 214.7,53.0 216.1,52.9 217.5,52.8 218.8,52.5 220.2,52.4 221.6,52.3 223.0,52.0 224.3,51.8 225.7,51.5 227.1,51.1 228.5,50.6 229.8,50.1 231.2,49.6 232.6,48.8 234.0,48.3 235.4,47.8 236.7,47.5 238.1,47.4 239.5,47.4 240.9,47.4 242.2,47.3 243.6,47.3 245.0,47.4 246.4,47.6 247.7,48.0 249.1,48.3 250.5,48.8 251.9,49.3 253.2,50.0 254.6,50.6 256.0,51.2 257.4,51.7 258.8,52.1 260.1,52.6 261.5,53.1 262.9,53.5 264.3,54.1 265.6,54.5 267.0,55.1 268.4,55.7 269.8,56.2 271.1,56.6 272.5,57.0 273.9,57.2 275.3,57.7 276.6,58.4 278.0,59.2 279.4,60.1 280.8,61.1 282.2,62.1 283.5,63.2 284.9,64.4 286.3,65.5 287.7,66.8 289.0,68.0 290.4,69.3 291.8,70.5 293.2,71.6 294.5,72.5 295.9,73.1 297.3,73.9 298.7,74.6 300.0,75.5 301.4,76.3 302.8,77.1 304.2,78.0 305.5,78.7 306.9,79.7 308.3,80.4 309.7,81.2 311.1,82.0 312.4,82.7 313.8,83.8 315.2,84.9 316.6,86.1 317.9,87.2 319.3,88.2 320.7,89.3 322.1,90.2 323.4,91.3 324.8,92.3 326.2,93.4 327.6,94.3 328.9,95.1 330.3,95.9 331.7,96.4 333.1,96.7 334.5,96.6 335.8,96.7 337.2,96.8 338.6,96.7 340.0,96.6 341.3,96.3 342.7,95.9 344.1,95.6 345.5,95.5 346.8,95.6 348.2,96.1 349.6,96.5 351.0,97.2 352.3,98.1 353.7,98.9 355.1,99.8 356.5,100.7 357.8,101.7 359.2,102.8 360.6,104.1 362.0,105.5 363.4,106.9 364.7,108.2 366.1,109.3 367.5,110.5 368.9,111.7 370.2,113.0 371.6,114.2 373.0,115.6 374.4,117.0 375.7,118.1 377.1,119.2 378.5,120.2 379.9,121.0 381.2,121.7 382.6,122.4 384.0,123.2 385.4,123.9 386.8,124.4 388.1,124.8 389.5,125.1 390.9,125.0 392.3,125.0 393.6,124.9 395.0,124.8 396.4,124.8 397.8,124.7 399.1,124.7 400.5,124.5 401.9,124.3 403.3,124.0 404.6,123.6 406.0,123.1 407.4,122.8 408.8,122.8 410.2,122.8 411.5,122.8 412.9,123.1 414.3,123.4 415.7,123.5 417.0,123.7 418.4,124.1 419.8,124.3 421.2,124.7 422.5,125.3 423.9,126.1 425.3,126.7 426.7,127.1 428.0,127.3 429.4,127.7 430.8,127.9 432.2,128.0 433.5,128.1 434.9,128.0 436.3,127.6 437.7,127.4 439.1,127.1 440.4,126.7 441.8,126.1 443.2,125.4 444.6,124.8 445.9,124.4 447.3,123.7 448.7,122.9 450.1,122.2 451.4,121.4 452.8,121.0 454.2,120.7 455.6,120.2 456.9,119.7 458.3,119.1 459.7,118.6 461.1,118.3 462.5,118.0 463.8,117.6 465.2,117.4 466.6,117.5 468.0,117.3 469.3,117.1 470.7,116.8 472.1,116.4 473.5,116.1 474.8,115.9 476.2,115.7 477.6,115.3 479.0,114.7 480.3,114.3 481.7,113.6 483.1,112.8 484.5,112.0 485.8,111.5 487.2,111.1 488.6,110.8 490.0,110.5 491.4,110.2 492.7,110.1 494.1,109.8 495.5,109.8 496.9,109.9 498.2,110.0 499.6,110.2 501.0,110.5 502.4,110.7 503.7,110.8 505.1,110.9 506.5,111.0 507.9,110.9 509.2,110.9 510.6,110.8 512.0,110.7 513.4,110.5 514.8,110.1 516.1,109.5 517.5,109.0 518.9,108.2 520.3,107.4 521.6,106.4 523.0,105.3 524.4,104.3 525.8,103.2 527.1,102.0 528.5,101.0 529.9,100.0 531.3,98.9 532.6,97.7 534.0,96.7 535.4,95.7 536.8,94.9 538.2,94.0 539.5,93.3 540.9,92.5 542.3,91.6 543.7,90.7 545.0,89.7 546.4,88.4 547.8,86.9 549.2,85.7 550.5,84.5 551.9,83.4 553.3,82.2 554.7,81.0 556.0,79.7 557.4,78.4 558.8,77.0 560.2,75.7 561.5,74.2 562.9,72.8 564.3,71.6 565.7,70.6 567.1,69.4 568.4,68.2 569.8,66.8 571.2,65.7 572.6,64.5 573.9,63.6 575.3,62.7 576.7,62.0 578.1,61.3 579.4,60.9 580.8,60.4 582.2,59.8 583.6,59.1 584.9,58.3 586.3,57.6 587.7,57.2 589.1,56.6 590.5,56.0 591.8,55.4 593.2,54.5 594.6,54.0 596.0,53.3 597.3,52.7 598.7,52.2 600.1,51.7 601.5,51.1 602.8,50.8 604.2,50.6 605.6,50.2 607.0,49.8 608.3,49.3 609.7,48.5 611.1,47.8 612.5,46.8 613.8,45.8 615.2,44.8 616.6,43.8 618.0,43.2 619.4,42.6 620.7,42.2 622.1,41.5 623.5,40.9 624.9,40.4 626.2,39.9 627.6,39.6 629.0,39.3 630.4,39.0 631.7,39.0 633.1,39.1 634.5,39.1 635.9,38.9 637.2,38.8 638.6,38.4 640.0,38.2 640,160" fill="#cfe6e3"/><polyline points="0.0,152.7 1.4,152.4 2.8,152.0 4.1,151.5 5.5,151.1 6.9,150.8 8.3,150.6 9.6,149.8 11.0,149.2 12.4,148.6 13.8,148.0 15.1,147.6 16.5,147.3 17.9,146.8 19.3,146.5 20.6,146.2 22.0,146.2 23.4,146.0 24.8,145.8 26.2,145.6 27.5,145.2 28.9,145.0 30.3,144.8 31.7,144.4 33.0,143.9 34.4,143.1 35.8,142.3 37.2,141.5 38.5,140.6 39.9,139.6 41.3,138.6 42.7,137.5 44.0,136.4 45.4,135.3 46.8,134.3 48.2,133.3 49.5,132.3 50.9,131.3 52.3,130.5 53.7,129.8 55.1,129.0 56.4,128.4 57.8,127.8 59.2,126.9 60.6,126.0 61.9,125.3 63.3,124.8 64.7,124.2 66.1,123.6 67.4,123.2 68.8,122.7 70.2,122.2 71.6,121.6 72.9,121.0 74.3,120.4 75.7,119.9 77.1,119.5 78.5,119.1 79.8,118.7 81.2,118.1 82.6,117.5 84.0,116.9 85.3,116.4 86.7,116.0 88.1,115.5 89.5,115.0 90.8,114.3 92.2,113.8 93.6,113.1 95.0,112.4 96.3,112.1 97.7,111.4 99.1,110.7 100.5,110.0 101.8,109.3 103.2,108.5 104.6,107.7 106.0,107.0 107.4,106.4 108.7,106.1 110.1,105.5 111.5,105.0 112.9,104.5 114.2,103.8 115.6,103.2 117.0,102.7 118.4,102.1 119.7,101.5 121.1,100.9 122.5,100.1 123.9,99.2 125.2,98.3 126.6,97.4 128.0,96.5 129.4,95.6 130.8,94.5 132.1,93.7 133.5,93.0 134.9,92.4 136.3,91.9 137.6,91.2 139.0,90.4 140.4,89.6 141.8,89.0 143.1,88.3 144.5,87.4 145.9,86.6 147.3,85.8 148.6,85.0 150.0,84.0 151.4,83.0 152.8,81.8 154.2,80.6 155.5,79.4 156.9,78.3 158.3,77.3 159.7,76.2 161.0,74.8 162.4,73.7 163.8,72.4 165.2,71.3 166.5,70.3 167.9,69.1 169.3,68.1 170.7,67.1 172.0,66.0 173.4,65.2 174.8,64.3 176.2,63.4 177.5,62.5 178.9,61.8 180.3,61.2 181.7,60.8 183.1,60.4 184.4,60.0 185.8,59.7 187.2,59.4 188.6,59.1 189.9,58.9 191.3,58.4 192.7,57.9 194.1,57.5 195.4,57.2 196.8,56.8 198.2,56.3 199.6,55.7 200.9,55.3 202.3,54.6 203.7,54.0 205.1,53.6 206.5,53.4 207.8,53.1 209.2,53.0 210.6,53.0 212.0,53.0 213.3,52.9 214.7,53.0 216.1,52.9 217.5,52.8 218.8,52.5 220.2,52.4 221.6,52.3 223.0,52.0 224.3,51.8 225.7,51.5 227.1,51.1 228.5,50.6 229.8,50.1 231.2,49.6 232.6,48.8 234.0,48.3 235.4,47.8 236.7,47.5 238.1,47.4 239.5,47.4 240.9,47.4 242.2,47.3 243.6,47.3 245.0,47.4 246.4,47.6 247.7,48.0 249.1,48.3 250.5,48.8 251.9,49.3 253.2,50.0 254.6,50.6 256.0,51.2 257.4,51.7 258.8,52.1 260.1,52.6 261.5,53.1 262.9,53.5 264.3,54.1 265.6,54.5 267.0,55.1 268.4,55.7 269.8,56.2 271.1,56.6 272.5,57.0 273.9,57.2 275.3,57.7 276.6,58.4 278.0,59.2 279.4,60.1 280.8,61.1 282.2,62.1 283.5,63.2 284.9,64.4 286.3,65.5 287.7,66.8 289.0,68.0 290.4,69.3 291.8,70.5 293.2,71.6 294.5,72.5 295.9,73.1 297.3,73.9 298.7,74.6 300.0,75.5 301.4,76.3 302.8,77.1 304.2,78.0 305.5,78.7 306.9,79.7 308.3,80.4 309.7,81.2 311.1,82.0 312.4,82.7 313.8,83.8 315.2,84.9 316.6,86.1 317.9,87.2 319.3,88.2 320.7,89.3 322.1,90.2 323.4,91.3 324.8,92.3 326.2,93.4 327.6,94.3 328.9,95.1 330.3,95.9 331.7,96.4 333.1,96.7 334.5,96.6 335.8,96.7 337.2,96.8 338.6,96.7 340.0,96.6 341.3,96.3 342.7,95.9 344.1,95.6 345.5,95.5 346.8,95.6 348.2,96.1 349.6,96.5 351.0,97.2 352.3,98.1 353.7,98.9 355.1,99.8 356.5,100.7 357.8,101.7 359.2,102.8 360.6,104.1 362.0,105.5 363.4,106.9 364.7,108.2 366.1,109.3 367.5,110.5 368.9,111.7 370.2,113.0 371.6,114.2 373.0,115.6 374.4,117.0 375.7,118.1 377.1,119.2 378.5,120.2 379.9,121.0 381.2,121.7 382.6,122.4 384.0,123.2 385.4,123.9 386.8,124.4 388.1,124.8 389.5,125.1 390.9,125.0 392.3,125.0 393.6,124.9 395.0,124.8 396.4,124.8 397.8,124.7 399.1,124.7 400.5,124.5 401.9,124.3 403.3,124.0 404.6,123.6 406.0,123.1 407.4,122.8 408.8,122.8 410.2,122.8 411.5,122.8 412.9,123.1 414.3,123.4 415.7,123.5 417.0,123.7 418.4,124.1 419.8,124.3 421.2,124.7 422.5,125.3 423.9,126.1 425.3,126.7 426.7,127.1 428.0,127.3 429.4,127.7 430.8,127.9 432.2,128.0 433.5,128.1 434.9,128.0 436.3,127.6 437.7,127.4 439.1,127.1 440.4,126.7 441.8,126.1 443.2,125.4 444.6,124.8 445.9,124.4 447.3,123.7 448.7,122.9 450.1,122.2 451.4,121.4 452.8,121.0 454.2,120.7 455.6,120.2 456.9,119.7 458.3,119.1 459.7,118.6 461.1,118.3 462.5,118.0 463.8,117.6 465.2,117.4 466.6,117.5 468.0,117.3 469.3,117.1 470.7,116.8 472.1,116.4 473.5,116.1 474.8,115.9 476.2,115.7 477.6,115.3 479.0,114.7 480.3,114.3 481.7,113.6 483.1,112.8 484.5,112.0 485.8,111.5 487.2,111.1 488.6,110.8 490.0,110.5 491.4,110.2 492.7,110.1 494.1,109.8 495.5,109.8 496.9,109.9 498.2,110.0 499.6,110.2 501.0,110.5 502.4,110.7 503.7,110.8 505.1,110.9 506.5,111.0 507.9,110.9 509.2,110.9 510.6,110.8 512.0,110.7 513.4,110.5 514.8,110.1 516.1,109.5 517.5,109.0 518.9,108.2 520.3,107.4 521.6,106.4 523.0,105.3 524.4,104.3 525.8,103.2 527.1,102.0 528.5,101.0 529.9,100.0 531.3,98.9 532.6,97.7 534.0,96.7 535.4,95.7 536.8,94.9 538.2,94.0 539.5,93.3 540.9,92.5 542.3,91.6 543.7,90.7 545.0,89.7 546.4,88.4 547.8,86.9 549.2,85.7 550.5,84.5 551.9,83.4 553.3,82.2 554.7,81.0 556.0,79.7 557.4,78.4 558.8,77.0 560.2,75.7 561.5,74.2 562.9,72.8 564.3,71.6 565.7,70.6 567.1,69.4 568.4,68.2 569.8,66.8 571.2,65.7 572.6,64.5 573.9,63.6 575.3,62.7 576.7,62.0 578.1,61.3 579.4,60.9 580.8,60.4 582.2,59.8 583.6,59.1 584.9,58.3 586.3,57.6 587.7,57.2 589.1,56.6 590.5,56.0 591.8,55.4 593.2,54.5 594.6,54.0 596.0,53.3 597.3,52.7 598.7,52.2 600.1,51.7 601.5,51.1 602.8,50.8 604.2,50.6 605.6,50.2 607.0,49.8 608.3,49.3 609.7,48.5 611.1,47.8 612.5,46.8 613.8,45.8 615.2,44.8 616.6,43.8 618.0,43.2 619.4,42.6 620.7,42.2 622.1,41.5 623.5,40.9 624.9,40.4 626.2,39.9 627.6,39.6 629.0,39.3 630.4,39.0 631.7,39.0 633.1,39.1 634.5,39.1 635.9,38.9 637.2,38.8 638.6,38.4 640.0,38.2" fill="none" stroke="#0d6e6e" stroke-width="2"/><text x="6" y="14" font-size="11" fill="#355">38 m</text><text x="634" y="154" font-size="11" fill="#355" text-anchor="end">46.5 km</text></svg>
+<p><a class="btn" href="/assets/tidewell/gpx/dune-gravel.gpx" download>Download GPX track</a> <span class="small">466 points · recorded and smoothed</span></p>
+<h2>Waypoints</h2><ol class="stops"><li>Forest car park</li><li>Dune lake</li><li>Beach café</li><li>Bunker trail</li><li>Pine junction</li></ol><h2>Know before you go</h2><ul><li>The sandy push is 400 m; 40 mm tyres make it rideable when damp.</li><li>Forest roads close for fire risk in dry summers.</li></ul>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_ROUTES_DUNE_GRAVEL_HTML
+cat > "${WEBROOT}/routes/estuary-ride.html" <<'EOF_ROUTES_ESTUARY_RIDE_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A gentle ride around the estuary on quiet lanes and an old railway line, with two ferry options to shorten it.">
+<title>Estuary Ride | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html" class="on">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<p class="path"><a href="/routes.html">Routes</a> › Estuary Ride</p>
+<h1>Estuary Ride</h1><p class="intro">A gentle ride around the estuary on quiet lanes and an old railway line, with two ferry options to shorten it.</p>
+<dl class="facts"><div><dt>Type</dt><dd>Ride</dd></div><div><dt>Distance</dt><dd>38 km</dd></div><div><dt>Climb</dt><dd>80 m</dd></div>
+<div><dt>Highest</dt><dd>44 m</dd></div><div><dt>Surface</dt><dd>Tarmac, compacted gravel</dd></div><div><dt>Allow</dt><dd>2.3 h</dd></div></dl>
+<svg class="map" viewBox="0 0 640 380" role="img" aria-label="Sketch map of Estuary Ride"><rect width="640" height="380" fill="#e8f2f1"/><g stroke="#d3e4e2" stroke-width="1"><line x1="0" y1="0" x2="0" y2="380"/><line x1="64" y1="0" x2="64" y2="380"/><line x1="128" y1="0" x2="128" y2="380"/><line x1="192" y1="0" x2="192" y2="380"/><line x1="256" y1="0" x2="256" y2="380"/><line x1="320" y1="0" x2="320" y2="380"/><line x1="384" y1="0" x2="384" y2="380"/><line x1="448" y1="0" x2="448" y2="380"/><line x1="512" y1="0" x2="512" y2="380"/><line x1="576" y1="0" x2="576" y2="380"/><line x1="0" y1="0" x2="640" y2="0"/><line x1="0" y1="64" x2="640" y2="64"/><line x1="0" y1="128" x2="640" y2="128"/><line x1="0" y1="192" x2="640" y2="192"/><line x1="0" y1="256" x2="640" y2="256"/><line x1="0" y1="320" x2="640" y2="320"/></g><polyline points="610.0,162.0 608.2,162.3 606.4,162.8 604.6,163.2 602.7,163.5 600.9,163.7 599.0,164.0 597.2,164.4 595.4,164.6 593.6,165.0 591.7,165.3 589.9,165.6 588.1,165.9 586.3,166.4 584.5,166.9 582.7,167.4 580.9,167.8 579.1,168.3 577.3,168.8 575.5,169.5 573.8,170.1 572.1,170.8 570.3,171.3 568.6,172.0 566.9,172.9 565.4,173.9 564.0,175.1 562.6,176.4 561.3,177.7 559.9,179.0 558.6,180.3 557.4,181.7 556.3,183.2 555.0,184.5 553.9,186.0 552.7,187.5 551.5,188.8 550.3,190.3 549.1,191.6 547.9,193.1 546.9,194.7 545.9,196.2 544.9,197.8 544.0,199.4 543.0,201.0 541.9,202.5 540.9,204.0 540.0,205.7 539.3,207.4 538.6,209.1 537.9,210.8 537.2,212.6 536.7,214.3 536.1,216.1 535.3,217.8 534.5,219.4 533.7,221.1 532.8,222.8 532.1,224.5 531.3,226.1 530.3,227.7 529.4,229.3 528.6,231.0 527.8,232.7 527.1,234.4 526.3,236.1 525.5,237.7 524.6,239.4 524.0,241.1 523.5,242.9 523.1,244.7 522.9,246.6 522.6,248.4 522.1,250.2 521.6,252.0 521.1,253.8 520.6,255.6 520.0,257.3 519.3,259.1 518.6,260.8 517.7,262.4 516.7,263.9 515.5,265.4 514.5,267.0 513.6,268.6 512.7,270.2 512.0,271.9 511.2,273.6 510.4,275.3 509.4,276.8 508.3,278.4 507.5,280.0 506.7,281.7 505.8,283.3 504.7,284.8 503.7,286.3 502.4,287.7 501.4,289.3 500.2,290.7 498.8,292.0 497.4,293.1 495.9,294.2 494.3,295.2 492.7,296.2 491.1,297.1 489.5,298.0 488.0,299.0 486.5,300.1 485.0,301.2 483.5,302.4 482.2,303.7 480.9,305.0 479.5,306.2 478.3,307.6 477.0,308.9 475.6,310.2 474.3,311.5 472.9,312.8 471.7,314.1 470.4,315.5 469.0,316.8 467.6,318.0 466.2,319.2 464.8,320.4 463.4,321.7 461.9,322.8 460.4,323.7 458.8,324.8 457.3,325.8 455.7,326.7 454.0,327.5 452.3,328.2 450.5,328.8 448.9,329.6 447.1,330.3 445.4,330.9 443.6,331.6 441.9,332.3 440.2,333.0 438.4,333.5 436.6,334.1 434.9,334.7 433.2,335.5 431.5,336.2 429.7,336.7 427.9,337.2 426.2,338.0 424.5,338.7 422.8,339.4 421.0,339.9 419.3,340.5 417.6,341.2 415.8,341.9 414.1,342.5 412.3,342.9 410.4,343.3 408.6,343.5 406.7,343.7 404.9,343.7 403.0,343.7 401.2,343.8 399.3,343.8 397.5,343.8 395.6,344.0 393.8,344.1 391.9,344.2 390.1,344.4 388.3,344.8 386.5,345.3 384.7,346.0 383.0,346.5 381.2,346.9 379.4,347.4 377.6,348.0 375.8,348.4 373.9,348.6 372.1,348.6 370.2,348.4 368.4,348.1 366.6,347.9 364.7,347.9 362.8,348.0 361.0,348.1 359.1,348.3 357.3,348.7 355.5,348.9 353.6,349.2 351.8,349.5 350.0,349.6 348.1,349.5 346.3,349.7 344.4,349.9 342.6,349.9 340.7,350.0 338.8,349.9 337.0,349.8 335.2,349.4 333.4,348.9 331.7,348.2 329.9,347.6 328.1,347.2 326.3,346.9 324.4,346.7 322.6,346.5 320.7,346.5 318.9,346.7 317.0,346.8 315.2,346.8 313.3,346.8 311.5,346.9 309.6,347.1 307.8,347.3 305.9,347.4 304.1,347.2 302.2,346.9 300.4,346.6 298.6,346.2 296.8,345.6 295.0,345.1 293.3,344.5 291.5,343.9 289.8,343.2 288.2,342.4 286.6,341.4 285.0,340.5 283.5,339.4 282.0,338.2 280.5,337.2 279.1,336.0 277.6,334.8 276.0,333.8 274.4,333.0 272.9,331.9 271.3,330.9 269.8,329.9 268.3,328.7 266.8,327.6 265.3,326.6 263.6,325.8 261.8,325.2 260.1,324.6 258.3,324.2 256.4,324.1 254.5,324.1 252.7,323.9 250.8,323.9 249.0,323.6 247.2,323.2 245.5,322.5 243.8,321.8 242.1,320.9 240.4,320.2 238.7,319.6 236.9,319.1 235.1,318.5 233.3,317.9 231.6,317.2 229.9,316.4 228.2,315.7 226.5,315.0 224.7,314.5 222.9,314.2 221.1,313.8 219.3,313.3 217.5,312.8 215.7,312.5 213.8,312.3 212.0,312.1 210.2,311.8 208.4,311.3 206.6,310.8 204.8,310.2 203.2,309.4 201.6,308.4 200.1,307.2 198.7,306.1 197.4,304.7 196.0,303.5 194.5,302.4 193.0,301.3 191.4,300.4 189.7,299.5 188.2,298.5 186.6,297.6 185.0,296.6 183.4,295.7 181.9,294.6 180.3,293.6 178.8,292.6 177.1,291.8 175.5,290.8 173.9,289.8 172.2,289.1 170.6,288.2 168.8,287.5 167.1,286.8 165.4,286.3 163.6,285.7 161.8,285.1 160.0,284.8 158.2,284.4 156.3,284.1 154.5,283.8 152.7,283.5 150.9,283.0 149.1,282.6 147.2,282.3 145.4,282.0 143.6,281.8 141.7,281.5 139.9,281.4 138.0,281.5 136.2,281.6 134.3,281.6 132.4,281.5 130.6,281.4 128.7,281.4 126.9,281.2 125.0,281.0 123.2,280.6 121.4,280.4 119.5,280.3 117.7,280.3 115.8,280.4 114.0,280.5 112.1,280.7 110.3,280.9 108.4,281.1 106.6,281.5 104.8,281.8 102.9,282.1 101.1,282.5 99.3,283.0 97.5,283.3 95.7,283.7 93.9,284.2 92.1,284.5 90.3,284.9 88.4,285.3 86.7,285.9 85.0,286.7 83.3,287.4 81.5,287.9 79.7,288.2 77.9,288.8 76.1,289.2 74.4,289.9 72.7,290.6 70.9,291.3 69.2,292.1 67.7,293.0 66.2,294.2 64.9,295.5 63.6,296.8 62.4,298.2 61.3,299.7 60.1,301.2 59.0,302.7 57.8,304.1 56.6,305.4 55.3,306.8 54.0,308.1 52.6,309.4 51.3,310.6 50.0,312.0 48.7,313.3 47.4,314.7 46.2,316.1 45.0,317.5 43.8,318.9 42.4,320.1 41.2,321.5 39.8,322.7 38.4,323.9 37.1,325.3 35.6,326.4 34.3,327.7 33.0,329.1 31.9,330.5 30.9,332.1 30.0,333.7" fill="none" stroke="#c2462e" stroke-width="3" stroke-linejoin="round"/><circle cx="610.0" cy="162.0" r="6" fill="#0d6e6e"/><text x="620.0" y="154.0" font-size="12" fill="#123">Start</text></svg>
+<h2>Elevation</h2><svg class="profile" viewBox="0 0 640 160" role="img" aria-label="Elevation profile of Estuary Ride"><polygon points="0,160 0.0,148.4 1.7,148.6 3.4,148.6 5.1,148.5 6.7,148.7 8.4,149.0 10.1,149.5 11.8,149.9 13.5,149.7 15.2,149.6 16.8,149.3 18.5,148.8 20.2,148.2 21.9,147.6 23.6,147.0 25.3,146.6 26.9,146.2 28.6,145.4 30.3,144.5 32.0,143.1 33.7,142.1 35.4,141.3 37.1,140.5 38.7,139.8 40.4,139.1 42.1,138.1 43.8,137.2 45.5,136.3 47.2,135.1 48.8,134.1 50.5,133.1 52.2,131.9 53.9,130.7 55.6,129.5 57.3,128.2 58.9,127.1 60.6,126.3 62.3,125.1 64.0,124.1 65.7,123.4 67.4,122.7 69.1,122.3 70.7,121.3 72.4,120.7 74.1,119.8 75.8,119.0 77.5,118.0 79.2,116.8 80.8,115.4 82.5,113.8 84.2,112.2 85.9,110.2 87.6,107.9 89.3,105.5 90.9,102.9 92.6,100.7 94.3,98.5 96.0,96.7 97.7,95.2 99.4,93.8 101.1,92.8 102.7,91.8 104.4,91.0 106.1,90.3 107.8,89.6 109.5,89.2 111.2,88.6 112.8,88.0 114.5,87.5 116.2,86.9 117.9,85.9 119.6,85.1 121.3,84.0 122.9,82.9 124.6,81.9 126.3,80.5 128.0,78.9 129.7,77.3 131.4,76.1 133.1,74.6 134.7,73.4 136.4,71.8 138.1,70.3 139.8,69.2 141.5,67.8 143.2,66.3 144.8,64.3 146.5,62.0 148.2,60.0 149.9,58.4 151.6,57.3 153.3,55.8 154.9,54.1 156.6,52.5 158.3,50.9 160.0,49.4 161.7,47.8 163.4,46.4 165.1,45.0 166.7,44.1 168.4,43.3 170.1,42.4 171.8,41.8 173.5,41.1 175.2,40.4 176.8,40.2 178.5,40.0 180.2,39.6 181.9,39.0 183.6,38.4 185.3,37.7 186.9,37.2 188.6,36.6 190.3,36.3 192.0,36.0 193.7,35.6 195.4,34.9 197.1,34.6 198.7,34.3 200.4,34.3 202.1,34.3 203.8,34.5 205.5,34.7 207.2,35.1 208.8,35.9 210.5,37.0 212.2,38.3 213.9,39.6 215.6,40.9 217.3,42.4 218.9,43.9 220.6,45.0 222.3,46.1 224.0,46.9 225.7,48.0 227.4,48.9 229.1,50.0 230.7,51.1 232.4,52.2 234.1,52.9 235.8,53.6 237.5,54.0 239.2,54.6 240.8,55.0 242.5,55.7 244.2,56.2 245.9,57.1 247.6,58.0 249.3,59.1 250.9,60.3 252.6,61.6 254.3,62.8 256.0,64.5 257.7,66.3 259.4,68.6 261.1,70.3 262.7,72.1 264.4,74.0 266.1,75.7 267.8,77.3 269.5,78.7 271.2,80.5 272.8,82.2 274.5,83.6 276.2,84.7 277.9,85.5 279.6,86.1 281.3,86.5 282.9,87.1 284.6,88.0 286.3,88.9 288.0,90.1 289.7,91.5 291.4,93.0 293.1,94.0 294.7,95.0 296.4,96.2 298.1,97.9 299.8,99.8 301.5,101.9 303.2,103.7 304.8,105.6 306.5,107.9 308.2,109.8 309.9,111.5 311.6,113.1 313.3,114.6 314.9,116.6 316.6,118.6 318.3,120.2 320.0,121.4 321.7,122.3 323.4,123.5 325.1,124.8 326.7,125.6 328.4,126.3 330.1,127.3 331.8,128.3 333.5,129.4 335.2,130.2 336.8,130.7 338.5,131.3 340.2,132.0 341.9,132.8 343.6,133.7 345.3,134.2 346.9,134.8 348.6,135.4 350.3,135.8 352.0,136.2 353.7,136.8 355.4,137.3 357.1,138.4 358.7,139.6 360.4,140.6 362.1,141.1 363.8,142.0 365.5,143.1 367.2,144.1 368.8,145.1 370.5,146.4 372.2,148.0 373.9,149.3 375.6,150.5 377.3,151.4 378.9,152.1 380.6,152.6 382.3,153.2 384.0,153.9 385.7,154.3 387.4,154.1 389.1,154.2 390.7,154.1 392.4,154.0 394.1,153.7 395.8,153.5 397.5,153.3 399.2,153.2 400.8,152.8 402.5,152.6 404.2,152.2 405.9,151.8 407.6,151.6 409.3,151.4 410.9,151.3 412.6,151.4 414.3,151.1 416.0,151.0 417.7,150.9 419.4,150.5 421.1,150.2 422.7,150.4 424.4,150.0 426.1,149.5 427.8,149.3 429.5,149.3 431.2,149.1 432.8,148.7 434.5,148.4 436.2,148.2 437.9,147.6 439.6,147.0 441.3,146.8 442.9,146.4 444.6,145.6 446.3,144.8 448.0,144.2 449.7,143.5 451.4,142.2 453.1,141.4 454.7,140.8 456.4,139.8 458.1,138.5 459.8,137.2 461.5,136.1 463.2,134.8 464.8,133.8 466.5,132.9 468.2,132.5 469.9,131.9 471.6,131.3 473.3,131.1 474.9,130.5 476.6,129.7 478.3,129.3 480.0,128.9 481.7,128.8 483.4,128.4 485.1,128.2 486.7,127.6 488.4,126.7 490.1,125.7 491.8,124.7 493.5,123.4 495.2,122.2 496.8,121.3 498.5,120.8 500.2,119.9 501.9,118.8 503.6,117.4 505.3,115.9 506.9,114.0 508.6,112.1 510.3,110.0 512.0,107.7 513.7,105.6 515.4,103.4 517.1,101.1 518.7,98.9 520.4,96.7 522.1,94.7 523.8,93.4 525.5,92.2 527.2,90.9 528.8,89.5 530.5,88.6 532.2,87.7 533.9,86.9 535.6,86.1 537.3,85.1 538.9,83.8 540.6,82.4 542.3,81.0 544.0,79.6 545.7,78.1 547.4,76.6 549.1,75.2 550.7,74.0 552.4,72.8 554.1,71.7 555.8,71.0 557.5,70.3 559.2,70.2 560.8,70.3 562.5,69.9 564.2,69.3 565.9,68.6 567.6,68.0 569.3,67.4 570.9,66.9 572.6,66.3 574.3,65.3 576.0,64.2 577.7,63.0 579.4,61.9 581.1,60.7 582.7,59.3 584.4,58.3 586.1,57.4 587.8,56.3 589.5,54.9 591.2,53.4 592.8,52.0 594.5,51.2 596.2,50.5 597.9,50.2 599.6,49.5 601.3,48.7 602.9,47.5 604.6,46.7 606.3,45.5 608.0,44.5 609.7,43.9 611.4,43.9 613.1,43.9 614.7,43.5 616.4,43.1 618.1,43.0 619.8,43.0 621.5,43.3 623.2,44.1 624.8,44.6 626.5,45.5 628.2,46.5 629.9,47.0 631.6,47.4 633.3,47.5 634.9,47.8 636.6,48.5 638.3,49.2 640.0,49.8 640,160" fill="#cfe6e3"/><polyline points="0.0,148.4 1.7,148.6 3.4,148.6 5.1,148.5 6.7,148.7 8.4,149.0 10.1,149.5 11.8,149.9 13.5,149.7 15.2,149.6 16.8,149.3 18.5,148.8 20.2,148.2 21.9,147.6 23.6,147.0 25.3,146.6 26.9,146.2 28.6,145.4 30.3,144.5 32.0,143.1 33.7,142.1 35.4,141.3 37.1,140.5 38.7,139.8 40.4,139.1 42.1,138.1 43.8,137.2 45.5,136.3 47.2,135.1 48.8,134.1 50.5,133.1 52.2,131.9 53.9,130.7 55.6,129.5 57.3,128.2 58.9,127.1 60.6,126.3 62.3,125.1 64.0,124.1 65.7,123.4 67.4,122.7 69.1,122.3 70.7,121.3 72.4,120.7 74.1,119.8 75.8,119.0 77.5,118.0 79.2,116.8 80.8,115.4 82.5,113.8 84.2,112.2 85.9,110.2 87.6,107.9 89.3,105.5 90.9,102.9 92.6,100.7 94.3,98.5 96.0,96.7 97.7,95.2 99.4,93.8 101.1,92.8 102.7,91.8 104.4,91.0 106.1,90.3 107.8,89.6 109.5,89.2 111.2,88.6 112.8,88.0 114.5,87.5 116.2,86.9 117.9,85.9 119.6,85.1 121.3,84.0 122.9,82.9 124.6,81.9 126.3,80.5 128.0,78.9 129.7,77.3 131.4,76.1 133.1,74.6 134.7,73.4 136.4,71.8 138.1,70.3 139.8,69.2 141.5,67.8 143.2,66.3 144.8,64.3 146.5,62.0 148.2,60.0 149.9,58.4 151.6,57.3 153.3,55.8 154.9,54.1 156.6,52.5 158.3,50.9 160.0,49.4 161.7,47.8 163.4,46.4 165.1,45.0 166.7,44.1 168.4,43.3 170.1,42.4 171.8,41.8 173.5,41.1 175.2,40.4 176.8,40.2 178.5,40.0 180.2,39.6 181.9,39.0 183.6,38.4 185.3,37.7 186.9,37.2 188.6,36.6 190.3,36.3 192.0,36.0 193.7,35.6 195.4,34.9 197.1,34.6 198.7,34.3 200.4,34.3 202.1,34.3 203.8,34.5 205.5,34.7 207.2,35.1 208.8,35.9 210.5,37.0 212.2,38.3 213.9,39.6 215.6,40.9 217.3,42.4 218.9,43.9 220.6,45.0 222.3,46.1 224.0,46.9 225.7,48.0 227.4,48.9 229.1,50.0 230.7,51.1 232.4,52.2 234.1,52.9 235.8,53.6 237.5,54.0 239.2,54.6 240.8,55.0 242.5,55.7 244.2,56.2 245.9,57.1 247.6,58.0 249.3,59.1 250.9,60.3 252.6,61.6 254.3,62.8 256.0,64.5 257.7,66.3 259.4,68.6 261.1,70.3 262.7,72.1 264.4,74.0 266.1,75.7 267.8,77.3 269.5,78.7 271.2,80.5 272.8,82.2 274.5,83.6 276.2,84.7 277.9,85.5 279.6,86.1 281.3,86.5 282.9,87.1 284.6,88.0 286.3,88.9 288.0,90.1 289.7,91.5 291.4,93.0 293.1,94.0 294.7,95.0 296.4,96.2 298.1,97.9 299.8,99.8 301.5,101.9 303.2,103.7 304.8,105.6 306.5,107.9 308.2,109.8 309.9,111.5 311.6,113.1 313.3,114.6 314.9,116.6 316.6,118.6 318.3,120.2 320.0,121.4 321.7,122.3 323.4,123.5 325.1,124.8 326.7,125.6 328.4,126.3 330.1,127.3 331.8,128.3 333.5,129.4 335.2,130.2 336.8,130.7 338.5,131.3 340.2,132.0 341.9,132.8 343.6,133.7 345.3,134.2 346.9,134.8 348.6,135.4 350.3,135.8 352.0,136.2 353.7,136.8 355.4,137.3 357.1,138.4 358.7,139.6 360.4,140.6 362.1,141.1 363.8,142.0 365.5,143.1 367.2,144.1 368.8,145.1 370.5,146.4 372.2,148.0 373.9,149.3 375.6,150.5 377.3,151.4 378.9,152.1 380.6,152.6 382.3,153.2 384.0,153.9 385.7,154.3 387.4,154.1 389.1,154.2 390.7,154.1 392.4,154.0 394.1,153.7 395.8,153.5 397.5,153.3 399.2,153.2 400.8,152.8 402.5,152.6 404.2,152.2 405.9,151.8 407.6,151.6 409.3,151.4 410.9,151.3 412.6,151.4 414.3,151.1 416.0,151.0 417.7,150.9 419.4,150.5 421.1,150.2 422.7,150.4 424.4,150.0 426.1,149.5 427.8,149.3 429.5,149.3 431.2,149.1 432.8,148.7 434.5,148.4 436.2,148.2 437.9,147.6 439.6,147.0 441.3,146.8 442.9,146.4 444.6,145.6 446.3,144.8 448.0,144.2 449.7,143.5 451.4,142.2 453.1,141.4 454.7,140.8 456.4,139.8 458.1,138.5 459.8,137.2 461.5,136.1 463.2,134.8 464.8,133.8 466.5,132.9 468.2,132.5 469.9,131.9 471.6,131.3 473.3,131.1 474.9,130.5 476.6,129.7 478.3,129.3 480.0,128.9 481.7,128.8 483.4,128.4 485.1,128.2 486.7,127.6 488.4,126.7 490.1,125.7 491.8,124.7 493.5,123.4 495.2,122.2 496.8,121.3 498.5,120.8 500.2,119.9 501.9,118.8 503.6,117.4 505.3,115.9 506.9,114.0 508.6,112.1 510.3,110.0 512.0,107.7 513.7,105.6 515.4,103.4 517.1,101.1 518.7,98.9 520.4,96.7 522.1,94.7 523.8,93.4 525.5,92.2 527.2,90.9 528.8,89.5 530.5,88.6 532.2,87.7 533.9,86.9 535.6,86.1 537.3,85.1 538.9,83.8 540.6,82.4 542.3,81.0 544.0,79.6 545.7,78.1 547.4,76.6 549.1,75.2 550.7,74.0 552.4,72.8 554.1,71.7 555.8,71.0 557.5,70.3 559.2,70.2 560.8,70.3 562.5,69.9 564.2,69.3 565.9,68.6 567.6,68.0 569.3,67.4 570.9,66.9 572.6,66.3 574.3,65.3 576.0,64.2 577.7,63.0 579.4,61.9 581.1,60.7 582.7,59.3 584.4,58.3 586.1,57.4 587.8,56.3 589.5,54.9 591.2,53.4 592.8,52.0 594.5,51.2 596.2,50.5 597.9,50.2 599.6,49.5 601.3,48.7 602.9,47.5 604.6,46.7 606.3,45.5 608.0,44.5 609.7,43.9 611.4,43.9 613.1,43.9 614.7,43.5 616.4,43.1 618.1,43.0 619.8,43.0 621.5,43.3 623.2,44.1 624.8,44.6 626.5,45.5 628.2,46.5 629.9,47.0 631.6,47.4 633.3,47.5 634.9,47.8 636.6,48.5 638.3,49.2 640.0,49.8" fill="none" stroke="#0d6e6e" stroke-width="2"/><text x="6" y="14" font-size="11" fill="#355">49 m</text><text x="634" y="154" font-size="11" fill="#355" text-anchor="end">38 km</text></svg>
+<p><a class="btn" href="/assets/tidewell/gpx/estuary-ride.gpx" download>Download GPX track</a> <span class="small">381 points · recorded and smoothed</span></p>
+<h2>Waypoints</h2><ol class="stops"><li>Quay</li><li>Railway path</li><li>Swing bridge</li><li>Village green</li><li>Foot ferry</li></ol><h2>Know before you go</h2><ul><li>The foot ferry takes bikes between April and October.</li><li>Gravel section is fine on 32 mm tyres.</li></ul>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_ROUTES_ESTUARY_RIDE_HTML
+cat > "${WEBROOT}/routes/harbour-to-harbour.html" <<'EOF_ROUTES_HARBOUR_TO_HARBOUR_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A coast road classic linking three fishing harbours, with one sharp climb out of the middle harbour.">
+<title>Harbour to Harbour | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html" class="on">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<p class="path"><a href="/routes.html">Routes</a> › Harbour to Harbour</p>
+<h1>Harbour to Harbour</h1><p class="intro">A coast road classic linking three fishing harbours, with one sharp climb out of the middle harbour.</p>
+<dl class="facts"><div><dt>Type</dt><dd>Ride</dd></div><div><dt>Distance</dt><dd>61.2 km</dd></div><div><dt>Climb</dt><dd>267 m</dd></div>
+<div><dt>Highest</dt><dd>135 m</dd></div><div><dt>Surface</dt><dd>Tarmac</dd></div><div><dt>Allow</dt><dd>3.9 h</dd></div></dl>
+<svg class="map" viewBox="0 0 640 380" role="img" aria-label="Sketch map of Harbour to Harbour"><rect width="640" height="380" fill="#e8f2f1"/><g stroke="#d3e4e2" stroke-width="1"><line x1="0" y1="0" x2="0" y2="380"/><line x1="64" y1="0" x2="64" y2="380"/><line x1="128" y1="0" x2="128" y2="380"/><line x1="192" y1="0" x2="192" y2="380"/><line x1="256" y1="0" x2="256" y2="380"/><line x1="320" y1="0" x2="320" y2="380"/><line x1="384" y1="0" x2="384" y2="380"/><line x1="448" y1="0" x2="448" y2="380"/><line x1="512" y1="0" x2="512" y2="380"/><line x1="576" y1="0" x2="576" y2="380"/><line x1="0" y1="0" x2="640" y2="0"/><line x1="0" y1="64" x2="640" y2="64"/><line x1="0" y1="128" x2="640" y2="128"/><line x1="0" y1="192" x2="640" y2="192"/><line x1="0" y1="256" x2="640" y2="256"/><line x1="0" y1="320" x2="640" y2="320"/></g><polyline points="30.0,345.2 31.5,345.3 32.9,345.5 34.4,345.7 35.9,345.8 37.3,345.9 38.8,345.8 40.3,345.9 41.7,346.1 43.1,346.4 44.6,346.7 46.0,346.9 47.5,347.1 49.0,347.3 50.4,347.6 51.8,347.9 53.3,348.2 54.7,348.5 56.2,348.8 57.6,349.0 59.1,349.3 60.5,349.5 62.0,349.6 63.4,349.7 64.9,349.8 66.4,349.9 67.8,350.0 69.3,350.0 70.8,349.9 72.3,349.8 73.7,349.7 75.2,349.6 76.7,349.6 78.1,349.7 79.6,349.7 81.1,349.5 82.5,349.4 84.0,349.2 85.4,349.1 86.9,348.9 88.3,348.6 89.7,348.1 91.2,347.8 92.6,347.3 93.9,346.7 95.3,346.2 96.6,345.5 97.8,344.8 99.2,344.1 100.4,343.4 101.7,342.6 102.8,341.7 104.1,340.9 105.4,340.2 106.7,339.5 107.9,338.7 109.2,338.0 110.5,337.2 111.6,336.3 112.7,335.3 113.7,334.3 114.6,333.1 115.6,332.0 116.6,330.9 117.5,329.8 118.6,328.7 119.6,327.7 120.7,326.7 121.8,325.7 122.9,324.7 124.0,323.8 125.1,322.8 126.1,321.8 127.3,320.8 128.4,319.8 129.3,318.7 130.2,317.5 130.9,316.3 131.7,315.0 132.5,313.8 133.4,312.6 134.4,311.5 135.4,310.5 136.5,309.5 137.6,308.5 138.7,307.5 139.8,306.6 141.0,305.8 142.2,304.8 143.4,303.9 144.6,303.2 145.8,302.3 147.0,301.4 148.1,300.5 149.1,299.4 150.2,298.4 151.1,297.3 151.9,296.0 152.7,294.8 153.7,293.7 154.7,292.6 155.7,291.6 156.7,290.5 157.6,289.3 158.5,288.1 159.3,286.9 160.2,285.7 161.2,284.6 162.1,283.5 163.1,282.4 164.2,281.5 165.4,280.5 166.6,279.7 167.7,278.8 168.9,277.8 170.0,276.9 171.0,275.8 171.9,274.7 172.7,273.5 173.6,272.3 174.5,271.1 175.2,269.8 175.9,268.5 176.8,267.3 177.7,266.2 178.5,264.9 179.3,263.7 180.2,262.5 180.9,261.2 181.8,260.0 182.6,258.8 183.5,257.7 184.5,256.6 185.5,255.5 186.5,254.5 187.6,253.4 188.7,252.5 189.7,251.4 190.7,250.3 191.7,249.2 192.6,248.1 193.5,246.9 194.3,245.7 195.1,244.4 196.0,243.3 196.9,242.1 197.8,241.0 198.9,240.0 200.1,239.1 201.1,238.0 202.1,237.0 203.1,235.8 204.0,234.7 204.9,233.5 205.6,232.3 206.4,231.0 207.1,229.7 207.7,228.4 208.2,227.0 208.7,225.6 209.1,224.2 209.7,222.8 210.2,221.5 210.6,220.1 211.2,218.7 211.6,217.3 212.2,215.9 212.8,214.6 213.3,213.2 213.9,211.9 214.6,210.6 215.5,209.4 216.3,208.1 217.1,206.9 217.7,205.6 218.5,204.3 219.3,203.1 220.0,201.8 220.8,200.6 221.5,199.3 222.1,197.9 222.7,196.6 223.4,195.3 224.0,194.0 224.8,192.7 225.5,191.4 226.4,190.2 227.3,189.1 228.3,188.0 229.2,186.8 230.1,185.7 231.1,184.6 232.2,183.6 233.1,182.5 234.2,181.4 235.2,180.4 236.3,179.4 237.4,178.4 238.4,177.3 239.2,176.1 240.2,175.0 241.0,173.8 241.9,172.6 242.7,171.3 243.5,170.1 244.3,168.9 244.8,167.5 245.5,166.2 246.1,164.8 246.8,163.6 247.7,162.4 248.7,161.3 249.6,160.1 250.6,159.0 251.6,158.0 252.8,157.1 253.8,156.1 255.0,155.1 256.1,154.2 257.2,153.2 258.2,152.2 259.3,151.2 260.4,150.1 261.5,149.2 262.7,148.4 263.9,147.4 264.9,146.4 265.9,145.3 266.7,144.0 267.4,142.8 268.1,141.5 268.8,140.2 269.6,139.0 270.5,137.8 271.3,136.5 272.0,135.2 272.7,134.0 273.3,132.6 274.1,131.3 274.8,130.1 275.6,128.8 276.3,127.6 277.1,126.3 277.8,125.0 278.4,123.7 279.2,122.4 279.8,121.1 280.5,119.8 281.0,118.4 281.6,117.0 282.2,115.7 282.9,114.4 283.5,113.1 284.2,111.8 284.8,110.4 285.3,109.1 285.9,107.7 286.4,106.3 286.9,104.9 287.5,103.6 288.1,102.2 288.7,100.9 289.3,99.5 290.0,98.3 290.8,97.0 291.6,95.8 292.5,94.6 293.5,93.5 294.4,92.4 295.3,91.2 296.3,90.1 297.3,89.1 298.3,88.0 299.4,87.0 300.6,86.1 301.7,85.1 302.7,84.0 303.6,82.9 304.6,81.8 305.7,80.8 306.6,79.7 307.6,78.5 308.4,77.3 309.2,76.1 310.1,74.9 310.9,73.7 311.5,72.3 312.3,71.1 313.1,69.8 313.9,68.6 314.6,67.3 315.4,66.1 316.1,64.8 316.8,63.5 317.5,62.2 318.2,60.9 318.9,59.6 319.7,58.4 320.4,57.1 321.1,55.8 321.9,54.6 322.9,53.4 323.8,52.3 324.7,51.2 325.8,50.1 326.9,49.2 328.0,48.2 328.9,47.1 329.9,46.0 330.8,44.8 331.6,43.5 332.5,42.4 333.3,41.2 334.2,40.0 335.0,38.8 335.9,37.6 336.7,36.4 337.4,35.1 338.2,33.8 338.9,32.5 339.5,31.2 339.9,29.7 340.4,28.4 340.7,26.9 341.0,25.5 341.3,24.0 341.6,22.6 342.1,21.2 342.4,19.8 342.8,18.4 343.1,16.9 343.5,15.5 343.8,14.1 343.9,12.6 343.9,11.1 343.8,9.7 343.7,8.2 343.4,6.8 343.1,5.3 342.7,3.9 342.3,2.5 342.1,1.0 341.9,-0.4 341.7,-1.9 341.6,-3.4 341.4,-4.8 341.1,-6.3 340.9,-7.7 340.8,-9.2 340.6,-10.6 340.4,-12.1 340.2,-13.5 339.8,-15.0 339.5,-16.4 339.2,-17.9 339.1,-19.3 338.9,-20.8 338.8,-22.2 338.6,-23.7 338.6,-25.2 338.7,-26.6 338.8,-28.1 339.0,-29.6 339.1,-31.0 339.3,-32.5 339.4,-34.0 339.7,-35.4 339.9,-36.9 340.0,-38.3 340.1,-39.8 340.1,-41.3 340.3,-42.7 340.4,-44.2 340.6,-45.7 340.8,-47.1 341.1,-48.5 341.2,-50.0 341.5,-51.5 341.8,-52.9 342.3,-54.3 342.6,-55.7 343.1,-57.1 343.5,-58.5 344.1,-59.9 344.6,-61.2 345.2,-62.6 346.0,-63.9 346.8,-65.1 347.7,-66.3 348.7,-67.3 349.8,-68.4 350.9,-69.3 352.0,-70.3 353.2,-71.1 354.5,-71.8 355.8,-72.6 357.1,-73.2 358.4,-73.9 359.8,-74.4 361.2,-74.8 362.6,-75.4 364.0,-76.0 365.3,-76.6 366.6,-77.3 367.9,-77.9 369.2,-78.7 370.5,-79.3 371.9,-80.0 373.2,-80.6 374.4,-81.4 375.6,-82.3 376.8,-83.1 378.0,-84.0 379.2,-84.9 380.3,-85.8 381.4,-86.8 382.4,-87.9 383.3,-89.1 384.4,-90.1 385.4,-91.2 386.3,-92.3 387.3,-93.4 388.3,-94.5 389.3,-95.6 390.3,-96.7 391.3,-97.8 392.2,-99.0 393.2,-100.0 394.3,-101.0 395.5,-101.9 396.6,-102.8 397.8,-103.7 399.1,-104.5 400.3,-105.4 401.5,-106.2 402.7,-107.0 404.0,-107.8 405.2,-108.6 406.5,-109.4 407.7,-110.2 409.0,-110.9 410.3,-111.5 411.6,-112.3 412.8,-113.1 414.2,-113.7 415.5,-114.5 416.7,-115.3 418.0,-116.0 419.3,-116.6 420.7,-117.1 422.1,-117.5 423.5,-118.0 424.8,-118.7 426.1,-119.5 427.3,-120.3 428.6,-121.0 429.9,-121.7 431.3,-122.3 432.5,-123.0 433.9,-123.6 435.2,-124.4 436.4,-125.2 437.7,-126.0 439.0,-126.6 440.3,-127.4 441.4,-128.3 442.6,-129.2 443.8,-130.1 444.9,-131.0 446.1,-131.8 447.4,-132.7 448.7,-133.4 449.9,-134.1 451.3,-134.7 452.6,-135.3 454.0,-135.9 455.3,-136.5 456.6,-137.3 457.8,-138.1 459.1,-138.9 460.4,-139.6 461.6,-140.4 462.9,-141.1 464.3,-141.6 465.7,-142.1 467.1,-142.6 468.5,-143.0 470.0,-143.4 471.3,-143.9 472.7,-144.6 474.0,-145.3 475.2,-146.1 476.5,-146.9 477.7,-147.7 478.9,-148.6 480.0,-149.5 481.2,-150.4 482.5,-151.1 483.8,-151.8 485.1,-152.5 486.4,-153.1 487.7,-153.9 489.0,-154.6 490.3,-155.3 491.6,-156.0 492.9,-156.8 494.1,-157.5 495.4,-158.3 496.5,-159.3 497.7,-160.2 498.8,-161.1 500.1,-161.9 501.4,-162.6 502.6,-163.4 503.8,-164.3 505.0,-165.2 506.3,-165.9 507.5,-166.6 508.9,-167.3 510.2,-167.9 511.5,-168.7 512.8,-169.4 514.1,-170.1 515.3,-170.9 516.4,-171.9 517.6,-172.8 518.7,-173.7 519.9,-174.6 521.2,-175.4 522.5,-176.0 523.8,-176.7 525.2,-177.3 526.6,-177.8 527.9,-178.4 529.3,-178.9 530.7,-179.3 532.2,-179.6 533.7,-179.8 535.1,-180.0 536.6,-180.2 538.1,-180.2 539.6,-180.3 541.0,-180.1 542.5,-180.1 544.0,-179.9 545.4,-179.7 546.9,-179.5 548.4,-179.2 549.8,-178.8 551.2,-178.3 552.6,-177.8 554.0,-177.5 555.5,-177.2 556.9,-176.8 558.4,-176.6 559.9,-176.5 561.3,-176.3 562.8,-176.2 564.2,-175.9 565.7,-175.5 567.1,-175.0 568.4,-174.4 569.8,-173.9 571.1,-173.3 572.5,-172.7 573.8,-172.0 575.1,-171.3 576.3,-170.5 577.5,-169.5 578.6,-168.6 579.8,-167.7 580.9,-166.7 582.0,-165.8 583.1,-164.8 584.2,-163.8 585.2,-162.7 586.1,-161.5 587.1,-160.4 588.0,-159.3 589.0,-158.1 590.0,-157.1 591.0,-156.0 591.9,-154.9 592.8,-153.7 593.7,-152.5 594.5,-151.2 595.3,-150.0 596.1,-148.8 596.9,-147.5 597.7,-146.3 598.5,-145.1 599.3,-143.9 600.2,-142.7 601.0,-141.4 601.6,-140.1 602.3,-138.8 603.0,-137.5 603.7,-136.2 604.3,-134.8 604.8,-133.4 605.2,-132.0 605.5,-130.6 605.9,-129.2 606.4,-127.8 606.9,-126.4 607.2,-125.0 607.5,-123.6 607.9,-122.1 608.2,-120.7 608.6,-119.3 608.9,-117.8 609.4,-116.4 610.0,-115.1" fill="none" stroke="#c2462e" stroke-width="3" stroke-linejoin="round"/><circle cx="30.0" cy="345.2" r="6" fill="#0d6e6e"/><text x="40.0" y="337.2" font-size="12" fill="#123">Start</text></svg>
+<h2>Elevation</h2><svg class="profile" viewBox="0 0 640 160" role="img" aria-label="Elevation profile of Harbour to Harbour"><polygon points="0,160 0.0,156.1 1.0,156.1 2.1,155.8 3.1,155.9 4.2,155.9 5.2,156.0 6.3,156.2 7.3,156.4 8.4,156.6 9.4,156.7 10.5,156.4 11.5,156.0 12.5,155.8 13.6,155.9 14.6,156.0 15.7,156.1 16.7,155.8 17.8,155.4 18.8,154.6 19.9,153.8 20.9,153.1 22.0,152.6 23.0,152.0 24.1,151.6 25.1,151.5 26.1,150.9 27.2,150.2 28.2,149.3 29.3,148.8 30.3,148.6 31.4,148.5 32.4,148.3 33.5,148.1 34.5,147.6 35.6,147.1 36.6,146.5 37.6,146.1 38.7,145.7 39.7,145.6 40.8,145.5 41.8,145.5 42.9,145.2 43.9,144.6 45.0,144.4 46.0,144.4 47.1,144.6 48.1,145.0 49.2,145.0 50.2,145.2 51.2,145.1 52.3,144.7 53.3,144.3 54.4,144.0 55.4,143.7 56.5,143.1 57.5,142.6 58.6,141.9 59.6,141.1 60.7,140.3 61.7,139.4 62.7,138.7 63.8,137.8 64.8,137.1 65.9,136.8 66.9,136.4 68.0,136.1 69.0,135.5 70.1,135.3 71.1,135.0 72.2,134.4 73.2,133.8 74.2,132.8 75.3,132.0 76.3,130.9 77.4,129.9 78.4,128.5 79.5,127.0 80.5,125.2 81.6,123.5 82.6,121.9 83.7,120.1 84.7,118.5 85.8,116.9 86.8,115.1 87.8,113.3 88.9,111.5 89.9,109.7 91.0,107.8 92.0,106.2 93.1,104.7 94.1,103.6 95.2,102.5 96.2,101.2 97.3,100.1 98.3,98.9 99.3,98.0 100.4,97.4 101.4,96.9 102.5,96.5 103.5,96.4 104.6,96.6 105.6,96.6 106.7,96.3 107.7,96.0 108.8,95.7 109.8,95.5 110.8,95.4 111.9,95.4 112.9,95.2 114.0,94.7 115.0,94.1 116.1,93.0 117.1,91.8 118.2,90.2 119.2,88.5 120.3,86.8 121.3,84.8 122.4,82.8 123.4,80.8 124.4,78.8 125.5,76.6 126.5,74.7 127.6,72.9 128.6,71.3 129.7,69.9 130.7,68.7 131.8,67.9 132.8,67.0 133.9,66.5 134.9,65.8 135.9,65.2 137.0,64.5 138.0,63.3 139.1,62.0 140.1,60.3 141.2,59.0 142.2,58.0 143.3,56.6 144.3,55.1 145.4,53.2 146.4,51.3 147.5,49.2 148.5,47.4 149.5,45.4 150.6,43.5 151.6,42.0 152.7,40.9 153.7,40.3 154.8,39.6 155.8,38.8 156.9,38.3 157.9,38.3 159.0,38.5 160.0,39.0 161.0,39.8 162.1,40.4 163.1,41.2 164.2,42.1 165.2,42.6 166.3,42.9 167.3,42.7 168.4,42.3 169.4,41.9 170.5,41.3 171.5,40.6 172.5,39.6 173.6,38.5 174.6,37.4 175.7,36.7 176.7,35.8 177.8,34.8 178.8,34.0 179.9,33.5 180.9,33.4 182.0,33.1 183.0,32.9 184.1,32.9 185.1,32.9 186.1,33.1 187.2,33.5 188.2,33.8 189.3,34.0 190.3,34.2 191.4,34.6 192.4,35.0 193.5,35.4 194.5,35.5 195.6,36.0 196.6,36.5 197.6,36.6 198.7,37.0 199.7,37.3 200.8,37.4 201.8,37.8 202.9,38.3 203.9,39.0 205.0,39.7 206.0,40.5 207.1,40.8 208.1,41.5 209.2,42.1 210.2,42.7 211.2,43.6 212.3,44.2 213.3,44.7 214.4,45.2 215.4,45.8 216.5,46.1 217.5,46.2 218.6,46.4 219.6,46.7 220.7,47.2 221.7,47.8 222.7,48.5 223.8,48.9 224.8,49.0 225.9,49.2 226.9,49.5 228.0,49.8 229.0,50.1 230.1,50.4 231.1,50.9 232.2,51.3 233.2,51.5 234.2,51.7 235.3,51.8 236.3,51.8 237.4,52.2 238.4,52.6 239.5,53.4 240.5,54.1 241.6,55.0 242.6,55.7 243.7,56.3 244.7,56.9 245.8,57.6 246.8,58.5 247.8,59.4 248.9,60.2 249.9,60.9 251.0,61.5 252.0,61.9 253.1,62.4 254.1,63.0 255.2,63.3 256.2,63.6 257.3,64.2 258.3,64.5 259.3,64.5 260.4,64.6 261.4,64.6 262.5,64.8 263.5,64.9 264.6,64.9 265.6,65.1 266.7,65.3 267.7,65.5 268.8,65.8 269.8,66.2 270.8,66.5 271.9,67.0 272.9,67.9 274.0,68.4 275.0,69.3 276.1,70.2 277.1,71.1 278.2,72.1 279.2,73.1 280.3,74.2 281.3,75.0 282.4,75.8 283.4,76.8 284.4,77.8 285.5,78.5 286.5,78.8 287.6,79.3 288.6,79.3 289.7,79.3 290.7,79.6 291.8,79.9 292.8,80.6 293.9,81.0 294.9,81.4 295.9,81.9 297.0,82.3 298.0,82.7 299.1,83.3 300.1,84.1 301.2,84.9 302.2,86.0 303.3,87.2 304.3,88.4 305.4,89.4 306.4,90.3 307.5,91.3 308.5,92.4 309.5,93.6 310.6,95.0 311.6,96.3 312.7,97.7 313.7,99.4 314.8,101.1 315.8,102.7 316.9,104.0 317.9,105.2 319.0,106.5 320.0,107.7 321.0,108.7 322.1,109.9 323.1,110.9 324.2,111.8 325.2,113.0 326.3,113.9 327.3,114.8 328.4,115.8 329.4,117.1 330.5,118.6 331.5,120.5 332.5,122.4 333.6,124.0 334.6,126.0 335.7,128.1 336.7,130.5 337.8,132.7 338.8,134.8 339.9,137.1 340.9,139.0 342.0,141.1 343.0,142.8 344.1,144.7 345.1,146.2 346.1,147.7 347.2,149.3 348.2,150.5 349.3,151.6 350.3,152.4 351.4,153.2 352.4,154.1 353.5,154.7 354.5,155.4 355.6,155.9 356.6,156.3 357.6,156.5 358.7,156.7 359.7,156.9 360.8,157.1 361.8,157.4 362.9,157.6 363.9,157.5 365.0,157.4 366.0,157.2 367.1,156.9 368.1,156.9 369.2,156.9 370.2,156.9 371.2,156.9 372.3,156.7 373.3,156.7 374.4,156.6 375.4,156.4 376.5,156.2 377.5,156.3 378.6,156.2 379.6,156.1 380.7,156.3 381.7,156.0 382.7,155.8 383.8,155.9 384.8,155.9 385.9,156.1 386.9,156.1 388.0,156.2 389.0,156.4 390.1,156.5 391.1,156.7 392.2,156.9 393.2,157.3 394.2,157.4 395.3,157.8 396.3,158.0 397.4,158.0 398.4,158.0 399.5,157.8 400.5,157.5 401.6,157.2 402.6,157.0 403.7,156.9 404.7,156.7 405.8,156.5 406.8,156.3 407.8,156.2 408.9,156.0 409.9,155.8 411.0,155.6 412.0,155.3 413.1,155.0 414.1,154.8 415.2,154.4 416.2,154.0 417.3,153.1 418.3,152.2 419.3,151.6 420.4,150.8 421.4,150.0 422.5,149.5 423.5,148.9 424.6,148.3 425.6,147.9 426.7,147.6 427.7,147.3 428.8,146.9 429.8,146.6 430.8,146.6 431.9,146.9 432.9,146.8 434.0,146.7 435.0,146.5 436.1,146.1 437.1,145.7 438.2,145.1 439.2,144.4 440.3,143.7 441.3,143.1 442.4,142.6 443.4,142.0 444.4,141.1 445.5,140.4 446.5,139.8 447.6,139.2 448.6,138.4 449.7,137.5 450.7,136.9 451.8,136.7 452.8,136.3 453.9,135.9 454.9,135.6 455.9,135.3 457.0,135.4 458.0,135.3 459.1,135.2 460.1,135.2 461.2,135.4 462.2,135.7 463.3,135.9 464.3,135.8 465.4,135.6 466.4,135.7 467.5,135.7 468.5,135.7 469.5,135.6 470.6,135.5 471.6,135.4 472.7,135.2 473.7,134.8 474.8,134.2 475.8,133.8 476.9,133.5 477.9,133.6 479.0,133.6 480.0,133.5 481.0,133.3 482.1,133.2 483.1,132.9 484.2,132.3 485.2,131.7 486.3,131.2 487.3,130.5 488.4,129.9 489.4,129.4 490.5,128.7 491.5,128.0 492.5,127.2 493.6,126.4 494.6,125.4 495.7,124.2 496.7,123.1 497.8,122.3 498.8,121.3 499.9,120.2 500.9,119.1 502.0,118.3 503.0,117.2 504.1,115.9 505.1,114.2 506.1,112.7 507.2,111.4 508.2,110.3 509.3,109.0 510.3,107.9 511.4,106.6 512.4,105.4 513.5,103.9 514.5,102.7 515.6,101.3 516.6,100.1 517.6,98.9 518.7,97.9 519.7,96.8 520.8,95.7 521.8,94.7 522.9,93.8 523.9,93.0 525.0,92.4 526.0,92.0 527.1,92.1 528.1,91.8 529.2,91.3 530.2,90.8 531.2,90.6 532.3,90.2 533.3,89.8 534.4,88.9 535.4,88.1 536.5,87.6 537.5,87.2 538.6,86.6 539.6,86.1 540.7,85.2 541.7,84.5 542.7,83.9 543.8,83.6 544.8,83.2 545.9,82.7 546.9,82.3 548.0,81.8 549.0,81.0 550.1,80.2 551.1,79.2 552.2,78.3 553.2,77.3 554.2,76.1 555.3,75.0 556.3,73.8 557.4,72.6 558.4,71.7 559.5,70.8 560.5,69.7 561.6,69.1 562.6,68.5 563.7,67.6 564.7,66.7 565.8,65.6 566.8,64.6 567.8,63.7 568.9,63.0 569.9,62.1 571.0,60.9 572.0,59.7 573.1,58.6 574.1,57.6 575.2,56.2 576.2,54.8 577.3,53.6 578.3,52.4 579.3,51.0 580.4,49.7 581.4,48.7 582.5,47.6 583.5,46.8 584.6,46.1 585.6,45.3 586.7,44.8 587.7,44.0 588.8,43.4 589.8,43.1 590.8,42.6 591.9,41.7 592.9,40.9 594.0,40.0 595.0,38.8 596.1,37.8 597.1,36.8 598.2,36.1 599.2,35.0 600.3,33.8 601.3,32.8 602.4,32.0 603.4,31.4 604.4,31.1 605.5,31.0 606.5,31.2 607.6,31.4 608.6,31.4 609.7,31.2 610.7,30.8 611.8,30.5 612.8,30.3 613.9,30.1 614.9,29.8 615.9,29.6 617.0,28.9 618.0,28.4 619.1,27.7 620.1,26.9 621.2,26.3 622.2,25.8 623.3,25.6 624.3,25.5 625.4,25.1 626.4,25.0 627.5,25.0 628.5,25.3 629.5,25.3 630.6,25.4 631.6,25.7 632.7,25.9 633.7,26.2 634.8,26.3 635.8,26.7 636.9,27.1 637.9,27.2 639.0,27.6 640.0,28.1 640,160" fill="#cfe6e3"/><polyline points="0.0,156.1 1.0,156.1 2.1,155.8 3.1,155.9 4.2,155.9 5.2,156.0 6.3,156.2 7.3,156.4 8.4,156.6 9.4,156.7 10.5,156.4 11.5,156.0 12.5,155.8 13.6,155.9 14.6,156.0 15.7,156.1 16.7,155.8 17.8,155.4 18.8,154.6 19.9,153.8 20.9,153.1 22.0,152.6 23.0,152.0 24.1,151.6 25.1,151.5 26.1,150.9 27.2,150.2 28.2,149.3 29.3,148.8 30.3,148.6 31.4,148.5 32.4,148.3 33.5,148.1 34.5,147.6 35.6,147.1 36.6,146.5 37.6,146.1 38.7,145.7 39.7,145.6 40.8,145.5 41.8,145.5 42.9,145.2 43.9,144.6 45.0,144.4 46.0,144.4 47.1,144.6 48.1,145.0 49.2,145.0 50.2,145.2 51.2,145.1 52.3,144.7 53.3,144.3 54.4,144.0 55.4,143.7 56.5,143.1 57.5,142.6 58.6,141.9 59.6,141.1 60.7,140.3 61.7,139.4 62.7,138.7 63.8,137.8 64.8,137.1 65.9,136.8 66.9,136.4 68.0,136.1 69.0,135.5 70.1,135.3 71.1,135.0 72.2,134.4 73.2,133.8 74.2,132.8 75.3,132.0 76.3,130.9 77.4,129.9 78.4,128.5 79.5,127.0 80.5,125.2 81.6,123.5 82.6,121.9 83.7,120.1 84.7,118.5 85.8,116.9 86.8,115.1 87.8,113.3 88.9,111.5 89.9,109.7 91.0,107.8 92.0,106.2 93.1,104.7 94.1,103.6 95.2,102.5 96.2,101.2 97.3,100.1 98.3,98.9 99.3,98.0 100.4,97.4 101.4,96.9 102.5,96.5 103.5,96.4 104.6,96.6 105.6,96.6 106.7,96.3 107.7,96.0 108.8,95.7 109.8,95.5 110.8,95.4 111.9,95.4 112.9,95.2 114.0,94.7 115.0,94.1 116.1,93.0 117.1,91.8 118.2,90.2 119.2,88.5 120.3,86.8 121.3,84.8 122.4,82.8 123.4,80.8 124.4,78.8 125.5,76.6 126.5,74.7 127.6,72.9 128.6,71.3 129.7,69.9 130.7,68.7 131.8,67.9 132.8,67.0 133.9,66.5 134.9,65.8 135.9,65.2 137.0,64.5 138.0,63.3 139.1,62.0 140.1,60.3 141.2,59.0 142.2,58.0 143.3,56.6 144.3,55.1 145.4,53.2 146.4,51.3 147.5,49.2 148.5,47.4 149.5,45.4 150.6,43.5 151.6,42.0 152.7,40.9 153.7,40.3 154.8,39.6 155.8,38.8 156.9,38.3 157.9,38.3 159.0,38.5 160.0,39.0 161.0,39.8 162.1,40.4 163.1,41.2 164.2,42.1 165.2,42.6 166.3,42.9 167.3,42.7 168.4,42.3 169.4,41.9 170.5,41.3 171.5,40.6 172.5,39.6 173.6,38.5 174.6,37.4 175.7,36.7 176.7,35.8 177.8,34.8 178.8,34.0 179.9,33.5 180.9,33.4 182.0,33.1 183.0,32.9 184.1,32.9 185.1,32.9 186.1,33.1 187.2,33.5 188.2,33.8 189.3,34.0 190.3,34.2 191.4,34.6 192.4,35.0 193.5,35.4 194.5,35.5 195.6,36.0 196.6,36.5 197.6,36.6 198.7,37.0 199.7,37.3 200.8,37.4 201.8,37.8 202.9,38.3 203.9,39.0 205.0,39.7 206.0,40.5 207.1,40.8 208.1,41.5 209.2,42.1 210.2,42.7 211.2,43.6 212.3,44.2 213.3,44.7 214.4,45.2 215.4,45.8 216.5,46.1 217.5,46.2 218.6,46.4 219.6,46.7 220.7,47.2 221.7,47.8 222.7,48.5 223.8,48.9 224.8,49.0 225.9,49.2 226.9,49.5 228.0,49.8 229.0,50.1 230.1,50.4 231.1,50.9 232.2,51.3 233.2,51.5 234.2,51.7 235.3,51.8 236.3,51.8 237.4,52.2 238.4,52.6 239.5,53.4 240.5,54.1 241.6,55.0 242.6,55.7 243.7,56.3 244.7,56.9 245.8,57.6 246.8,58.5 247.8,59.4 248.9,60.2 249.9,60.9 251.0,61.5 252.0,61.9 253.1,62.4 254.1,63.0 255.2,63.3 256.2,63.6 257.3,64.2 258.3,64.5 259.3,64.5 260.4,64.6 261.4,64.6 262.5,64.8 263.5,64.9 264.6,64.9 265.6,65.1 266.7,65.3 267.7,65.5 268.8,65.8 269.8,66.2 270.8,66.5 271.9,67.0 272.9,67.9 274.0,68.4 275.0,69.3 276.1,70.2 277.1,71.1 278.2,72.1 279.2,73.1 280.3,74.2 281.3,75.0 282.4,75.8 283.4,76.8 284.4,77.8 285.5,78.5 286.5,78.8 287.6,79.3 288.6,79.3 289.7,79.3 290.7,79.6 291.8,79.9 292.8,80.6 293.9,81.0 294.9,81.4 295.9,81.9 297.0,82.3 298.0,82.7 299.1,83.3 300.1,84.1 301.2,84.9 302.2,86.0 303.3,87.2 304.3,88.4 305.4,89.4 306.4,90.3 307.5,91.3 308.5,92.4 309.5,93.6 310.6,95.0 311.6,96.3 312.7,97.7 313.7,99.4 314.8,101.1 315.8,102.7 316.9,104.0 317.9,105.2 319.0,106.5 320.0,107.7 321.0,108.7 322.1,109.9 323.1,110.9 324.2,111.8 325.2,113.0 326.3,113.9 327.3,114.8 328.4,115.8 329.4,117.1 330.5,118.6 331.5,120.5 332.5,122.4 333.6,124.0 334.6,126.0 335.7,128.1 336.7,130.5 337.8,132.7 338.8,134.8 339.9,137.1 340.9,139.0 342.0,141.1 343.0,142.8 344.1,144.7 345.1,146.2 346.1,147.7 347.2,149.3 348.2,150.5 349.3,151.6 350.3,152.4 351.4,153.2 352.4,154.1 353.5,154.7 354.5,155.4 355.6,155.9 356.6,156.3 357.6,156.5 358.7,156.7 359.7,156.9 360.8,157.1 361.8,157.4 362.9,157.6 363.9,157.5 365.0,157.4 366.0,157.2 367.1,156.9 368.1,156.9 369.2,156.9 370.2,156.9 371.2,156.9 372.3,156.7 373.3,156.7 374.4,156.6 375.4,156.4 376.5,156.2 377.5,156.3 378.6,156.2 379.6,156.1 380.7,156.3 381.7,156.0 382.7,155.8 383.8,155.9 384.8,155.9 385.9,156.1 386.9,156.1 388.0,156.2 389.0,156.4 390.1,156.5 391.1,156.7 392.2,156.9 393.2,157.3 394.2,157.4 395.3,157.8 396.3,158.0 397.4,158.0 398.4,158.0 399.5,157.8 400.5,157.5 401.6,157.2 402.6,157.0 403.7,156.9 404.7,156.7 405.8,156.5 406.8,156.3 407.8,156.2 408.9,156.0 409.9,155.8 411.0,155.6 412.0,155.3 413.1,155.0 414.1,154.8 415.2,154.4 416.2,154.0 417.3,153.1 418.3,152.2 419.3,151.6 420.4,150.8 421.4,150.0 422.5,149.5 423.5,148.9 424.6,148.3 425.6,147.9 426.7,147.6 427.7,147.3 428.8,146.9 429.8,146.6 430.8,146.6 431.9,146.9 432.9,146.8 434.0,146.7 435.0,146.5 436.1,146.1 437.1,145.7 438.2,145.1 439.2,144.4 440.3,143.7 441.3,143.1 442.4,142.6 443.4,142.0 444.4,141.1 445.5,140.4 446.5,139.8 447.6,139.2 448.6,138.4 449.7,137.5 450.7,136.9 451.8,136.7 452.8,136.3 453.9,135.9 454.9,135.6 455.9,135.3 457.0,135.4 458.0,135.3 459.1,135.2 460.1,135.2 461.2,135.4 462.2,135.7 463.3,135.9 464.3,135.8 465.4,135.6 466.4,135.7 467.5,135.7 468.5,135.7 469.5,135.6 470.6,135.5 471.6,135.4 472.7,135.2 473.7,134.8 474.8,134.2 475.8,133.8 476.9,133.5 477.9,133.6 479.0,133.6 480.0,133.5 481.0,133.3 482.1,133.2 483.1,132.9 484.2,132.3 485.2,131.7 486.3,131.2 487.3,130.5 488.4,129.9 489.4,129.4 490.5,128.7 491.5,128.0 492.5,127.2 493.6,126.4 494.6,125.4 495.7,124.2 496.7,123.1 497.8,122.3 498.8,121.3 499.9,120.2 500.9,119.1 502.0,118.3 503.0,117.2 504.1,115.9 505.1,114.2 506.1,112.7 507.2,111.4 508.2,110.3 509.3,109.0 510.3,107.9 511.4,106.6 512.4,105.4 513.5,103.9 514.5,102.7 515.6,101.3 516.6,100.1 517.6,98.9 518.7,97.9 519.7,96.8 520.8,95.7 521.8,94.7 522.9,93.8 523.9,93.0 525.0,92.4 526.0,92.0 527.1,92.1 528.1,91.8 529.2,91.3 530.2,90.8 531.2,90.6 532.3,90.2 533.3,89.8 534.4,88.9 535.4,88.1 536.5,87.6 537.5,87.2 538.6,86.6 539.6,86.1 540.7,85.2 541.7,84.5 542.7,83.9 543.8,83.6 544.8,83.2 545.9,82.7 546.9,82.3 548.0,81.8 549.0,81.0 550.1,80.2 551.1,79.2 552.2,78.3 553.2,77.3 554.2,76.1 555.3,75.0 556.3,73.8 557.4,72.6 558.4,71.7 559.5,70.8 560.5,69.7 561.6,69.1 562.6,68.5 563.7,67.6 564.7,66.7 565.8,65.6 566.8,64.6 567.8,63.7 568.9,63.0 569.9,62.1 571.0,60.9 572.0,59.7 573.1,58.6 574.1,57.6 575.2,56.2 576.2,54.8 577.3,53.6 578.3,52.4 579.3,51.0 580.4,49.7 581.4,48.7 582.5,47.6 583.5,46.8 584.6,46.1 585.6,45.3 586.7,44.8 587.7,44.0 588.8,43.4 589.8,43.1 590.8,42.6 591.9,41.7 592.9,40.9 594.0,40.0 595.0,38.8 596.1,37.8 597.1,36.8 598.2,36.1 599.2,35.0 600.3,33.8 601.3,32.8 602.4,32.0 603.4,31.4 604.4,31.1 605.5,31.0 606.5,31.2 607.6,31.4 608.6,31.4 609.7,31.2 610.7,30.8 611.8,30.5 612.8,30.3 613.9,30.1 614.9,29.8 615.9,29.6 617.0,28.9 618.0,28.4 619.1,27.7 620.1,26.9 621.2,26.3 622.2,25.8 623.3,25.6 624.3,25.5 625.4,25.1 626.4,25.0 627.5,25.0 628.5,25.3 629.5,25.3 630.6,25.4 631.6,25.7 632.7,25.9 633.7,26.2 634.8,26.3 635.8,26.7 636.9,27.1 637.9,27.2 639.0,27.6 640.0,28.1" fill="none" stroke="#0d6e6e" stroke-width="2"/><text x="6" y="14" font-size="11" fill="#355">140 m</text><text x="634" y="154" font-size="11" fill="#355" text-anchor="end">61.2 km</text></svg>
+<p><a class="btn" href="/assets/tidewell/gpx/harbour-to-harbour.gpx" download>Download GPX track</a> <span class="small">613 points · recorded and smoothed</span></p>
+<h2>Waypoints</h2><ol class="stops"><li>West harbour</li><li>Coast road</li><li>Middle harbour</li><li>Chapel hill</li><li>East harbour</li></ol><h2>Know before you go</h2><ul><li>Ride it west to east for the tailwind on most days.</li><li>The chapel hill climb is 1.2 km at 9%.</li></ul>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_ROUTES_HARBOUR_TO_HARBOUR_HTML
+cat > "${WEBROOT}/routes/lighthouse-spit.html" <<'EOF_ROUTES_LIGHTHOUSE_SPIT_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Out along the spit to the lighthouse and back on the inland track. Sand all the way: allow extra time.">
+<title>Lighthouse Spit | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html" class="on">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<p class="path"><a href="/routes.html">Routes</a> › Lighthouse Spit</p>
+<h1>Lighthouse Spit</h1><p class="intro">Out along the spit to the lighthouse and back on the inland track. Sand all the way: allow extra time.</p><div class="warn"><strong>Tidal route.</strong> Parts of this route are cut off around high water. Work out a safe window in the <a href="/planner.html">tide planner</a> before you go.</div>
+<dl class="facts"><div><dt>Type</dt><dd>Walk</dd></div><div><dt>Distance</dt><dd>8.2 km</dd></div><div><dt>Climb</dt><dd>11 m</dd></div>
+<div><dt>Highest</dt><dd>11 m</dd></div><div><dt>Surface</dt><dd>Sand, shingle</dd></div><div><dt>Allow</dt><dd>2.0 h</dd></div></dl>
+<svg class="map" viewBox="0 0 640 380" role="img" aria-label="Sketch map of Lighthouse Spit"><rect width="640" height="380" fill="#e8f2f1"/><g stroke="#d3e4e2" stroke-width="1"><line x1="0" y1="0" x2="0" y2="380"/><line x1="64" y1="0" x2="64" y2="380"/><line x1="128" y1="0" x2="128" y2="380"/><line x1="192" y1="0" x2="192" y2="380"/><line x1="256" y1="0" x2="256" y2="380"/><line x1="320" y1="0" x2="320" y2="380"/><line x1="384" y1="0" x2="384" y2="380"/><line x1="448" y1="0" x2="448" y2="380"/><line x1="512" y1="0" x2="512" y2="380"/><line x1="576" y1="0" x2="576" y2="380"/><line x1="0" y1="0" x2="640" y2="0"/><line x1="0" y1="64" x2="640" y2="64"/><line x1="0" y1="128" x2="640" y2="128"/><line x1="0" y1="192" x2="640" y2="192"/><line x1="0" y1="256" x2="640" y2="256"/><line x1="0" y1="320" x2="640" y2="320"/></g><polyline points="136.0,350.0 115.9,335.4 96.5,319.8 79.6,301.5 64.7,281.6 52.2,260.2 41.0,238.0 33.9,214.1 30.4,189.5 30.0,164.7 30.9,139.8 30.9,114.9 35.2,90.5 38.9,65.9 47.1,42.4 56.7,19.5 67.0,-3.2 77.2,-25.9 86.7,-48.8 99.5,-70.1 113.6,-90.6 129.0,-110.1 143.8,-130.1 162.1,-147.0 182.2,-161.7 202.9,-175.4 225.1,-186.7 247.4,-197.6 270.5,-206.7 294.3,-214.1 318.9,-217.7 343.7,-219.3 368.6,-219.4 393.3,-216.0 417.5,-210.4 440.9,-201.9 464.1,-192.9 486.1,-181.4 507.3,-168.4 528.2,-155.0 546.3,-137.8 560.8,-117.7 571.6,-95.3 582.3,-72.8 588.9,-48.8 595.0,-24.7 600.2,-0.4 606.4,23.7 610.0,48.3 608.7,73.1 608.4,97.9 604.5,122.5 597.9,146.5 589.3,169.8 578.3,192.1 563.4,212.0 548.6,232.0 530.7,249.2 510.0,262.9 487.7,274.0 465.3,284.8 442.7,295.3 419.1,302.9 394.4,306.4 369.8,309.5 345.0,307.9 320.5,303.6 297.2,294.9 274.4,284.9 253.8,271.1 234.5,255.3 216.0,238.8 199.0,220.6 184.5,200.4 173.2,178.2 165.9,154.5 162.1,129.9 157.8,105.4 154.3,80.8 153.8,55.9 156.0,31.2 160.2,6.7 165.7,-17.6" fill="none" stroke="#c2462e" stroke-width="3" stroke-linejoin="round"/><circle cx="136.0" cy="350.0" r="6" fill="#0d6e6e"/><text x="146.0" y="342.0" font-size="12" fill="#123">Start</text></svg>
+<h2>Elevation</h2><svg class="profile" viewBox="0 0 640 160" role="img" aria-label="Elevation profile of Lighthouse Spit"><polygon points="0,160 0.0,119.1 7.8,120.7 15.6,122.5 23.4,124.1 31.2,124.5 39.0,125.3 46.8,125.7 54.6,126.2 62.4,126.4 70.2,126.6 78.0,126.7 85.9,126.6 93.7,126.2 101.5,125.5 109.3,124.0 117.1,122.0 124.9,119.5 132.7,116.9 140.5,114.0 148.3,111.0 156.1,109.5 163.9,108.0 171.7,105.6 179.5,104.5 187.3,104.0 195.1,103.8 202.9,104.0 210.7,105.3 218.5,107.2 226.3,110.1 234.1,113.8 242.0,117.3 249.8,121.3 257.6,124.6 265.4,127.8 273.2,131.4 281.0,134.3 288.8,136.9 296.6,139.0 304.4,140.7 312.2,141.8 320.0,142.2 327.8,141.7 335.6,141.2 343.4,141.2 351.2,140.8 359.0,140.8 366.8,140.8 374.6,140.8 382.4,140.2 390.2,140.0 398.0,140.0 405.9,140.0 413.7,139.3 421.5,138.9 429.3,138.6 437.1,138.5 444.9,137.9 452.7,137.6 460.5,136.6 468.3,134.7 476.1,132.1 483.9,129.7 491.7,126.4 499.5,122.8 507.3,118.7 515.1,115.5 522.9,111.4 530.7,106.8 538.5,101.7 546.3,96.7 554.1,91.8 562.0,86.6 569.8,82.0 577.6,78.7 585.4,75.4 593.2,73.1 601.0,71.3 608.8,69.9 616.6,67.5 624.4,65.8 632.2,65.0 640.0,64.4 640,160" fill="#cfe6e3"/><polyline points="0.0,119.1 7.8,120.7 15.6,122.5 23.4,124.1 31.2,124.5 39.0,125.3 46.8,125.7 54.6,126.2 62.4,126.4 70.2,126.6 78.0,126.7 85.9,126.6 93.7,126.2 101.5,125.5 109.3,124.0 117.1,122.0 124.9,119.5 132.7,116.9 140.5,114.0 148.3,111.0 156.1,109.5 163.9,108.0 171.7,105.6 179.5,104.5 187.3,104.0 195.1,103.8 202.9,104.0 210.7,105.3 218.5,107.2 226.3,110.1 234.1,113.8 242.0,117.3 249.8,121.3 257.6,124.6 265.4,127.8 273.2,131.4 281.0,134.3 288.8,136.9 296.6,139.0 304.4,140.7 312.2,141.8 320.0,142.2 327.8,141.7 335.6,141.2 343.4,141.2 351.2,140.8 359.0,140.8 366.8,140.8 374.6,140.8 382.4,140.2 390.2,140.0 398.0,140.0 405.9,140.0 413.7,139.3 421.5,138.9 429.3,138.6 437.1,138.5 444.9,137.9 452.7,137.6 460.5,136.6 468.3,134.7 476.1,132.1 483.9,129.7 491.7,126.4 499.5,122.8 507.3,118.7 515.1,115.5 522.9,111.4 530.7,106.8 538.5,101.7 546.3,96.7 554.1,91.8 562.0,86.6 569.8,82.0 577.6,78.7 585.4,75.4 593.2,73.1 601.0,71.3 608.8,69.9 616.6,67.5 624.4,65.8 632.2,65.0 640.0,64.4" fill="none" stroke="#0d6e6e" stroke-width="2"/><text x="6" y="14" font-size="11" fill="#355">16 m</text><text x="634" y="154" font-size="11" fill="#355" text-anchor="end">8.2 km</text></svg>
+<p><a class="btn" href="/assets/tidewell/gpx/lighthouse-spit.gpx" download>Download GPX track</a> <span class="small">83 points · recorded and smoothed</span></p>
+<h2>Waypoints</h2><ol class="stops"><li>Dune gate</li><li>Shingle ridge</li><li>Lighthouse</li><li>Inland track</li></ol><h2>Know before you go</h2><ul><li>The last 600 m to the lighthouse is cut off from 90 minutes before high water.</li><li>No shade and no water on the spit.</li></ul>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_ROUTES_LIGHTHOUSE_SPIT_HTML
+cat > "${WEBROOT}/routes/north-cliffs.html" <<'EOF_ROUTES_NORTH_CLIFFS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The hilliest walk in the atlas: three headlands, two coves and a long staircase down to the harbour.">
+<title>North Cliffs Path | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html" class="on">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<p class="path"><a href="/routes.html">Routes</a> › North Cliffs Path</p>
+<h1>North Cliffs Path</h1><p class="intro">The hilliest walk in the atlas: three headlands, two coves and a long staircase down to the harbour.</p>
+<dl class="facts"><div><dt>Type</dt><dd>Walk</dd></div><div><dt>Distance</dt><dd>14.9 km</dd></div><div><dt>Climb</dt><dd>217 m</dd></div>
+<div><dt>Highest</dt><dd>146 m</dd></div><div><dt>Surface</dt><dd>Footpath, steps</dd></div><div><dt>Allow</dt><dd>4.0 h</dd></div></dl>
+<svg class="map" viewBox="0 0 640 380" role="img" aria-label="Sketch map of North Cliffs Path"><rect width="640" height="380" fill="#e8f2f1"/><g stroke="#d3e4e2" stroke-width="1"><line x1="0" y1="0" x2="0" y2="380"/><line x1="64" y1="0" x2="64" y2="380"/><line x1="128" y1="0" x2="128" y2="380"/><line x1="192" y1="0" x2="192" y2="380"/><line x1="256" y1="0" x2="256" y2="380"/><line x1="320" y1="0" x2="320" y2="380"/><line x1="384" y1="0" x2="384" y2="380"/><line x1="448" y1="0" x2="448" y2="380"/><line x1="512" y1="0" x2="512" y2="380"/><line x1="576" y1="0" x2="576" y2="380"/><line x1="0" y1="0" x2="640" y2="0"/><line x1="0" y1="64" x2="640" y2="64"/><line x1="0" y1="128" x2="640" y2="128"/><line x1="0" y1="192" x2="640" y2="192"/><line x1="0" y1="256" x2="640" y2="256"/><line x1="0" y1="320" x2="640" y2="320"/></g><polyline points="194.3,-57.3 200.9,-67.7 207.2,-78.3 213.3,-89.1 218.9,-100.1 224.2,-111.2 229.8,-122.3 236.1,-132.9 242.3,-143.6 249.8,-153.4 258.5,-162.2 267.9,-170.2 278.2,-177.0 289.3,-182.5 300.9,-186.8 312.6,-190.8 324.4,-194.5 336.0,-198.8 348.0,-201.7 360.2,-203.6 372.6,-204.3 384.9,-203.9 397.3,-203.9 409.6,-203.3 422.0,-202.4 434.3,-201.2 446.5,-199.6 458.8,-198.2 471.1,-196.6 483.2,-194.2 495.3,-191.5 506.8,-187.1 518.5,-183.2 529.7,-177.9 541.1,-173.1 551.7,-166.8 561.6,-159.3 570.4,-150.6 578.4,-141.2 584.8,-130.6 590.1,-119.5 594.7,-108.0 598.5,-96.3 601.2,-84.2 604.0,-72.2 605.7,-60.0 607.7,-47.8 608.8,-35.5 609.2,-23.1 609.2,-10.8 610.0,1.6 608.8,13.8 607.6,26.1 605.6,38.3 603.2,50.5 599.4,62.2 595.5,73.9 589.8,84.9 583.8,95.7 577.8,106.5 571.4,117.0 563.9,126.9 555.7,136.1 547.5,145.4 539.3,154.6 531.2,164.0 523.1,173.2 514.7,182.4 505.5,190.6 496.9,199.5 488.7,208.6 479.9,217.3 471.2,226.1 462.9,235.2 455.1,244.8 447.5,254.6 439.8,264.2 432.5,274.2 424.9,284.0 415.9,292.4 406.5,300.4 396.3,307.3 385.1,312.7 374.3,318.6 363.6,324.7 353.1,331.3 342.6,337.7 331.4,342.9 319.7,347.0 307.6,349.4 295.2,350.0 282.9,349.9 270.7,348.2 258.3,347.2 246.1,345.6 234.0,343.3 222.3,339.2 210.4,335.8 198.4,333.2 186.2,331.3 174.3,327.8 162.9,322.9 152.0,317.3 141.6,310.6 131.9,302.9 122.2,295.2 112.8,287.2 104.4,278.2 95.2,269.9 86.0,261.7 78.0,252.3 71.3,241.9 64.8,231.4 59.5,220.2 54.0,209.2 50.1,197.4 45.8,185.9 41.9,174.1 38.8,162.2 37.1,150.0 34.7,137.8 32.3,125.7 30.4,113.5 30.0,101.2 30.8,88.8 32.0,76.5 32.3,64.2 32.0,51.8 31.2,39.5 31.0,27.2 30.5,14.8 30.9,2.5 31.9,-9.8 33.2,-22.1 34.7,-34.4 35.3,-46.7 36.2,-59.0 38.3,-71.2 42.1,-83.0 47.3,-94.2 53.5,-104.9 60.5,-115.1 67.3,-125.4 75.1,-135.0 82.2,-145.0 90.1,-154.6 98.9,-163.3 107.8,-171.8 117.1,-179.9 126.6,-187.9" fill="none" stroke="#c2462e" stroke-width="3" stroke-linejoin="round"/><circle cx="194.3" cy="-57.3" r="6" fill="#0d6e6e"/><text x="204.3" y="-65.3" font-size="12" fill="#123">Start</text></svg>
+<h2>Elevation</h2><svg class="profile" viewBox="0 0 640 160" role="img" aria-label="Elevation profile of North Cliffs Path"><polygon points="0,160 0.0,154.1 4.3,154.3 8.6,154.8 12.9,154.4 17.2,153.4 21.5,151.6 25.8,150.3 30.1,148.8 34.4,146.5 38.7,144.3 43.0,142.4 47.2,140.0 51.5,136.5 55.8,133.2 60.1,129.6 64.4,125.6 68.7,122.4 73.0,119.9 77.3,117.9 81.6,115.9 85.9,114.3 90.2,113.2 94.5,112.4 98.8,110.7 103.1,109.1 107.4,108.8 111.7,108.3 116.0,107.0 120.3,105.7 124.6,103.6 128.9,101.5 133.2,99.9 137.4,98.3 141.7,96.3 146.0,94.3 150.3,91.7 154.6,90.2 158.9,89.3 163.2,88.3 167.5,88.6 171.8,89.8 176.1,91.0 180.4,93.5 184.7,96.1 189.0,99.4 193.3,102.9 197.6,107.1 201.9,111.6 206.2,116.7 210.5,122.2 214.8,127.6 219.1,132.6 223.4,137.0 227.7,140.9 231.9,144.5 236.2,147.9 240.5,150.7 244.8,152.8 249.1,154.7 253.4,156.2 257.7,157.0 262.0,157.5 266.3,157.5 270.6,157.4 274.9,157.4 279.2,157.5 283.5,157.5 287.8,157.6 292.1,157.1 296.4,157.5 300.7,157.7 305.0,157.7 309.3,157.4 313.6,157.4 317.9,157.4 322.1,157.4 326.4,157.6 330.7,157.6 335.0,157.3 339.3,157.2 343.6,157.4 347.9,158.0 352.2,157.9 356.5,157.9 360.8,157.9 365.1,158.1 369.4,157.6 373.7,157.6 378.0,157.2 382.3,157.2 386.6,157.2 390.9,157.6 395.2,157.4 399.5,156.7 403.8,155.4 408.1,154.2 412.3,152.4 416.6,150.8 420.9,149.8 425.2,148.4 429.5,146.8 433.8,145.5 438.1,144.4 442.4,143.4 446.7,142.6 451.0,141.5 455.3,139.7 459.6,138.6 463.9,137.2 468.2,136.1 472.5,134.7 476.8,133.0 481.1,132.6 485.4,132.2 489.7,131.5 494.0,129.4 498.3,126.9 502.6,124.4 506.8,122.1 511.1,119.8 515.4,116.9 519.7,113.4 524.0,110.6 528.3,106.9 532.6,102.8 536.9,98.3 541.2,94.2 545.5,89.8 549.8,86.5 554.1,82.9 558.4,78.4 562.7,74.7 567.0,71.2 571.3,67.8 575.6,64.7 579.9,60.9 584.2,58.5 588.5,56.0 592.8,53.0 597.0,49.5 601.3,46.0 605.6,41.8 609.9,37.9 614.2,34.2 618.5,31.8 622.8,30.0 627.1,28.6 631.4,27.5 635.7,26.6 640.0,24.7 640,160" fill="#cfe6e3"/><polyline points="0.0,154.1 4.3,154.3 8.6,154.8 12.9,154.4 17.2,153.4 21.5,151.6 25.8,150.3 30.1,148.8 34.4,146.5 38.7,144.3 43.0,142.4 47.2,140.0 51.5,136.5 55.8,133.2 60.1,129.6 64.4,125.6 68.7,122.4 73.0,119.9 77.3,117.9 81.6,115.9 85.9,114.3 90.2,113.2 94.5,112.4 98.8,110.7 103.1,109.1 107.4,108.8 111.7,108.3 116.0,107.0 120.3,105.7 124.6,103.6 128.9,101.5 133.2,99.9 137.4,98.3 141.7,96.3 146.0,94.3 150.3,91.7 154.6,90.2 158.9,89.3 163.2,88.3 167.5,88.6 171.8,89.8 176.1,91.0 180.4,93.5 184.7,96.1 189.0,99.4 193.3,102.9 197.6,107.1 201.9,111.6 206.2,116.7 210.5,122.2 214.8,127.6 219.1,132.6 223.4,137.0 227.7,140.9 231.9,144.5 236.2,147.9 240.5,150.7 244.8,152.8 249.1,154.7 253.4,156.2 257.7,157.0 262.0,157.5 266.3,157.5 270.6,157.4 274.9,157.4 279.2,157.5 283.5,157.5 287.8,157.6 292.1,157.1 296.4,157.5 300.7,157.7 305.0,157.7 309.3,157.4 313.6,157.4 317.9,157.4 322.1,157.4 326.4,157.6 330.7,157.6 335.0,157.3 339.3,157.2 343.6,157.4 347.9,158.0 352.2,157.9 356.5,157.9 360.8,157.9 365.1,158.1 369.4,157.6 373.7,157.6 378.0,157.2 382.3,157.2 386.6,157.2 390.9,157.6 395.2,157.4 399.5,156.7 403.8,155.4 408.1,154.2 412.3,152.4 416.6,150.8 420.9,149.8 425.2,148.4 429.5,146.8 433.8,145.5 438.1,144.4 442.4,143.4 446.7,142.6 451.0,141.5 455.3,139.7 459.6,138.6 463.9,137.2 468.2,136.1 472.5,134.7 476.8,133.0 481.1,132.6 485.4,132.2 489.7,131.5 494.0,129.4 498.3,126.9 502.6,124.4 506.8,122.1 511.1,119.8 515.4,116.9 519.7,113.4 524.0,110.6 528.3,106.9 532.6,102.8 536.9,98.3 541.2,94.2 545.5,89.8 549.8,86.5 554.1,82.9 558.4,78.4 562.7,74.7 567.0,71.2 571.3,67.8 575.6,64.7 579.9,60.9 584.2,58.5 588.5,56.0 592.8,53.0 597.0,49.5 601.3,46.0 605.6,41.8 609.9,37.9 614.2,34.2 618.5,31.8 622.8,30.0 627.1,28.6 631.4,27.5 635.7,26.6 640.0,24.7" fill="none" stroke="#0d6e6e" stroke-width="2"/><text x="6" y="14" font-size="11" fill="#355">150 m</text><text x="634" y="154" font-size="11" fill="#355" text-anchor="end">14.9 km</text></svg>
+<p><a class="btn" href="/assets/tidewell/gpx/north-cliffs.gpx" download>Download GPX track</a> <span class="small">150 points · recorded and smoothed</span></p>
+<h2>Waypoints</h2><ol class="stops"><li>Harbour steps</li><li>First headland</li><li>Cove café (seasonal)</li><li>Second headland</li><li>Signal station</li></ol><h2>Know before you go</h2><ul><li>Path closes after heavy rain when the clay sections slip.</li><li>A bus returns from the signal station on the hour.</li></ul>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_ROUTES_NORTH_CLIFFS_HTML
+cat > "${WEBROOT}/routes/oyster-creeks.html" <<'EOF_ROUTES_OYSTER_CREEKS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Quiet lanes and a sea wall around the oyster creeks; the sea wall section is gated at high tide.">
+<title>Oyster Creeks | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html" class="on">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<p class="path"><a href="/routes.html">Routes</a> › Oyster Creeks</p>
+<h1>Oyster Creeks</h1><p class="intro">Quiet lanes and a sea wall around the oyster creeks; the sea wall section is gated at high tide.</p><div class="warn"><strong>Tidal route.</strong> Parts of this route are cut off around high water. Work out a safe window in the <a href="/planner.html">tide planner</a> before you go.</div>
+<dl class="facts"><div><dt>Type</dt><dd>Ride</dd></div><div><dt>Distance</dt><dd>27.3 km</dd></div><div><dt>Climb</dt><dd>36 m</dd></div>
+<div><dt>Highest</dt><dd>23 m</dd></div><div><dt>Surface</dt><dd>Lanes, sea wall</dd></div><div><dt>Allow</dt><dd>1.6 h</dd></div></dl>
+<svg class="map" viewBox="0 0 640 380" role="img" aria-label="Sketch map of Oyster Creeks"><rect width="640" height="380" fill="#e8f2f1"/><g stroke="#d3e4e2" stroke-width="1"><line x1="0" y1="0" x2="0" y2="380"/><line x1="64" y1="0" x2="64" y2="380"/><line x1="128" y1="0" x2="128" y2="380"/><line x1="192" y1="0" x2="192" y2="380"/><line x1="256" y1="0" x2="256" y2="380"/><line x1="320" y1="0" x2="320" y2="380"/><line x1="384" y1="0" x2="384" y2="380"/><line x1="448" y1="0" x2="448" y2="380"/><line x1="512" y1="0" x2="512" y2="380"/><line x1="576" y1="0" x2="576" y2="380"/><line x1="0" y1="0" x2="640" y2="0"/><line x1="0" y1="64" x2="640" y2="64"/><line x1="0" y1="128" x2="640" y2="128"/><line x1="0" y1="192" x2="640" y2="192"/><line x1="0" y1="256" x2="640" y2="256"/><line x1="0" y1="320" x2="640" y2="320"/></g><polyline points="66.4,-230.0 67.2,-228.0 68.0,-225.9 68.9,-223.9 69.8,-221.9 70.9,-220.0 71.8,-218.0 72.5,-215.9 73.3,-213.9 74.1,-211.8 74.8,-209.8 75.3,-207.6 75.9,-205.5 76.3,-203.4 76.6,-201.2 76.8,-199.0 76.9,-196.8 77.0,-194.6 77.2,-192.4 77.5,-190.3 77.8,-188.1 78.2,-185.9 78.7,-183.8 79.2,-181.7 79.5,-179.5 79.9,-177.3 80.1,-175.1 80.2,-173.0 80.6,-170.8 81.2,-168.7 81.7,-166.5 82.0,-164.4 82.2,-162.2 82.3,-160.0 82.1,-157.8 81.8,-155.6 81.6,-153.4 81.5,-151.3 81.5,-149.1 81.4,-146.9 81.4,-144.7 81.6,-142.5 81.4,-140.3 81.5,-138.1 81.8,-135.9 82.0,-133.7 82.2,-131.6 82.3,-129.4 82.7,-127.2 83.0,-125.0 83.2,-122.9 83.6,-120.7 83.7,-118.5 84.0,-116.3 84.1,-114.1 84.1,-111.9 84.4,-109.8 84.4,-107.6 84.3,-105.4 84.2,-103.2 84.2,-101.0 84.0,-98.8 83.7,-96.6 83.5,-94.4 83.5,-92.2 83.5,-90.1 83.3,-87.9 83.2,-85.7 83.0,-83.5 83.0,-81.3 82.9,-79.1 82.8,-76.9 83.0,-74.7 83.3,-72.6 83.7,-70.4 83.9,-68.2 84.2,-66.0 84.4,-63.8 84.7,-61.7 84.9,-59.5 84.9,-57.3 84.6,-55.1 84.3,-53.0 84.0,-50.8 83.5,-48.6 82.8,-46.6 82.2,-44.5 81.4,-42.4 80.8,-40.3 80.5,-38.1 80.0,-36.0 79.5,-33.9 79.1,-31.7 78.6,-29.5 78.4,-27.4 78.1,-25.2 77.9,-23.0 77.7,-20.8 77.7,-18.6 77.9,-16.4 78.2,-14.3 78.4,-12.1 78.6,-9.9 78.4,-7.7 78.1,-5.5 77.7,-3.4 77.2,-1.2 76.9,0.9 76.4,3.1 75.9,5.2 75.2,7.3 74.5,9.4 74.0,11.5 73.6,13.6 72.9,15.8 72.4,17.9 72.1,20.1 71.9,22.2 71.5,24.4 71.0,26.5 70.6,28.7 70.6,30.9 70.2,33.1 70.1,35.3 70.1,37.4 70.2,39.6 70.0,41.8 69.9,44.0 70.0,46.2 70.2,48.4 70.6,50.6 70.8,52.7 71.0,54.9 71.0,57.1 70.8,59.3 70.5,61.5 70.3,63.7 70.2,65.8 69.8,68.0 69.6,70.2 69.2,72.3 68.7,74.5 68.3,76.7 68.2,78.8 67.9,81.0 67.6,83.2 67.5,85.4 67.5,87.6 67.6,89.8 67.6,92.0 67.6,94.2 67.5,96.4 67.2,98.5 66.7,100.7 66.3,102.8 66.1,105.0 66.1,107.2 66.0,109.4 65.8,111.6 65.3,113.7 64.6,115.8 63.9,117.9 63.3,120.0 62.7,122.1 62.0,124.2 61.5,126.3 61.0,128.4 60.3,130.5 59.7,132.6 59.1,134.8 58.5,136.9 57.9,139.0 57.6,141.1 57.3,143.3 57.2,145.5 57.1,147.7 57.3,149.9 57.3,152.1 57.3,154.3 57.0,156.5 56.6,158.6 56.4,160.8 56.3,163.0 56.4,165.2 56.7,167.4 56.9,169.5 57.1,171.7 57.1,173.9 57.3,176.1 57.6,178.3 57.9,180.4 58.1,182.6 58.4,184.8 58.5,187.0 58.7,189.2 59.0,191.4 59.0,193.6 59.1,195.7 59.4,197.9 59.7,200.1 60.3,202.2 60.7,204.4 61.3,206.5 61.6,208.7 61.9,210.8 62.3,213.0 62.5,215.2 62.7,217.3 63.0,219.5 63.4,221.7 63.8,223.8 64.0,226.0 64.1,228.2 64.1,230.4 63.9,232.6 63.6,234.8 63.3,236.9 63.0,239.1 62.9,241.3 62.6,243.5 62.6,245.7 62.6,247.9 62.8,250.0 63.0,252.2 63.1,254.4 63.2,256.6 63.4,258.8 63.8,261.0 64.2,263.1 64.8,265.2 65.3,267.4 65.9,269.5 66.4,271.6 67.0,273.7 67.4,275.9 67.8,278.0 67.9,280.2 67.9,282.4 67.6,284.6 67.2,286.8 66.7,288.9 66.4,291.1 65.9,293.2 65.3,295.3 64.9,297.5 64.3,299.6 63.6,301.7 62.7,303.7 61.7,305.6 60.6,307.5 59.3,309.3 57.9,311.0 56.8,312.9 55.7,314.8 54.9,316.8 53.9,318.8 52.8,320.7 51.6,322.5 50.4,324.3 49.3,326.3 48.2,328.2 47.0,330.0 45.7,331.8 44.5,333.6 43.3,335.4 41.9,337.1 40.6,338.9 39.1,340.5 37.6,342.1 36.0,343.6 34.4,345.1 32.9,346.7 31.5,348.4 30.0,350.0" fill="none" stroke="#c2462e" stroke-width="3" stroke-linejoin="round"/><circle cx="66.4" cy="-230.0" r="6" fill="#0d6e6e"/><text x="76.4" y="-238.0" font-size="12" fill="#123">Start</text></svg>
+<h2>Elevation</h2><svg class="profile" viewBox="0 0 640 160" role="img" aria-label="Elevation profile of Oyster Creeks"><polygon points="0,160 0.0,150.0 2.3,149.7 4.7,149.1 7.0,148.9 9.4,148.4 11.7,148.1 14.1,148.2 16.4,148.2 18.8,148.1 21.1,148.0 23.4,147.5 25.8,147.5 28.1,147.2 30.5,146.9 32.8,146.7 35.2,146.5 37.5,146.1 39.9,146.2 42.2,146.0 44.5,145.5 46.9,144.5 49.2,143.8 51.6,143.3 53.9,142.8 56.3,142.1 58.6,141.7 61.0,141.1 63.3,140.2 65.6,139.7 68.0,138.8 70.3,137.4 72.7,136.0 75.0,134.6 77.4,133.7 79.7,132.2 82.1,130.7 84.4,129.2 86.7,127.5 89.1,126.1 91.4,124.8 93.8,123.5 96.1,122.0 98.5,120.5 100.8,119.3 103.2,118.0 105.5,116.6 107.8,114.7 110.2,113.3 112.5,111.3 114.9,109.5 117.2,107.5 119.6,105.1 121.9,102.5 124.2,99.6 126.6,96.9 128.9,94.4 131.3,92.0 133.6,89.7 136.0,87.5 138.3,85.3 140.7,83.0 143.0,80.9 145.3,78.5 147.7,76.0 150.0,74.0 152.4,72.5 154.7,71.7 157.1,70.4 159.4,69.6 161.8,68.4 164.1,67.0 166.4,65.5 168.8,64.2 171.1,62.6 173.5,61.3 175.8,60.6 178.2,60.3 180.5,59.7 182.9,58.8 185.2,57.6 187.5,56.9 189.9,55.6 192.2,54.3 194.6,53.4 196.9,52.3 199.3,51.7 201.6,51.6 204.0,51.6 206.3,51.3 208.6,51.4 211.0,51.3 213.3,51.5 215.7,52.0 218.0,52.3 220.4,53.0 222.7,54.0 225.1,55.1 227.4,56.6 229.7,58.4 232.1,59.7 234.4,60.9 236.8,61.9 239.1,62.9 241.5,63.9 243.8,65.2 246.2,66.7 248.5,67.9 250.8,69.5 253.2,71.3 255.5,73.1 257.9,74.5 260.2,75.3 262.6,76.4 264.9,77.5 267.3,78.8 269.6,79.6 271.9,80.8 274.3,81.4 276.6,81.5 279.0,81.5 281.3,81.5 283.7,81.5 286.0,81.1 288.4,81.1 290.7,81.7 293.0,82.6 295.4,83.7 297.7,84.6 300.1,86.3 302.4,87.7 304.8,89.3 307.1,91.2 309.5,93.2 311.8,95.1 314.1,97.1 316.5,99.5 318.8,101.7 321.2,103.6 323.5,105.1 325.9,106.6 328.2,108.4 330.5,110.1 332.9,111.5 335.2,112.9 337.6,114.4 339.9,116.1 342.3,117.8 344.6,118.9 347.0,119.9 349.3,120.8 351.6,121.5 354.0,122.1 356.3,122.9 358.7,123.2 361.0,123.1 363.4,123.0 365.7,122.9 368.1,122.2 370.4,121.7 372.7,120.6 375.1,120.1 377.4,119.5 379.8,118.7 382.1,118.0 384.5,117.6 386.8,116.8 389.2,116.3 391.5,115.8 393.8,115.4 396.2,115.0 398.5,114.5 400.9,113.8 403.2,113.4 405.6,112.9 407.9,112.5 410.3,112.3 412.6,112.0 414.9,111.3 417.3,110.9 419.6,110.0 422.0,109.3 424.3,108.7 426.7,108.6 429.0,108.7 431.4,108.7 433.7,108.3 436.0,107.6 438.4,106.6 440.7,105.8 443.1,105.3 445.4,105.1 447.8,104.6 450.1,104.5 452.5,104.4 454.8,104.1 457.1,103.5 459.5,102.6 461.8,102.2 464.2,102.4 466.5,102.5 468.9,102.9 471.2,102.7 473.6,102.4 475.9,102.1 478.2,101.5 480.6,100.8 482.9,100.1 485.3,99.8 487.6,99.3 490.0,99.0 492.3,98.1 494.7,96.7 497.0,95.4 499.3,94.2 501.7,93.4 504.0,92.6 506.4,91.5 508.7,90.6 511.1,89.8 513.4,88.6 515.8,86.8 518.1,85.4 520.4,84.2 522.8,83.3 525.1,82.7 527.5,82.0 529.8,81.0 532.2,79.9 534.5,78.6 536.8,77.5 539.2,76.7 541.5,75.7 543.9,75.4 546.2,75.3 548.6,75.3 550.9,75.3 553.3,75.1 555.6,74.9 557.9,74.8 560.3,74.8 562.6,74.5 565.0,74.1 567.3,73.9 569.7,73.7 572.0,73.1 574.4,72.4 576.7,71.7 579.0,70.9 581.4,70.3 583.7,69.6 586.1,68.8 588.4,67.7 590.8,67.0 593.1,66.5 595.5,66.4 597.8,66.0 600.1,65.1 602.5,64.3 604.8,63.2 607.2,62.2 609.5,60.8 611.9,59.1 614.2,57.8 616.6,56.5 618.9,54.9 621.2,53.3 623.6,51.6 625.9,50.0 628.3,48.8 630.6,47.8 633.0,47.0 635.3,46.3 637.7,45.5 640.0,45.0 640,160" fill="#cfe6e3"/><polyline points="0.0,150.0 2.3,149.7 4.7,149.1 7.0,148.9 9.4,148.4 11.7,148.1 14.1,148.2 16.4,148.2 18.8,148.1 21.1,148.0 23.4,147.5 25.8,147.5 28.1,147.2 30.5,146.9 32.8,146.7 35.2,146.5 37.5,146.1 39.9,146.2 42.2,146.0 44.5,145.5 46.9,144.5 49.2,143.8 51.6,143.3 53.9,142.8 56.3,142.1 58.6,141.7 61.0,141.1 63.3,140.2 65.6,139.7 68.0,138.8 70.3,137.4 72.7,136.0 75.0,134.6 77.4,133.7 79.7,132.2 82.1,130.7 84.4,129.2 86.7,127.5 89.1,126.1 91.4,124.8 93.8,123.5 96.1,122.0 98.5,120.5 100.8,119.3 103.2,118.0 105.5,116.6 107.8,114.7 110.2,113.3 112.5,111.3 114.9,109.5 117.2,107.5 119.6,105.1 121.9,102.5 124.2,99.6 126.6,96.9 128.9,94.4 131.3,92.0 133.6,89.7 136.0,87.5 138.3,85.3 140.7,83.0 143.0,80.9 145.3,78.5 147.7,76.0 150.0,74.0 152.4,72.5 154.7,71.7 157.1,70.4 159.4,69.6 161.8,68.4 164.1,67.0 166.4,65.5 168.8,64.2 171.1,62.6 173.5,61.3 175.8,60.6 178.2,60.3 180.5,59.7 182.9,58.8 185.2,57.6 187.5,56.9 189.9,55.6 192.2,54.3 194.6,53.4 196.9,52.3 199.3,51.7 201.6,51.6 204.0,51.6 206.3,51.3 208.6,51.4 211.0,51.3 213.3,51.5 215.7,52.0 218.0,52.3 220.4,53.0 222.7,54.0 225.1,55.1 227.4,56.6 229.7,58.4 232.1,59.7 234.4,60.9 236.8,61.9 239.1,62.9 241.5,63.9 243.8,65.2 246.2,66.7 248.5,67.9 250.8,69.5 253.2,71.3 255.5,73.1 257.9,74.5 260.2,75.3 262.6,76.4 264.9,77.5 267.3,78.8 269.6,79.6 271.9,80.8 274.3,81.4 276.6,81.5 279.0,81.5 281.3,81.5 283.7,81.5 286.0,81.1 288.4,81.1 290.7,81.7 293.0,82.6 295.4,83.7 297.7,84.6 300.1,86.3 302.4,87.7 304.8,89.3 307.1,91.2 309.5,93.2 311.8,95.1 314.1,97.1 316.5,99.5 318.8,101.7 321.2,103.6 323.5,105.1 325.9,106.6 328.2,108.4 330.5,110.1 332.9,111.5 335.2,112.9 337.6,114.4 339.9,116.1 342.3,117.8 344.6,118.9 347.0,119.9 349.3,120.8 351.6,121.5 354.0,122.1 356.3,122.9 358.7,123.2 361.0,123.1 363.4,123.0 365.7,122.9 368.1,122.2 370.4,121.7 372.7,120.6 375.1,120.1 377.4,119.5 379.8,118.7 382.1,118.0 384.5,117.6 386.8,116.8 389.2,116.3 391.5,115.8 393.8,115.4 396.2,115.0 398.5,114.5 400.9,113.8 403.2,113.4 405.6,112.9 407.9,112.5 410.3,112.3 412.6,112.0 414.9,111.3 417.3,110.9 419.6,110.0 422.0,109.3 424.3,108.7 426.7,108.6 429.0,108.7 431.4,108.7 433.7,108.3 436.0,107.6 438.4,106.6 440.7,105.8 443.1,105.3 445.4,105.1 447.8,104.6 450.1,104.5 452.5,104.4 454.8,104.1 457.1,103.5 459.5,102.6 461.8,102.2 464.2,102.4 466.5,102.5 468.9,102.9 471.2,102.7 473.6,102.4 475.9,102.1 478.2,101.5 480.6,100.8 482.9,100.1 485.3,99.8 487.6,99.3 490.0,99.0 492.3,98.1 494.7,96.7 497.0,95.4 499.3,94.2 501.7,93.4 504.0,92.6 506.4,91.5 508.7,90.6 511.1,89.8 513.4,88.6 515.8,86.8 518.1,85.4 520.4,84.2 522.8,83.3 525.1,82.7 527.5,82.0 529.8,81.0 532.2,79.9 534.5,78.6 536.8,77.5 539.2,76.7 541.5,75.7 543.9,75.4 546.2,75.3 548.6,75.3 550.9,75.3 553.3,75.1 555.6,74.9 557.9,74.8 560.3,74.8 562.6,74.5 565.0,74.1 567.3,73.9 569.7,73.7 572.0,73.1 574.4,72.4 576.7,71.7 579.0,70.9 581.4,70.3 583.7,69.6 586.1,68.8 588.4,67.7 590.8,67.0 593.1,66.5 595.5,66.4 597.8,66.0 600.1,65.1 602.5,64.3 604.8,63.2 607.2,62.2 609.5,60.8 611.9,59.1 614.2,57.8 616.6,56.5 618.9,54.9 621.2,53.3 623.6,51.6 625.9,50.0 628.3,48.8 630.6,47.8 633.0,47.0 635.3,46.3 637.7,45.5 640.0,45.0" fill="none" stroke="#0d6e6e" stroke-width="2"/><text x="6" y="14" font-size="11" fill="#355">28 m</text><text x="634" y="154" font-size="11" fill="#355" text-anchor="end">27.3 km</text></svg>
+<p><a class="btn" href="/assets/tidewell/gpx/oyster-creeks.gpx" download>Download GPX track</a> <span class="small">274 points · recorded and smoothed</span></p>
+<h2>Waypoints</h2><ol class="stops"><li>Village pub</li><li>Creek bridge</li><li>Sea wall gate</li><li>Oyster sheds</li></ol><h2>Know before you go</h2><ul><li>Walk bikes on the sea wall when it is busy.</li><li>The gate is locked on tides above 4.5 m.</li></ul>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_ROUTES_OYSTER_CREEKS_HTML
+cat > "${WEBROOT}/routes/saltmarsh-loop.html" <<'EOF_ROUTES_SALTMARSH_LOOP_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A flat loop along the sea dyke and back through the marsh, best two hours either side of high water.">
+<title>Saltmarsh Loop | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html" class="on">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<p class="path"><a href="/routes.html">Routes</a> › Saltmarsh Loop</p>
+<h1>Saltmarsh Loop</h1><p class="intro">A flat loop along the sea dyke and back through the marsh, best two hours either side of high water.</p><div class="warn"><strong>Tidal route.</strong> Parts of this route are cut off around high water. Work out a safe window in the <a href="/planner.html">tide planner</a> before you go.</div>
+<dl class="facts"><div><dt>Type</dt><dd>Walk</dd></div><div><dt>Distance</dt><dd>11.4 km</dd></div><div><dt>Climb</dt><dd>24 m</dd></div>
+<div><dt>Highest</dt><dd>16 m</dd></div><div><dt>Surface</dt><dd>Grass dyke, gravel</dd></div><div><dt>Allow</dt><dd>2.8 h</dd></div></dl>
+<svg class="map" viewBox="0 0 640 380" role="img" aria-label="Sketch map of Saltmarsh Loop"><rect width="640" height="380" fill="#e8f2f1"/><g stroke="#d3e4e2" stroke-width="1"><line x1="0" y1="0" x2="0" y2="380"/><line x1="64" y1="0" x2="64" y2="380"/><line x1="128" y1="0" x2="128" y2="380"/><line x1="192" y1="0" x2="192" y2="380"/><line x1="256" y1="0" x2="256" y2="380"/><line x1="320" y1="0" x2="320" y2="380"/><line x1="384" y1="0" x2="384" y2="380"/><line x1="448" y1="0" x2="448" y2="380"/><line x1="512" y1="0" x2="512" y2="380"/><line x1="576" y1="0" x2="576" y2="380"/><line x1="0" y1="0" x2="640" y2="0"/><line x1="0" y1="64" x2="640" y2="64"/><line x1="0" y1="128" x2="640" y2="128"/><line x1="0" y1="192" x2="640" y2="192"/><line x1="0" y1="256" x2="640" y2="256"/><line x1="0" y1="320" x2="640" y2="320"/></g><polyline points="119.9,-222.6 134.8,-226.1 149.9,-228.5 165.1,-230.0 180.4,-229.6 195.6,-229.1 210.7,-226.6 225.9,-224.9 240.6,-220.7 254.9,-215.4 269.5,-210.9 284.4,-207.2 299.2,-203.5 313.9,-199.2 327.8,-192.9 341.1,-185.4 353.7,-176.7 366.2,-168.0 377.1,-157.2 386.7,-145.4 396.5,-133.6 406.8,-122.4 416.8,-110.8 426.4,-98.9 434.3,-85.8 442.4,-72.9 449.8,-59.5 456.9,-46.0 462.7,-31.9 468.6,-17.8 474.3,-3.6 478.2,11.2 482.2,25.9 487.0,40.4 492.1,54.8 496.6,69.4 499.4,84.4 500.9,99.6 501.8,114.9 502.8,130.1 501.7,145.4 498.5,160.3 494.8,175.1 489.8,189.5 482.4,202.9 475.0,216.3 467.5,229.6 460.6,243.2 452.7,256.2 443.7,268.6 434.3,280.6 424.2,292.1 412.6,302.1 401.3,312.3 388.7,321.0 376.3,329.9 362.7,336.8 348.1,341.3 333.2,344.6 318.4,348.6 303.2,350.0 287.9,349.8 272.8,347.7 257.7,345.4 242.9,341.5 228.1,337.8 214.0,332.1 199.8,326.3 185.6,320.7 171.4,315.2 156.9,310.4 142.5,305.2 128.0,300.5 114.3,293.7 101.3,285.7 89.0,276.7 76.1,268.4 64.7,258.3 55.1,246.4 46.6,233.7 39.5,220.1 35.0,205.6 31.3,190.7 30.0,175.5 30.2,160.2 32.8,145.2 36.9,130.5 43.1,116.5 50.9,103.4 59.7,90.9 68.8,78.6 78.9,67.1 89.9,56.6 102.4,47.8 115.1,39.3 128.5,31.8 142.7,26.2 157.4,22.2 172.5,19.5 187.5,16.6 202.6,14.5 217.9,14.8 233.1,14.1 248.4,14.9 263.7,15.4 278.8,17.3 293.6,21.4 307.8,26.9 321.8,32.9 334.8,41.1 347.5,49.5 360.1,58.2 372.2,67.4 383.0,78.3 391.8,90.8" fill="none" stroke="#c2462e" stroke-width="3" stroke-linejoin="round"/><circle cx="119.9" cy="-222.6" r="6" fill="#0d6e6e"/><text x="129.9" y="-230.6" font-size="12" fill="#123">Start</text></svg>
+<h2>Elevation</h2><svg class="profile" viewBox="0 0 640 160" role="img" aria-label="Elevation profile of Saltmarsh Loop"><polygon points="0,160 0.0,123.6 5.6,122.8 11.2,121.7 16.8,121.2 22.5,120.6 28.1,120.3 33.7,120.5 39.3,120.8 44.9,120.8 50.5,120.3 56.1,119.8 61.8,117.9 67.4,114.8 73.0,112.2 78.6,110.4 84.2,108.3 89.8,105.3 95.4,101.6 101.1,98.1 106.7,93.4 112.3,88.0 117.9,83.2 123.5,78.1 129.1,73.6 134.7,69.2 140.4,65.9 146.0,63.0 151.6,59.5 157.2,56.5 162.8,54.6 168.4,53.9 174.0,53.3 179.6,53.9 185.3,54.7 190.9,55.4 196.5,57.1 202.1,57.9 207.7,60.2 213.3,62.6 218.9,64.3 224.6,66.9 230.2,70.4 235.8,74.1 241.4,77.6 247.0,80.2 252.6,82.5 258.2,86.1 263.9,89.0 269.5,92.0 275.1,95.4 280.7,98.7 286.3,101.3 291.9,104.4 297.5,108.0 303.2,111.4 308.8,114.9 314.4,118.1 320.0,121.9 325.6,125.7 331.2,128.8 336.8,132.2 342.5,134.7 348.1,137.7 353.7,140.0 359.3,142.7 364.9,145.0 370.5,146.4 376.1,146.7 381.8,146.1 387.4,146.1 393.0,146.1 398.6,145.8 404.2,145.8 409.8,145.7 415.4,146.2 421.1,146.2 426.7,145.7 432.3,144.8 437.9,143.4 443.5,142.0 449.1,140.5 454.7,139.2 460.4,136.6 466.0,133.4 471.6,130.1 477.2,126.9 482.8,122.9 488.4,118.2 494.0,113.0 499.6,108.1 505.3,104.0 510.9,100.9 516.5,97.5 522.1,94.3 527.7,90.9 533.3,88.2 538.9,86.1 544.6,84.4 550.2,81.7 555.8,79.8 561.4,78.6 567.0,78.2 572.6,77.4 578.2,75.6 583.9,73.3 589.5,71.6 595.1,69.8 600.7,68.2 606.3,66.6 611.9,65.7 617.5,64.3 623.2,63.6 628.8,62.9 634.4,61.8 640.0,59.8 640,160" fill="#cfe6e3"/><polyline points="0.0,123.6 5.6,122.8 11.2,121.7 16.8,121.2 22.5,120.6 28.1,120.3 33.7,120.5 39.3,120.8 44.9,120.8 50.5,120.3 56.1,119.8 61.8,117.9 67.4,114.8 73.0,112.2 78.6,110.4 84.2,108.3 89.8,105.3 95.4,101.6 101.1,98.1 106.7,93.4 112.3,88.0 117.9,83.2 123.5,78.1 129.1,73.6 134.7,69.2 140.4,65.9 146.0,63.0 151.6,59.5 157.2,56.5 162.8,54.6 168.4,53.9 174.0,53.3 179.6,53.9 185.3,54.7 190.9,55.4 196.5,57.1 202.1,57.9 207.7,60.2 213.3,62.6 218.9,64.3 224.6,66.9 230.2,70.4 235.8,74.1 241.4,77.6 247.0,80.2 252.6,82.5 258.2,86.1 263.9,89.0 269.5,92.0 275.1,95.4 280.7,98.7 286.3,101.3 291.9,104.4 297.5,108.0 303.2,111.4 308.8,114.9 314.4,118.1 320.0,121.9 325.6,125.7 331.2,128.8 336.8,132.2 342.5,134.7 348.1,137.7 353.7,140.0 359.3,142.7 364.9,145.0 370.5,146.4 376.1,146.7 381.8,146.1 387.4,146.1 393.0,146.1 398.6,145.8 404.2,145.8 409.8,145.7 415.4,146.2 421.1,146.2 426.7,145.7 432.3,144.8 437.9,143.4 443.5,142.0 449.1,140.5 454.7,139.2 460.4,136.6 466.0,133.4 471.6,130.1 477.2,126.9 482.8,122.9 488.4,118.2 494.0,113.0 499.6,108.1 505.3,104.0 510.9,100.9 516.5,97.5 522.1,94.3 527.7,90.9 533.3,88.2 538.9,86.1 544.6,84.4 550.2,81.7 555.8,79.8 561.4,78.6 567.0,78.2 572.6,77.4 578.2,75.6 583.9,73.3 589.5,71.6 595.1,69.8 600.7,68.2 606.3,66.6 611.9,65.7 617.5,64.3 623.2,63.6 628.8,62.9 634.4,61.8 640.0,59.8" fill="none" stroke="#0d6e6e" stroke-width="2"/><text x="6" y="14" font-size="11" fill="#355">21 m</text><text x="634" y="154" font-size="11" fill="#355" text-anchor="end">11.4 km</text></svg>
+<p><a class="btn" href="/assets/tidewell/gpx/saltmarsh-loop.gpx" download>Download GPX track</a> <span class="small">115 points · recorded and smoothed</span></p>
+<h2>Waypoints</h2><ol class="stops"><li>Car park at the old sluice</li><li>Bird hide</li><li>Dyke stairs</li><li>Marsh boardwalk</li></ol><h2>Know before you go</h2><ul><li>The boardwalk floods on spring tides above 2.1 m; check the planner.</li><li>Dogs on leads from March to July.</li></ul>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_ROUTES_SALTMARSH_LOOP_HTML
+cat > "${WEBROOT}/routes/wadden-200.html" <<'EOF_ROUTES_WADDEN_200_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A long day or a relaxed weekend along the sea dykes, with ferries to two islands as optional extras.">
+<title>Wadden 200 | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html" class="on">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<p class="path"><a href="/routes.html">Routes</a> › Wadden 200</p>
+<h1>Wadden 200</h1><p class="intro">A long day or a relaxed weekend along the sea dykes, with ferries to two islands as optional extras.</p>
+<dl class="facts"><div><dt>Type</dt><dd>Ride</dd></div><div><dt>Distance</dt><dd>198 km</dd></div><div><dt>Climb</dt><dd>19 m</dd></div>
+<div><dt>Highest</dt><dd>12 m</dd></div><div><dt>Surface</dt><dd>Tarmac, dyke paths</dd></div><div><dt>Allow</dt><dd>11.7 h</dd></div></dl>
+<svg class="map" viewBox="0 0 640 380" role="img" aria-label="Sketch map of Wadden 200"><rect width="640" height="380" fill="#e8f2f1"/><g stroke="#d3e4e2" stroke-width="1"><line x1="0" y1="0" x2="0" y2="380"/><line x1="64" y1="0" x2="64" y2="380"/><line x1="128" y1="0" x2="128" y2="380"/><line x1="192" y1="0" x2="192" y2="380"/><line x1="256" y1="0" x2="256" y2="380"/><line x1="320" y1="0" x2="320" y2="380"/><line x1="384" y1="0" x2="384" y2="380"/><line x1="448" y1="0" x2="448" y2="380"/><line x1="512" y1="0" x2="512" y2="380"/><line x1="576" y1="0" x2="576" y2="380"/><line x1="0" y1="0" x2="640" y2="0"/><line x1="0" y1="64" x2="640" y2="64"/><line x1="0" y1="128" x2="640" y2="128"/><line x1="0" y1="192" x2="640" y2="192"/><line x1="0" y1="256" x2="640" y2="256"/><line x1="0" y1="320" x2="640" y2="320"/></g><polyline points="30.0,248.6 30.6,248.2 31.2,247.8 31.8,247.4 32.4,247.0 33.0,246.7 33.7,246.3 34.3,245.9 34.9,245.5 35.5,245.1 36.1,244.7 36.7,244.3 37.3,243.9 37.8,243.5 38.4,243.0 39.0,242.7 39.6,242.2 40.2,241.8 40.7,241.3 41.2,240.8 41.7,240.3 42.2,239.7 42.7,239.2 43.2,238.7 43.7,238.2 44.2,237.7 44.8,237.3 45.4,236.8 45.9,236.3 46.4,235.9 47.0,235.4 47.6,235.0 48.1,234.4 48.5,233.9 49.0,233.4 49.6,232.9 50.2,232.5 50.7,232.0 51.2,231.5 51.7,231.0 52.1,230.4 52.5,229.8 52.8,229.1 53.1,228.5 53.3,227.8 53.6,227.1 53.8,226.4 53.9,225.7 54.1,225.0 54.1,224.3 54.2,223.6 54.3,222.9 54.3,222.2 54.4,221.4 54.5,220.7 54.6,220.0 54.6,219.3 54.6,218.6 54.6,217.9 54.7,217.1 54.9,216.4 55.0,215.7 55.0,215.0 55.1,214.3 55.3,213.6 55.5,212.9 55.7,212.2 55.9,211.5 56.2,210.9 56.6,210.3 56.9,209.6 57.3,209.0 57.6,208.4 58.0,207.7 58.3,207.1 58.6,206.4 58.9,205.8 59.2,205.2 59.5,204.5 59.7,203.8 59.9,203.1 60.1,202.4 60.1,201.7 60.1,201.0 60.0,200.3 60.0,199.5 60.0,198.8 59.9,198.1 59.9,197.4 59.8,196.7 59.8,195.9 59.7,195.2 59.6,194.5 59.6,193.8 59.6,193.1 59.5,192.4 59.5,191.6 59.4,190.9 59.5,190.2 59.5,189.5 59.6,188.8 59.7,188.1 59.8,187.4 60.0,186.7 60.1,185.9 60.1,185.2 60.1,184.5 60.0,183.8 60.0,183.1 60.0,182.3 60.0,181.6 60.0,180.9 59.9,180.2 59.9,179.5 59.7,178.8 59.6,178.1 59.4,177.4 59.3,176.7 59.2,175.9 59.1,175.2 59.0,174.5 58.9,173.8 58.8,173.1 58.6,172.4 58.4,171.7 58.3,171.0 58.2,170.3 58.0,169.6 58.0,168.9 57.9,168.1 57.9,167.4 57.8,166.7 57.7,166.0 57.5,165.3 57.4,164.6 57.2,163.9 57.1,163.2 56.9,162.5 56.8,161.8 56.6,161.1 56.4,160.4 56.3,159.7 56.2,159.0 56.0,158.3 56.0,157.6 55.9,156.8 56.0,156.1 56.0,155.4 56.1,154.7 56.3,154.0 56.4,153.3 56.5,152.6 56.5,151.8 56.7,151.1 56.8,150.4 56.8,149.7 57.0,149.0 57.0,148.3 57.1,147.6 57.3,146.9 57.6,146.2 57.8,145.5 58.0,144.8 58.1,144.1 58.3,143.4 58.5,142.7 58.8,142.1 59.1,141.4 59.5,140.8 59.9,140.2 60.3,139.6 60.6,139.0 61.0,138.4 61.3,137.7 61.7,137.1 62.0,136.4 62.3,135.8 62.8,135.2 63.2,134.7 63.6,134.1 64.0,133.5 64.5,132.9 64.9,132.3 65.3,131.7 65.8,131.2 66.3,130.6 66.7,130.1 67.2,129.6 67.7,129.0 68.1,128.4 68.6,127.9 69.0,127.3 69.4,126.7 69.9,126.2 70.4,125.7 70.9,125.2 71.4,124.7 72.0,124.2 72.4,123.6 72.9,123.0 73.3,122.5 73.8,121.9 74.2,121.4 74.7,120.8 75.2,120.3 75.6,119.7 76.1,119.2 76.7,118.8 77.3,118.3 77.8,117.9 78.3,117.3 78.8,116.8 79.2,116.2 79.6,115.6 80.0,115.0 80.4,114.4 80.8,113.8 81.1,113.1 81.5,112.5 81.7,111.8 82.0,111.2 82.2,110.5 82.4,109.8 82.7,109.1 82.8,108.4 83.0,107.7 83.2,107.0 83.4,106.3 83.5,105.6 83.7,104.9 83.9,104.2 84.2,103.6 84.5,102.9 84.8,102.3 85.0,101.6 85.3,100.9 85.7,100.3 86.1,99.7 86.4,99.0 86.7,98.4 86.9,97.7 87.1,97.0 87.2,96.3 87.4,95.6 87.6,94.9 87.8,94.2 88.0,93.5 88.2,92.8 88.3,92.1 88.4,91.4 88.5,90.7 88.7,90.0 88.8,89.3 89.1,88.6 89.3,87.9 89.5,87.2 89.7,86.5 89.8,85.8 89.9,85.1 90.1,84.4 90.3,83.7 90.5,83.1 90.7,82.4 90.9,81.7 91.2,81.0 91.5,80.4 91.7,79.7 91.9,79.0 92.1,78.3 92.3,77.6 92.4,76.9 92.5,76.2 92.5,75.4 92.6,74.7 92.7,74.0 92.8,73.3 93.0,72.6 93.1,71.9 93.2,71.2 93.3,70.5 93.4,69.8 93.6,69.1 93.7,68.4 93.8,67.7 93.9,66.9 94.1,66.2 94.2,65.5 94.4,64.8 94.7,64.2 95.0,63.5 95.3,62.9 95.6,62.2 95.8,61.5 96.1,60.9 96.4,60.2 96.6,59.5 96.8,58.8 97.0,58.1 97.2,57.4 97.4,56.8 97.7,56.1 97.9,55.4 98.3,54.8 98.6,54.1 98.9,53.5 99.2,52.8 99.5,52.2 99.9,51.6 100.2,50.9 100.6,50.3 101.0,49.7 101.3,49.0 101.5,48.4 101.9,47.7 102.1,47.0 102.4,46.4 102.6,45.7 102.8,45.0 103.0,44.3 103.3,43.6 103.6,43.0 104.0,42.4 104.4,41.8 104.9,41.2 105.3,40.7 105.8,40.2 106.4,39.7 106.9,39.2 107.4,38.7 107.9,38.2 108.4,37.7 108.9,37.1 109.3,36.5 109.8,36.0 110.3,35.5 110.8,34.9 111.3,34.4 111.9,34.0 112.4,33.5 113.0,33.0 113.5,32.6 114.2,32.2 114.8,31.8 115.4,31.4 116.0,31.1 116.6,30.7 117.2,30.3 117.8,29.9 118.4,29.5 119.1,29.2 119.8,28.9 120.4,28.7 121.1,28.5 121.8,28.2 122.5,28.0 123.2,27.8 123.9,27.7 124.6,27.6 125.3,27.4 126.0,27.2 126.7,27.0 127.4,26.8 128.1,26.4 128.7,26.0 129.3,25.7 129.9,25.3 130.6,25.0 131.2,24.6 131.9,24.3 132.6,24.1 133.2,23.8 133.9,23.6 134.6,23.5 135.3,23.3 136.0,23.0 136.7,22.7 137.3,22.4 138.0,22.2 138.7,22.0 139.4,21.9 140.1,21.8 140.9,21.7 141.6,21.6 142.3,21.6 143.0,21.6 143.8,21.6 144.5,21.5 145.2,21.4 145.9,21.4 146.7,21.4 147.4,21.5 148.1,21.5 148.8,21.5 149.6,21.6 150.3,21.7 151.0,21.7 151.7,21.7 152.5,21.6 153.2,21.6 153.9,21.6 154.6,21.4 155.3,21.2 156.0,21.2 156.8,21.1 157.5,21.0 158.2,20.8 158.9,20.8 159.6,20.7 160.4,20.6 161.1,20.4 161.7,20.2 162.4,20.0 163.1,19.8 163.8,19.6 164.5,19.4 165.2,19.2 165.9,18.9 166.6,18.8 167.3,18.6 168.0,18.3 168.7,18.2 169.4,18.0 170.1,17.7 170.8,17.5 171.5,17.3 172.2,17.1 172.9,16.9 173.6,16.8 174.3,16.5 175.0,16.3 175.7,16.1 176.4,16.0 177.1,15.8 177.7,15.5 178.4,15.2 179.0,14.8 179.7,14.5 180.3,14.1 180.9,13.8 181.6,13.4 182.2,13.1 182.9,12.8 183.5,12.5 184.2,12.2 184.9,12.0 185.6,11.8 186.3,11.7 187.0,11.6 187.7,11.4 188.4,11.3 189.2,11.1 189.9,11.0 190.6,10.7 191.3,10.6 192.0,10.4 192.6,10.1 193.3,9.9 194.0,9.6 194.7,9.4 195.3,9.0 195.9,8.6 196.5,8.2 197.1,7.8 197.8,7.5 198.4,7.1 199.0,6.7 199.6,6.3 200.3,6.0 200.9,5.7 201.6,5.3 202.2,5.0 202.8,4.6 203.5,4.3 204.1,4.0 204.8,3.7 205.5,3.5 206.2,3.3 206.9,3.0 207.5,2.8 208.2,2.6 208.9,2.4 209.6,2.1 210.2,1.8 210.9,1.4 211.5,1.0 212.1,0.7 212.7,0.3 213.3,-0.2 213.9,-0.6 214.4,-1.1 214.9,-1.6 215.5,-2.0 216.1,-2.4 216.7,-2.8 217.4,-3.1 218.1,-3.4 218.7,-3.7 219.3,-4.1 219.9,-4.5 220.5,-4.9 221.1,-5.3 221.7,-5.8 222.3,-6.2 222.9,-6.6 223.5,-7.0 224.1,-7.4 224.7,-7.8 225.3,-8.1 226.0,-8.4 226.7,-8.5 227.4,-8.7 228.1,-8.9 228.8,-9.1 229.5,-9.3 230.2,-9.6 230.8,-9.9 231.5,-10.2 232.2,-10.4 232.9,-10.6 233.6,-10.8 234.3,-11.0 235.0,-11.2 235.7,-11.5 236.3,-11.8 237.0,-12.1 237.6,-12.5 238.2,-12.9 238.8,-13.3 239.4,-13.6 240.0,-14.0 240.7,-14.4 241.3,-14.7 242.0,-15.0 242.7,-15.3 243.3,-15.6 243.9,-16.1 244.4,-16.5 245.0,-16.9 245.7,-17.3 246.3,-17.7 246.9,-18.0 247.6,-18.3 248.2,-18.7 248.8,-19.1 249.4,-19.5 250.0,-19.9 250.6,-20.3 251.2,-20.8 251.8,-21.1 252.4,-21.6 252.9,-22.1 253.5,-22.5 254.0,-23.0 254.6,-23.5 255.1,-23.9 255.7,-24.4 256.3,-24.7 256.9,-25.2 257.5,-25.6 258.1,-26.0 258.7,-26.3 259.3,-26.8 259.9,-27.3 260.4,-27.7 261.0,-28.2 261.6,-28.6 262.1,-29.1 262.6,-29.6 263.2,-30.0 263.8,-30.4 264.4,-30.8 265.0,-31.2 265.7,-31.5 266.3,-31.9 266.9,-32.3 267.5,-32.8 268.1,-33.2 268.7,-33.5 269.3,-33.9 270.0,-34.2 270.6,-34.6 271.2,-34.9 271.9,-35.3 272.5,-35.6 273.2,-35.8 273.9,-36.0 274.6,-36.3 275.3,-36.5 276.0,-36.8 276.6,-37.1 277.3,-37.4 278.0,-37.5 278.7,-37.7 279.4,-38.0 280.0,-38.3 280.7,-38.5 281.4,-38.8 282.1,-39.0 282.8,-39.3 283.4,-39.6 284.1,-39.8 284.9,-39.9 285.6,-40.0 286.3,-40.2 287.0,-40.3 287.7,-40.4 288.4,-40.4 289.2,-40.5 289.9,-40.6 290.6,-40.6 291.3,-40.5 292.1,-40.5 292.8,-40.6 293.5,-40.6 294.3,-40.6 295.0,-40.6 295.7,-40.6 296.4,-40.6 297.2,-40.7 297.9,-40.8 298.6,-41.1 299.2,-41.3 299.9,-41.6 300.6,-41.8 301.3,-42.0 302.0,-42.3 302.7,-42.6 303.4,-42.7 304.1,-42.9 304.8,-43.1 305.5,-43.3 306.2,-43.5 306.9,-43.7 307.6,-43.8 308.3,-43.9 309.0,-44.0 309.7,-44.1 310.5,-44.2 311.2,-44.3 311.9,-44.5 312.6,-44.5 313.3,-44.7 314.0,-44.8 314.8,-44.9 315.5,-45.0 316.2,-45.1 316.9,-45.1 317.7,-45.1 318.4,-45.0 319.1,-45.0 319.8,-45.0 320.6,-45.1 321.3,-45.1 322.0,-45.0 322.7,-44.9 323.5,-44.8 324.2,-44.8 324.9,-44.8 325.6,-44.7 326.4,-44.7 327.1,-44.7 327.8,-44.7 328.6,-44.7 329.3,-44.8 330.0,-44.9 330.7,-44.9 331.5,-44.9 332.2,-44.9 332.9,-44.9 333.6,-44.9 334.4,-44.9 335.1,-44.9 335.8,-45.0 336.5,-45.0 337.3,-45.0 338.0,-45.0 338.7,-45.0 339.4,-45.0 340.2,-44.9 340.9,-44.9 341.6,-44.9 342.4,-44.8 343.1,-44.9 343.8,-44.9 344.5,-44.9 345.3,-45.1 346.0,-45.1 346.7,-45.2 347.4,-45.2 348.2,-45.1 348.9,-45.1 349.6,-45.0 350.3,-44.9 351.0,-44.9 351.8,-44.9 352.5,-44.9 353.2,-45.0 353.9,-45.1 354.7,-45.1 355.4,-45.2 356.1,-45.3 356.8,-45.4 357.6,-45.5 358.3,-45.6 359.0,-45.7 359.7,-46.0 360.4,-46.1 361.1,-46.3 361.8,-46.5 362.5,-46.8 363.2,-47.0 363.9,-47.2 364.6,-47.4 365.3,-47.6 366.0,-47.7 366.7,-47.9 367.4,-48.1 368.1,-48.2 368.8,-48.2 369.6,-48.2 370.3,-48.2 371.0,-48.1 371.7,-48.0 372.4,-47.8 373.2,-47.8 373.9,-47.7 374.6,-47.7 375.3,-47.7 376.1,-47.6 376.8,-47.5 377.5,-47.3 378.2,-47.2 378.9,-47.1 379.6,-46.9 380.3,-46.6 381.0,-46.5 381.7,-46.4 382.5,-46.2 383.2,-46.0 383.9,-45.9 384.6,-45.7 385.3,-45.5 385.9,-45.2 386.6,-44.9 387.3,-44.7 388.0,-44.5 388.7,-44.2 389.4,-44.0 390.1,-43.9 390.8,-43.8 391.5,-43.6 392.2,-43.5 392.9,-43.4 393.7,-43.3 394.4,-43.3 395.1,-43.2 395.8,-43.1 396.6,-43.0 397.3,-42.9 398.0,-42.8 398.7,-42.8 399.5,-42.7 400.2,-42.6 400.9,-42.6 401.6,-42.5 402.4,-42.6 403.1,-42.5 403.8,-42.6 404.5,-42.6 405.3,-42.6 406.0,-42.7 406.7,-42.8 407.4,-42.9 408.1,-43.0 408.8,-43.3 409.5,-43.6 410.1,-43.9 410.7,-44.3 411.3,-44.7 411.9,-45.1 412.5,-45.6 413.1,-45.9 413.7,-46.4 414.3,-46.8 414.9,-47.1 415.6,-47.5 416.2,-47.8 416.8,-48.2 417.4,-48.6 418.1,-48.9 418.7,-49.3 419.3,-49.8 419.9,-50.2 420.4,-50.7 420.9,-51.2 421.5,-51.6 422.1,-52.0 422.8,-52.3 423.4,-52.7 423.9,-53.2 424.5,-53.6 425.0,-54.1 425.5,-54.6 426.0,-55.2 426.4,-55.8 426.8,-56.4 427.2,-57.0 427.5,-57.6 427.9,-58.3 428.2,-58.9 428.6,-59.5 429.0,-60.1 429.4,-60.7 429.7,-61.4 430.0,-62.0 430.3,-62.7 430.6,-63.4 430.8,-64.0 431.1,-64.7 431.3,-65.4 431.6,-66.0 431.9,-66.7 432.2,-67.3 432.5,-68.0 432.7,-68.7 432.9,-69.4 433.2,-70.1 433.4,-70.7 433.7,-71.4 433.9,-72.1 434.2,-72.8 434.5,-73.4 434.9,-74.0 435.2,-74.7 435.6,-75.2 436.0,-75.9 436.4,-76.5 436.7,-77.1 437.1,-77.7 437.5,-78.3 437.9,-78.9 438.4,-79.5 438.8,-80.1 439.2,-80.7 439.7,-81.2 440.1,-81.8 440.6,-82.3 441.0,-82.9 441.4,-83.5 441.7,-84.2 442.0,-84.8 442.2,-85.5 442.3,-86.2 442.5,-86.9 442.6,-87.7 442.6,-88.4 442.8,-89.1 442.9,-89.8 443.2,-90.5 443.4,-91.1 443.6,-91.8 443.8,-92.5 443.9,-93.2 444.1,-93.9 444.3,-94.6 444.5,-95.3 444.8,-96.0 445.1,-96.6 445.5,-97.3 445.8,-97.9 446.1,-98.6 446.4,-99.2 446.7,-99.9 447.0,-100.5 447.3,-101.2 447.7,-101.8 448.0,-102.5 448.3,-103.1 448.5,-103.8 448.8,-104.4 449.1,-105.1 449.3,-105.8 449.5,-106.5 449.7,-107.2 449.9,-107.9 450.0,-108.6 450.1,-109.3 450.2,-110.0 450.3,-110.7 450.4,-111.4 450.5,-112.1 450.7,-112.8 450.8,-113.5 451.1,-114.2 451.3,-114.9 451.5,-115.6 451.9,-116.2 452.1,-116.9 452.4,-117.5 452.8,-118.2 453.0,-118.9 453.2,-119.5 453.5,-120.2 453.7,-120.9 453.9,-121.6 454.1,-122.3 454.2,-123.0 454.4,-123.7 454.6,-124.4 454.8,-125.1 455.0,-125.8 455.3,-126.4 455.7,-127.0 456.1,-127.7 456.4,-128.3 456.6,-129.0 456.8,-129.7 457.1,-130.4 457.3,-131.0 457.5,-131.8 457.6,-132.5 457.7,-133.2 457.7,-133.9 457.6,-134.6 457.7,-135.3 457.7,-136.1 457.7,-136.8 457.9,-137.5 457.9,-138.2 458.1,-138.9 458.1,-139.6 458.1,-140.3 458.1,-141.1 458.1,-141.8 458.2,-142.5 458.2,-143.2 458.2,-143.9 458.2,-144.6 458.3,-145.4 458.3,-146.1 458.4,-146.8 458.6,-147.5 458.7,-148.2 458.8,-148.9 458.8,-149.6 458.9,-150.4 458.9,-151.1 459.0,-151.8 459.2,-152.5 459.4,-153.2 459.6,-153.9 459.8,-154.6 459.9,-155.3 459.9,-156.0 459.9,-156.7 459.8,-157.4 459.8,-158.1 459.7,-158.9 459.8,-159.6 459.7,-160.3 459.6,-161.0 459.6,-161.7 459.6,-162.4 459.6,-163.2 459.6,-163.9 459.6,-164.6 459.6,-165.3 459.7,-166.0 459.9,-166.7 460.1,-167.4 460.2,-168.1 460.2,-168.9 460.3,-169.6 460.4,-170.3 460.6,-171.0 460.7,-171.7 460.8,-172.4 461.0,-173.1 461.1,-173.8 461.4,-174.5 461.7,-175.1 462.0,-175.8 462.3,-176.5 462.6,-177.1 462.9,-177.7 463.2,-178.4 463.6,-179.0 463.9,-179.7 464.3,-180.3 464.7,-180.9 465.1,-181.5 465.5,-182.1 465.9,-182.7 466.3,-183.3 466.7,-183.9 467.1,-184.5 467.5,-185.1 468.0,-185.6 468.5,-186.2 469.0,-186.7 469.5,-187.1 470.1,-187.6 470.7,-188.0 471.3,-188.4 471.9,-188.8 472.6,-189.2 473.1,-189.6 473.7,-190.1 474.2,-190.6 474.8,-190.9 475.5,-191.3 476.1,-191.6 476.7,-192.0 477.4,-192.4 478.0,-192.7 478.7,-193.1 479.3,-193.4 479.9,-193.8 480.6,-194.0 481.3,-194.2 482.0,-194.5 482.7,-194.7 483.4,-195.0 484.1,-195.2 484.7,-195.5 485.4,-195.8 486.1,-196.0 486.8,-196.2 487.5,-196.4 488.2,-196.4 489.0,-196.6 489.7,-196.7 490.4,-196.9 491.1,-197.0 491.8,-197.0 492.6,-197.0 493.3,-196.9 494.0,-196.9 494.8,-196.9 495.5,-197.0 496.2,-197.0 496.9,-197.1 497.7,-197.0 498.4,-197.0 499.1,-197.0 499.9,-197.0 500.6,-197.1 501.3,-197.3 502.0,-197.5 502.7,-197.7 503.4,-197.8 504.1,-197.9 504.9,-198.0 505.6,-198.2 506.3,-198.4 507.0,-198.6 507.7,-198.7 508.4,-198.9 509.1,-199.2 509.8,-199.4 510.4,-199.7 511.1,-200.0 511.7,-200.4 512.4,-200.7 513.0,-201.1 513.7,-201.3 514.3,-201.7 515.0,-202.0 515.7,-202.3 516.4,-202.5 517.1,-202.7 517.8,-202.9 518.5,-203.0 519.2,-203.3 519.9,-203.5 520.6,-203.6 521.3,-203.8 522.0,-203.9 522.8,-204.0 523.5,-204.1 524.2,-204.3 524.9,-204.4 525.6,-204.4 526.4,-204.5 527.1,-204.5 527.8,-204.5 528.6,-204.5 529.3,-204.7 530.0,-204.8 530.7,-205.0 531.4,-205.3 532.1,-205.5 532.8,-205.7 533.5,-206.0 534.2,-206.1 534.9,-206.4 535.6,-206.6 536.3,-206.8 536.9,-207.1 537.6,-207.4 538.2,-207.8 538.8,-208.2 539.4,-208.6 540.1,-208.9 540.7,-209.3 541.4,-209.6 542.0,-209.9 542.7,-210.2 543.4,-210.5 544.0,-210.8 544.7,-211.0 545.4,-211.3 546.1,-211.5 546.8,-211.7 547.5,-212.0 548.2,-212.2 548.9,-212.3 549.6,-212.4 550.4,-212.5 551.1,-212.5 551.8,-212.5 552.5,-212.6 553.3,-212.6 554.0,-212.7 554.7,-212.6 555.5,-212.5 556.2,-212.4 556.9,-212.3 557.6,-212.1 558.3,-212.0 559.0,-211.8 559.7,-211.6 560.4,-211.5 561.1,-211.3 561.8,-211.0 562.5,-210.7 563.1,-210.4 563.8,-210.0 564.4,-209.6 565.0,-209.2 565.5,-208.7 566.1,-208.3 566.7,-207.9 567.3,-207.5 568.0,-207.1 568.5,-206.7 569.1,-206.2 569.6,-205.7 570.2,-205.3 570.8,-204.9 571.4,-204.5 572.0,-204.0 572.6,-203.6 573.2,-203.2 573.8,-202.8 574.4,-202.4 575.0,-202.0 575.6,-201.6 576.2,-201.1 576.7,-200.7 577.2,-200.2 577.7,-199.6 578.2,-199.1 578.7,-198.5 579.1,-197.9 579.5,-197.4 580.0,-196.8 580.4,-196.2 580.8,-195.6 581.3,-195.1 581.8,-194.5 582.3,-194.0 582.8,-193.5 583.3,-193.0 583.9,-192.5 584.5,-192.1 585.1,-191.7 585.7,-191.3 586.2,-190.8 586.8,-190.4 587.4,-190.0 587.9,-189.5 588.5,-189.0 589.0,-188.6 589.6,-188.1 590.1,-187.6 590.6,-187.1 591.1,-186.5 591.6,-186.0 592.0,-185.4 592.5,-184.9 592.9,-184.3 593.3,-183.6 593.7,-183.0 594.1,-182.4 594.5,-181.8 594.8,-181.2 595.2,-180.6 595.5,-180.0 595.9,-179.3 596.2,-178.7 596.6,-178.0 597.0,-177.4 597.4,-176.9 598.0,-176.4 598.5,-175.9 599.0,-175.4 599.5,-174.9 600.1,-174.4 600.6,-173.9 601.1,-173.4 601.6,-172.9 602.1,-172.4 602.6,-171.8 603.0,-171.2 603.4,-170.6 603.8,-170.0 604.2,-169.4 604.6,-168.8 604.9,-168.1 605.2,-167.5 605.4,-166.8 605.5,-166.1 605.7,-165.4 605.8,-164.7 606.0,-164.0 606.2,-163.3 606.4,-162.6 606.5,-161.9 606.6,-161.2 606.7,-160.4 606.7,-159.7 606.7,-159.0 606.7,-158.3 606.7,-157.6 606.5,-156.9 606.4,-156.2 606.3,-155.5 606.2,-154.7 606.0,-154.0 605.8,-153.3 605.6,-152.6 605.5,-151.9 605.3,-151.2 605.2,-150.5 605.2,-149.8 605.1,-149.1 605.0,-148.4 604.8,-147.7 604.6,-147.0 604.4,-146.3 604.0,-145.7 603.7,-145.0 603.4,-144.4 603.1,-143.7 602.8,-143.1 602.4,-142.5 602.0,-141.9 601.5,-141.3 601.0,-140.8 600.6,-140.2 600.1,-139.6 599.8,-139.0 599.5,-138.4 599.2,-137.7 598.9,-137.0 598.6,-136.4 598.4,-135.7 598.1,-135.0 597.9,-134.4 597.6,-133.7 597.4,-133.0 597.1,-132.3 596.9,-131.7 596.5,-131.0 596.2,-130.4 596.0,-129.7 595.7,-129.0 595.4,-128.4 595.1,-127.7 594.8,-127.1 594.5,-126.4 594.2,-125.7 594.0,-125.0 593.8,-124.4 593.5,-123.7 593.3,-123.0 593.1,-122.3 592.9,-121.6 592.7,-120.9 592.5,-120.2 592.3,-119.5 592.2,-118.8 592.2,-118.1 592.2,-117.4 592.2,-116.7 592.2,-116.0 592.2,-115.2 592.1,-114.5 592.0,-113.8 591.8,-113.1 591.6,-112.4 591.3,-111.8 591.0,-111.1 590.8,-110.4 590.6,-109.7 590.5,-109.0 590.4,-108.3 590.3,-107.6 590.2,-106.9 590.1,-106.2 590.1,-105.4 590.1,-104.7 590.1,-104.0 590.2,-103.3 590.3,-102.6 590.3,-101.9 590.4,-101.1 590.4,-100.4 590.5,-99.7 590.4,-99.0 590.4,-98.3 590.4,-97.5 590.3,-96.8 590.3,-96.1 590.3,-95.4 590.3,-94.7 590.4,-94.0 590.4,-93.2 590.6,-92.5 590.6,-91.8 590.7,-91.1 590.7,-90.4 590.6,-89.7 590.6,-88.9 590.7,-88.2 590.6,-87.5 590.5,-86.8 590.3,-86.1 590.2,-85.4 590.1,-84.7 589.9,-84.0 589.7,-83.3 589.6,-82.6 589.5,-81.9 589.4,-81.1 589.5,-80.4 589.5,-79.7 589.6,-79.0 589.6,-78.3 589.7,-77.6 589.8,-76.8 589.7,-76.1 589.7,-75.4 589.7,-74.7 589.6,-74.0 589.5,-73.3 589.4,-72.5 589.5,-71.8 589.5,-71.1 589.5,-70.4 589.5,-69.7 589.4,-69.0 589.4,-68.2 589.4,-67.5 589.4,-66.8 589.5,-66.1 589.6,-65.4 589.8,-64.7 589.9,-64.0 590.0,-63.3 590.2,-62.6 590.4,-61.9 590.5,-61.2 590.7,-60.5 590.9,-59.8 591.0,-59.1 591.1,-58.3 591.1,-57.6 591.2,-56.9 591.2,-56.2 591.3,-55.5 591.4,-54.8 591.5,-54.1 591.5,-53.3 591.5,-52.6 591.4,-51.9 591.2,-51.2 591.1,-50.5 590.9,-49.8 590.7,-49.1 590.5,-48.4 590.4,-47.7 590.3,-47.0 590.2,-46.3 590.1,-45.6 590.0,-44.9 589.8,-44.2 589.6,-43.5 589.4,-42.8 589.2,-42.1 589.0,-41.4 588.8,-40.7 588.6,-40.0 588.4,-39.3 588.2,-38.6 587.9,-38.0 587.6,-37.3 587.5,-36.6 587.3,-35.9 587.1,-35.2 587.0,-34.5 586.8,-33.8 586.6,-33.1 586.4,-32.4 586.3,-31.7 586.1,-31.0 586.0,-30.3 585.8,-29.6 585.7,-28.9 585.5,-28.2 585.4,-27.5 585.3,-26.8 585.3,-26.1 585.3,-25.4 585.3,-24.6 585.3,-23.9 585.3,-23.2 585.4,-22.5 585.5,-21.8 585.7,-21.1 586.0,-20.4 586.2,-19.7 586.5,-19.1 586.8,-18.4 587.1,-17.7 587.3,-17.1 587.5,-16.4 587.7,-15.7 588.0,-15.0 588.3,-14.4 588.6,-13.7 589.0,-13.1 589.4,-12.5 589.7,-11.8 590.0,-11.2 590.3,-10.5 590.6,-9.9 590.8,-9.2 591.0,-8.5 591.2,-7.8 591.4,-7.1 591.6,-6.4 591.8,-5.7 592.0,-5.0 592.2,-4.4 592.4,-3.7 592.5,-2.9 592.5,-2.2 592.6,-1.5 592.7,-0.8 592.9,-0.1 593.0,0.6 593.1,1.3 593.1,2.0 593.1,2.8 593.2,3.5 593.2,4.2 593.1,4.9 593.1,5.6 593.1,6.4 593.1,7.1 593.1,7.8 593.2,8.5 593.3,9.2 593.4,9.9 593.7,10.6 594.0,11.2 594.4,11.9 594.7,12.5 595.0,13.2 595.3,13.8 595.7,14.4 596.0,15.0 596.5,15.6 596.9,16.2 597.4,16.7 598.0,17.2 598.5,17.7 599.1,18.1 599.5,18.7 600.0,19.2 600.5,19.7 600.9,20.3 601.3,20.9 601.8,21.5 602.2,22.1 602.7,22.6 603.1,23.2 603.5,23.8 603.9,24.4 604.2,25.1 604.6,25.7 605.0,26.3 605.4,26.9 605.8,27.5 606.2,28.1 606.6,28.7 607.0,29.3 607.3,29.9 607.6,30.6 608.1,31.1 608.4,31.8 608.8,32.4 609.0,33.1 609.2,33.8 609.5,34.5 609.6,35.2 609.7,35.9 609.7,36.6 609.8,37.3 609.9,38.0 610.0,38.7 610.0,39.4 610.0,40.2 609.9,40.9 609.8,41.6 609.8,42.3 609.8,43.0 609.8,43.8 609.7,44.5 609.7,45.2 609.6,45.9 609.6,46.6 609.5,47.3 609.4,48.1 609.3,48.8 609.3,49.5 609.2,50.2 609.1,50.9 608.9,51.6 608.7,52.3 608.5,53.0 608.3,53.7 608.2,54.4 607.9,55.1 607.7,55.7 607.4,56.4 607.3,57.1 607.1,57.8 607.1,58.5 607.0,59.3 606.9,60.0 606.7,60.7 606.5,61.4 606.3,62.0 606.0,62.7 605.6,63.3 605.3,64.0 605.0,64.6 604.7,65.3 604.4,65.9 604.1,66.6 603.8,67.3 603.6,67.9 603.2,68.6 602.9,69.2 602.6,69.9 602.4,70.5 602.1,71.2 601.8,71.9 601.6,72.6 601.3,73.2 601.2,73.9 601.0,74.6 600.9,75.3 600.7,76.0 600.5,76.7 600.3,77.4 600.1,78.1 599.9,78.8 599.7,79.5 599.5,80.2 599.3,80.9 599.1,81.6 599.0,82.3 598.8,83.0 598.5,83.6 598.3,84.3 598.1,85.0 598.0,85.7 597.9,86.4 597.7,87.1 597.6,87.8 597.4,88.5 597.2,89.2 597.1,89.9 597.1,90.7 597.0,91.4 597.0,92.1 596.9,92.8 596.8,93.5 596.6,94.2 596.3,94.9 596.1,95.6 595.9,96.3 595.7,96.9 595.4,97.6 595.1,98.3 594.9,99.0 594.7,99.6 594.4,100.3 594.1,101.0 593.9,101.7 593.7,102.3 593.4,103.0 593.2,103.7 592.9,104.4 592.7,105.1 592.5,105.7 592.2,106.4 592.0,107.1 591.7,107.8 591.5,108.4 591.2,109.1 590.9,109.7 590.6,110.4 590.4,111.1 590.1,111.7 589.8,112.4 589.5,113.1 589.2,113.7 588.9,114.4 588.7,115.1 588.6,115.8 588.5,116.5 588.4,117.2 588.4,117.9 588.4,118.6 588.4,119.4 588.4,120.1 588.3,120.8 588.2,121.5 588.2,122.2 588.1,122.9 588.0,123.7 587.9,124.4 587.7,125.1 587.5,125.7 587.3,126.4 587.1,127.1 586.9,127.8 586.8,128.5 586.6,129.2 586.4,129.9 586.3,130.6 586.1,131.3 585.9,132.0 585.7,132.7 585.4,133.4 585.2,134.1 585.0,134.8 584.7,135.4 584.5,136.1 584.2,136.8 584.0,137.4 583.8,138.1 583.6,138.8 583.4,139.5 583.1,140.2 583.0,140.9 582.8,141.6 582.6,142.3 582.3,143.0 582.0,143.6 581.8,144.3 581.5,145.0 581.4,145.7 581.2,146.4 581.1,147.1 580.8,147.7 580.7,148.4 580.5,149.1 580.4,149.9 580.3,150.6 580.1,151.3 579.9,152.0 579.8,152.7 579.6,153.4 579.3,154.0 579.1,154.7 578.9,155.4 578.7,156.1 578.5,156.8 578.3,157.5 578.1,158.2 578.0,158.9 577.9,159.6 577.9,160.3 577.9,161.0 578.0,161.8 578.0,162.5 578.1,163.2 578.1,163.9 578.1,164.6 578.1,165.3 578.1,166.1 578.0,166.8 577.9,167.5 577.7,168.2 577.5,168.9 577.3,169.6 577.1,170.3 577.0,171.0 576.9,171.7 576.7,172.4 576.5,173.1 576.2,173.7 576.0,174.4 575.8,175.1 575.5,175.8 575.3,176.4 575.0,177.1 574.8,177.8 574.6,178.5 574.3,179.2 574.1,179.8 573.8,180.5 573.6,181.2 573.5,181.9 573.3,182.6 573.1,183.3 573.0,184.0 573.0,184.7 572.9,185.4 572.9,186.2 572.9,186.9 572.8,187.6 572.8,188.3 572.8,189.0 572.9,189.8 573.0,190.5 573.2,191.2 573.5,191.8 573.8,192.5 574.1,193.1 574.5,193.7 575.0,194.3 575.5,194.8 576.0,195.3 576.5,195.8 577.0,196.3 577.5,196.9 577.9,197.5 578.3,198.0 578.7,198.6 579.1,199.2 579.5,199.9 579.8,200.5 580.2,201.1 580.6,201.7 581.0,202.3 581.3,202.9 581.7,203.6 582.0,204.2 582.4,204.8 582.8,205.4 583.2,206.0 583.6,206.6 584.0,207.2 584.5,207.7 584.9,208.3 585.2,209.0 585.6,209.6 585.9,210.3 586.2,210.9 586.6,211.5 586.9,212.1 587.3,212.8 587.7,213.4 588.0,214.0 588.3,214.7 588.6,215.3 589.0,215.9 589.4,216.5 589.9,217.1 590.2,217.7 590.6,218.3 591.0,218.9 591.3,219.6 591.6,220.2 592.0,220.8 592.4,221.5 592.7,222.1 593.0,222.7 593.3,223.4 593.6,224.0 593.9,224.7 594.2,225.3 594.6,226.0 594.9,226.6 595.3,227.2 595.7,227.8 596.0,228.5 596.4,229.1 596.7,229.7 597.1,230.3 597.5,230.9 597.8,231.6 598.2,232.2 598.5,232.8 599.0,233.4 599.3,234.0 599.7,234.6 600.1,235.2 600.5,235.9 600.8,236.5 601.0,237.2 601.3,237.9 601.4,238.6 601.5,239.3 601.6,240.0 601.7,240.7 601.8,241.4 601.9,242.1 602.0,242.8 602.0,243.6 602.0,244.3 601.9,245.0 601.9,245.7 601.8,246.4 601.7,247.1 601.5,247.8 601.4,248.5 601.2,249.3 601.0,249.9 600.8,250.6 600.6,251.3 600.4,252.0 600.2,252.7 600.1,253.4 599.9,254.1 599.8,254.8 599.7,255.5 599.6,256.2 599.5,257.0 599.5,257.7 599.4,258.4 599.3,259.1 599.3,259.8 599.2,260.5 599.1,261.2 599.0,262.0 598.9,262.7 598.7,263.4 598.6,264.1 598.4,264.8 598.1,265.4 597.9,266.1 597.7,266.8 597.5,267.5 597.3,268.2 597.1,268.9 596.9,269.6 596.8,270.3 596.7,271.0 596.6,271.7 596.6,272.4 596.6,273.1 596.5,273.9 596.4,274.6 596.3,275.3 596.2,276.0 596.1,276.7 596.0,277.4 595.9,278.1 595.9,278.9 595.8,279.6 595.8,280.3 595.8,281.0 595.8,281.7 595.7,282.4 595.7,283.2 595.7,283.9 595.6,284.6 595.6,285.3 595.6,286.0 595.6,286.8 595.6,287.5 595.6,288.2 595.5,288.9 595.4,289.6 595.3,290.3 595.2,291.0 595.2,291.8 595.2,292.5 595.2,293.2 595.3,293.9 595.3,294.6 595.3,295.4 595.2,296.1 595.1,296.8 595.0,297.5 595.1,298.2 595.1,298.9 595.2,299.7 595.2,300.4 595.3,301.1 595.3,301.8 595.4,302.5 595.5,303.2 595.6,303.9 595.8,304.6 596.0,305.3 596.2,306.0 596.3,306.7 596.3,307.5 596.4,308.2 596.3,308.9 596.3,309.6 596.1,310.3 596.0,311.0 595.8,311.7 595.6,312.4 595.5,313.1 595.3,313.8 595.2,314.5 595.2,315.2 595.1,316.0 595.1,316.7 595.1,317.4 595.0,318.1 595.0,318.8 595.0,319.6 595.0,320.3 594.9,321.0 594.9,321.7 594.9,322.4 594.8,323.1 594.7,323.9 594.6,324.6 594.6,325.3 594.5,326.0 594.5,326.7 594.5,327.4 594.4,328.2 594.3,328.9 594.2,329.6 594.0,330.3 593.8,331.0 593.5,331.6 593.2,332.3 592.9,332.9 592.5,333.5 592.1,334.1 591.8,334.8 591.4,335.4 591.0,336.0 590.7,336.6 590.2,337.2 589.9,337.8 589.5,338.4 589.2,339.1 588.9,339.7 588.6,340.4 588.4,341.1 588.0,341.7 587.6,342.3 587.2,342.9 586.8,343.5 586.4,344.1 586.0,344.7 585.7,345.4 585.4,346.0 584.9,346.6 584.6,347.2 584.2,347.8 583.8,348.4 583.4,348.9 582.8,349.4 582.4,350.0" fill="none" stroke="#c2462e" stroke-width="3" stroke-linejoin="round"/><circle cx="30.0" cy="248.6" r="6" fill="#0d6e6e"/><text x="40.0" y="240.6" font-size="12" fill="#123">Start</text></svg>
+<h2>Elevation</h2><svg class="profile" viewBox="0 0 640 160" role="img" aria-label="Elevation profile of Wadden 200"><polygon points="0,160 0.0,119.9 0.3,119.9 0.6,119.9 1.0,119.8 1.3,119.8 1.6,119.8 1.9,119.8 2.3,119.9 2.6,119.9 2.9,120.0 3.2,120.1 3.6,120.3 3.9,120.3 4.2,120.5 4.5,120.6 4.8,120.7 5.2,120.9 5.5,121.1 5.8,121.3 6.1,121.4 6.5,121.4 6.8,121.5 7.1,121.5 7.4,121.4 7.8,121.4 8.1,121.3 8.4,121.3 8.7,121.1 9.1,121.0 9.4,120.9 9.7,120.8 10.0,120.7 10.3,120.6 10.7,120.6 11.0,120.6 11.3,120.5 11.6,120.6 12.0,120.6 12.3,120.7 12.6,120.8 12.9,121.0 13.3,121.2 13.6,121.3 13.9,121.5 14.2,121.6 14.5,121.7 14.9,121.9 15.2,122.0 15.5,122.1 15.8,122.2 16.2,122.2 16.5,122.3 16.8,122.3 17.1,122.3 17.5,122.3 17.8,122.3 18.1,122.2 18.4,122.2 18.7,122.1 19.1,122.0 19.4,121.9 19.7,121.9 20.0,121.9 20.4,121.9 20.7,121.9 21.0,121.9 21.3,121.9 21.7,121.8 22.0,121.8 22.3,121.8 22.6,121.7 22.9,121.7 23.3,121.6 23.6,121.5 23.9,121.3 24.2,121.2 24.6,121.1 24.9,120.9 25.2,120.8 25.5,120.7 25.9,120.7 26.2,120.7 26.5,120.7 26.8,120.7 27.2,120.7 27.5,120.8 27.8,120.9 28.1,121.0 28.4,121.1 28.8,121.2 29.1,121.3 29.4,121.3 29.7,121.3 30.1,121.2 30.4,121.2 30.7,121.0 31.0,120.9 31.4,120.8 31.7,120.6 32.0,120.5 32.3,120.3 32.6,120.1 33.0,119.8 33.3,119.6 33.6,119.3 33.9,119.1 34.3,119.0 34.6,118.9 34.9,118.8 35.2,118.8 35.6,118.7 35.9,118.6 36.2,118.6 36.5,118.5 36.8,118.4 37.2,118.4 37.5,118.4 37.8,118.4 38.1,118.5 38.5,118.5 38.8,118.5 39.1,118.4 39.4,118.3 39.8,118.2 40.1,118.2 40.4,118.1 40.7,118.0 41.1,118.0 41.4,118.0 41.7,118.0 42.0,117.9 42.3,117.8 42.7,117.7 43.0,117.6 43.3,117.5 43.6,117.5 44.0,117.4 44.3,117.3 44.6,117.3 44.9,117.2 45.3,117.2 45.6,117.2 45.9,117.1 46.2,117.1 46.5,117.0 46.9,116.9 47.2,116.9 47.5,116.8 47.8,116.7 48.2,116.6 48.5,116.5 48.8,116.4 49.1,116.3 49.5,116.2 49.8,116.1 50.1,116.0 50.4,115.9 50.7,115.9 51.1,115.8 51.4,115.8 51.7,115.7 52.0,115.7 52.4,115.7 52.7,115.7 53.0,115.7 53.3,115.7 53.7,115.8 54.0,115.8 54.3,115.9 54.6,115.9 54.9,116.0 55.3,115.9 55.6,115.9 55.9,115.9 56.2,115.9 56.6,115.8 56.9,115.8 57.2,115.8 57.5,115.8 57.9,115.7 58.2,115.7 58.5,115.5 58.8,115.3 59.2,115.1 59.5,115.0 59.8,114.9 60.1,114.7 60.4,114.5 60.8,114.4 61.1,114.2 61.4,114.1 61.7,113.9 62.1,113.8 62.4,113.7 62.7,113.7 63.0,113.7 63.4,113.6 63.7,113.5 64.0,113.5 64.3,113.6 64.6,113.5 65.0,113.5 65.3,113.4 65.6,113.4 65.9,113.3 66.3,113.2 66.6,113.1 66.9,113.0 67.2,112.9 67.6,112.9 67.9,112.8 68.2,112.8 68.5,112.7 68.8,112.6 69.2,112.6 69.5,112.5 69.8,112.5 70.1,112.4 70.5,112.3 70.8,112.1 71.1,112.0 71.4,111.9 71.8,111.7 72.1,111.5 72.4,111.3 72.7,111.1 73.1,110.8 73.4,110.6 73.7,110.3 74.0,110.1 74.3,109.8 74.7,109.6 75.0,109.3 75.3,109.1 75.6,108.8 76.0,108.7 76.3,108.5 76.6,108.4 76.9,108.2 77.3,108.1 77.6,108.0 77.9,107.9 78.2,107.7 78.5,107.6 78.9,107.5 79.2,107.5 79.5,107.3 79.8,107.3 80.2,107.2 80.5,107.1 80.8,107.0 81.1,106.9 81.5,106.8 81.8,106.7 82.1,106.6 82.4,106.6 82.7,106.5 83.1,106.5 83.4,106.4 83.7,106.3 84.0,106.2 84.4,106.1 84.7,106.1 85.0,105.9 85.3,105.8 85.7,105.8 86.0,105.7 86.3,105.6 86.6,105.6 86.9,105.5 87.3,105.6 87.6,105.6 87.9,105.6 88.2,105.6 88.6,105.6 88.9,105.5 89.2,105.5 89.5,105.6 89.9,105.5 90.2,105.5 90.5,105.4 90.8,105.3 91.2,105.2 91.5,104.9 91.8,104.7 92.1,104.4 92.4,104.2 92.8,103.9 93.1,103.7 93.4,103.4 93.7,103.1 94.1,102.9 94.4,102.6 94.7,102.5 95.0,102.3 95.4,102.2 95.7,102.1 96.0,102.0 96.3,102.0 96.6,102.0 97.0,101.9 97.3,101.9 97.6,101.8 97.9,101.8 98.3,101.8 98.6,101.7 98.9,101.7 99.2,101.7 99.6,101.7 99.9,101.7 100.2,101.6 100.5,101.6 100.8,101.5 101.2,101.5 101.5,101.5 101.8,101.5 102.1,101.5 102.5,101.5 102.8,101.5 103.1,101.4 103.4,101.2 103.8,101.1 104.1,100.9 104.4,100.7 104.7,100.6 105.1,100.4 105.4,100.2 105.7,100.0 106.0,99.8 106.3,99.5 106.7,99.2 107.0,98.9 107.3,98.7 107.6,98.5 108.0,98.3 108.3,98.1 108.6,97.9 108.9,97.7 109.3,97.5 109.6,97.2 109.9,97.0 110.2,96.7 110.5,96.4 110.9,96.1 111.2,95.9 111.5,95.7 111.8,95.5 112.2,95.3 112.5,95.1 112.8,94.9 113.1,94.7 113.5,94.5 113.8,94.3 114.1,94.1 114.4,93.9 114.7,93.8 115.1,93.7 115.4,93.5 115.7,93.3 116.0,93.1 116.4,92.8 116.7,92.6 117.0,92.4 117.3,92.2 117.7,92.1 118.0,91.9 118.3,91.8 118.6,91.7 118.9,91.5 119.3,91.3 119.6,91.2 119.9,91.2 120.2,91.1 120.6,91.1 120.9,91.2 121.2,91.2 121.5,91.2 121.9,91.2 122.2,91.2 122.5,91.1 122.8,91.0 123.2,91.0 123.5,91.0 123.8,90.9 124.1,90.9 124.4,90.9 124.8,90.9 125.1,90.9 125.4,90.8 125.7,90.8 126.1,90.8 126.4,90.8 126.7,90.8 127.0,90.8 127.4,90.7 127.7,90.6 128.0,90.5 128.3,90.3 128.6,90.1 129.0,89.9 129.3,89.6 129.6,89.4 129.9,89.1 130.3,88.9 130.6,88.6 130.9,88.3 131.2,88.1 131.6,87.9 131.9,87.7 132.2,87.5 132.5,87.3 132.8,87.2 133.2,87.0 133.5,86.8 133.8,86.6 134.1,86.4 134.5,86.2 134.8,86.0 135.1,85.8 135.4,85.7 135.8,85.5 136.1,85.3 136.4,85.2 136.7,85.0 137.1,84.8 137.4,84.7 137.7,84.6 138.0,84.4 138.3,84.3 138.7,84.1 139.0,83.9 139.3,83.7 139.6,83.6 140.0,83.4 140.3,83.2 140.6,83.1 140.9,82.8 141.3,82.6 141.6,82.4 141.9,82.2 142.2,82.0 142.5,81.9 142.9,81.8 143.2,81.7 143.5,81.5 143.8,81.4 144.2,81.2 144.5,81.1 144.8,81.0 145.1,80.9 145.5,80.8 145.8,80.7 146.1,80.6 146.4,80.5 146.7,80.3 147.1,80.1 147.4,79.9 147.7,79.8 148.0,79.6 148.4,79.4 148.7,79.2 149.0,78.9 149.3,78.6 149.7,78.3 150.0,78.0 150.3,77.7 150.6,77.4 150.9,77.1 151.3,76.8 151.6,76.5 151.9,76.2 152.2,75.9 152.6,75.7 152.9,75.4 153.2,75.3 153.5,75.1 153.9,74.9 154.2,74.7 154.5,74.6 154.8,74.4 155.2,74.3 155.5,74.2 155.8,74.1 156.1,74.0 156.4,73.9 156.8,73.8 157.1,73.7 157.4,73.4 157.7,73.3 158.1,73.1 158.4,73.0 158.7,72.9 159.0,72.7 159.4,72.5 159.7,72.4 160.0,72.2 160.3,72.0 160.6,71.9 161.0,71.8 161.3,71.8 161.6,71.7 161.9,71.6 162.3,71.5 162.6,71.4 162.9,71.2 163.2,71.1 163.6,71.1 163.9,71.0 164.2,70.9 164.5,70.7 164.8,70.6 165.2,70.4 165.5,70.3 165.8,70.1 166.1,70.0 166.5,69.8 166.8,69.6 167.1,69.5 167.4,69.3 167.8,69.1 168.1,68.9 168.4,68.7 168.7,68.5 169.1,68.4 169.4,68.2 169.7,68.1 170.0,67.9 170.3,67.7 170.7,67.6 171.0,67.4 171.3,67.2 171.6,67.1 172.0,66.9 172.3,66.7 172.6,66.6 172.9,66.5 173.3,66.3 173.6,66.2 173.9,66.0 174.2,65.9 174.5,65.9 174.9,65.9 175.2,65.8 175.5,65.8 175.8,65.8 176.2,65.7 176.5,65.7 176.8,65.6 177.1,65.5 177.5,65.4 177.8,65.3 178.1,65.3 178.4,65.1 178.7,64.9 179.1,64.8 179.4,64.6 179.7,64.4 180.0,64.2 180.4,64.1 180.7,63.9 181.0,63.9 181.3,63.8 181.7,63.7 182.0,63.7 182.3,63.6 182.6,63.6 182.9,63.6 183.3,63.6 183.6,63.5 183.9,63.5 184.2,63.4 184.6,63.3 184.9,63.2 185.2,63.1 185.5,62.9 185.9,62.8 186.2,62.6 186.5,62.4 186.8,62.3 187.2,62.2 187.5,62.1 187.8,62.0 188.1,61.9 188.4,61.8 188.8,61.8 189.1,61.8 189.4,61.7 189.7,61.7 190.1,61.6 190.4,61.6 190.7,61.5 191.0,61.4 191.4,61.3 191.7,61.3 192.0,61.2 192.3,61.1 192.6,61.1 193.0,61.0 193.3,60.9 193.6,60.8 193.9,60.8 194.3,60.7 194.6,60.6 194.9,60.5 195.2,60.4 195.6,60.3 195.9,60.2 196.2,60.2 196.5,60.1 196.8,60.0 197.2,60.0 197.5,60.1 197.8,60.1 198.1,60.3 198.5,60.4 198.8,60.5 199.1,60.6 199.4,60.8 199.8,60.9 200.1,61.0 200.4,61.1 200.7,61.2 201.1,61.4 201.4,61.5 201.7,61.6 202.0,61.7 202.3,61.8 202.7,61.9 203.0,62.0 203.3,62.0 203.6,62.1 204.0,62.2 204.3,62.3 204.6,62.4 204.9,62.5 205.3,62.6 205.6,62.6 205.9,62.6 206.2,62.6 206.5,62.6 206.9,62.5 207.2,62.5 207.5,62.4 207.8,62.4 208.2,62.4 208.5,62.3 208.8,62.3 209.1,62.2 209.5,62.1 209.8,62.1 210.1,62.0 210.4,62.0 210.7,62.1 211.1,62.2 211.4,62.3 211.7,62.4 212.0,62.5 212.4,62.6 212.7,62.7 213.0,62.8 213.3,62.9 213.7,63.1 214.0,63.2 214.3,63.4 214.6,63.5 214.9,63.7 215.3,63.9 215.6,64.0 215.9,64.2 216.2,64.4 216.6,64.6 216.9,64.9 217.2,65.1 217.5,65.4 217.9,65.6 218.2,65.7 218.5,65.9 218.8,66.0 219.2,66.0 219.5,66.1 219.8,66.2 220.1,66.3 220.4,66.3 220.8,66.3 221.1,66.3 221.4,66.2 221.7,66.2 222.1,66.2 222.4,66.3 222.7,66.3 223.0,66.3 223.4,66.3 223.7,66.3 224.0,66.3 224.3,66.3 224.6,66.2 225.0,66.2 225.3,66.1 225.6,66.1 225.9,66.0 226.3,65.8 226.6,65.7 226.9,65.6 227.2,65.4 227.6,65.3 227.9,65.3 228.2,65.2 228.5,65.1 228.8,65.0 229.2,64.9 229.5,64.8 229.8,64.7 230.1,64.6 230.5,64.6 230.8,64.6 231.1,64.5 231.4,64.5 231.8,64.5 232.1,64.5 232.4,64.5 232.7,64.6 233.1,64.6 233.4,64.6 233.7,64.7 234.0,64.8 234.3,64.8 234.7,64.9 235.0,65.0 235.3,65.0 235.6,65.1 236.0,65.1 236.3,65.2 236.6,65.3 236.9,65.4 237.3,65.5 237.6,65.6 237.9,65.7 238.2,65.8 238.5,65.9 238.9,66.0 239.2,66.0 239.5,66.1 239.8,66.2 240.2,66.4 240.5,66.5 240.8,66.6 241.1,66.8 241.5,66.9 241.8,67.0 242.1,67.2 242.4,67.3 242.7,67.5 243.1,67.7 243.4,67.9 243.7,68.0 244.0,68.0 244.4,68.0 244.7,68.1 245.0,68.1 245.3,68.1 245.7,68.1 246.0,68.0 246.3,68.0 246.6,67.9 246.9,67.8 247.3,67.8 247.6,67.7 247.9,67.8 248.2,67.8 248.6,67.8 248.9,67.9 249.2,67.9 249.5,67.9 249.9,67.9 250.2,68.0 250.5,68.0 250.8,68.0 251.2,68.1 251.5,68.1 251.8,68.0 252.1,68.0 252.4,67.9 252.8,67.9 253.1,67.8 253.4,67.8 253.7,67.8 254.1,67.8 254.4,67.8 254.7,67.8 255.0,67.8 255.4,67.9 255.7,68.0 256.0,68.1 256.3,68.3 256.6,68.5 257.0,68.7 257.3,68.9 257.6,69.1 257.9,69.2 258.3,69.4 258.6,69.6 258.9,69.7 259.2,69.8 259.6,69.9 259.9,70.0 260.2,70.0 260.5,70.1 260.8,70.1 261.2,70.1 261.5,70.1 261.8,70.1 262.1,70.2 262.5,70.2 262.8,70.2 263.1,70.3 263.4,70.3 263.8,70.5 264.1,70.6 264.4,70.7 264.7,70.8 265.1,70.9 265.4,70.9 265.7,70.9 266.0,71.0 266.3,71.0 266.7,71.1 267.0,71.2 267.3,71.4 267.6,71.5 268.0,71.5 268.3,71.6 268.6,71.7 268.9,71.8 269.3,72.0 269.6,72.1 269.9,72.3 270.2,72.5 270.5,72.6 270.9,72.8 271.2,72.9 271.5,73.0 271.8,73.2 272.2,73.3 272.5,73.4 272.8,73.6 273.1,73.7 273.5,73.9 273.8,74.0 274.1,74.1 274.4,74.2 274.7,74.3 275.1,74.4 275.4,74.5 275.7,74.5 276.0,74.6 276.4,74.7 276.7,74.8 277.0,74.9 277.3,75.0 277.7,75.1 278.0,75.2 278.3,75.3 278.6,75.6 278.9,75.8 279.3,76.1 279.6,76.3 279.9,76.6 280.2,76.8 280.6,77.0 280.9,77.1 281.2,77.2 281.5,77.3 281.9,77.4 282.2,77.4 282.5,77.5 282.8,77.6 283.2,77.6 283.5,77.7 283.8,77.7 284.1,77.8 284.4,78.0 284.8,78.2 285.1,78.4 285.4,78.6 285.7,78.8 286.1,79.1 286.4,79.3 286.7,79.5 287.0,79.6 287.4,79.7 287.7,79.9 288.0,80.1 288.3,80.2 288.6,80.3 289.0,80.4 289.3,80.6 289.6,80.8 289.9,81.0 290.3,81.1 290.6,81.4 290.9,81.6 291.2,81.8 291.6,81.9 291.9,82.1 292.2,82.3 292.5,82.5 292.8,82.7 293.2,82.9 293.5,83.0 293.8,83.2 294.1,83.3 294.5,83.4 294.8,83.5 295.1,83.6 295.4,83.7 295.8,84.0 296.1,84.2 296.4,84.4 296.7,84.6 297.1,84.8 297.4,84.9 297.7,85.0 298.0,85.2 298.3,85.4 298.7,85.6 299.0,85.9 299.3,86.1 299.6,86.2 300.0,86.4 300.3,86.5 300.6,86.6 300.9,86.8 301.3,87.0 301.6,87.2 301.9,87.4 302.2,87.5 302.5,87.7 302.9,87.9 303.2,88.1 303.5,88.3 303.8,88.5 304.2,88.8 304.5,88.9 304.8,89.1 305.1,89.2 305.5,89.4 305.8,89.6 306.1,89.8 306.4,90.0 306.7,90.2 307.1,90.4 307.4,90.5 307.7,90.6 308.0,90.8 308.4,90.9 308.7,91.1 309.0,91.3 309.3,91.5 309.7,91.7 310.0,91.8 310.3,92.0 310.6,92.2 310.9,92.4 311.3,92.6 311.6,92.8 311.9,93.1 312.2,93.3 312.6,93.6 312.9,93.8 313.2,94.0 313.5,94.3 313.9,94.6 314.2,94.8 314.5,94.9 314.8,95.1 315.2,95.3 315.5,95.4 315.8,95.4 316.1,95.5 316.4,95.6 316.8,95.7 317.1,95.8 317.4,95.8 317.7,95.9 318.1,96.0 318.4,96.1 318.7,96.1 319.0,96.2 319.4,96.3 319.7,96.4 320.0,96.6 320.3,96.7 320.6,96.9 321.0,97.0 321.3,97.1 321.6,97.3 321.9,97.4 322.3,97.6 322.6,97.8 322.9,98.1 323.2,98.3 323.6,98.6 323.9,98.8 324.2,99.1 324.5,99.3 324.8,99.6 325.2,99.9 325.5,100.2 325.8,100.4 326.1,100.6 326.5,100.8 326.8,101.0 327.1,101.2 327.4,101.4 327.8,101.7 328.1,101.9 328.4,102.0 328.7,102.3 329.1,102.5 329.4,102.7 329.7,102.9 330.0,103.2 330.3,103.5 330.7,103.8 331.0,104.1 331.3,104.4 331.6,104.6 332.0,104.8 332.3,105.0 332.6,105.3 332.9,105.4 333.3,105.6 333.6,105.8 333.9,106.0 334.2,106.1 334.5,106.3 334.9,106.4 335.2,106.6 335.5,106.8 335.8,107.1 336.2,107.4 336.5,107.7 336.8,108.1 337.1,108.4 337.5,108.6 337.8,108.9 338.1,109.1 338.4,109.4 338.7,109.7 339.1,109.9 339.4,110.2 339.7,110.4 340.0,110.6 340.4,110.7 340.7,110.8 341.0,111.0 341.3,111.2 341.7,111.3 342.0,111.5 342.3,111.6 342.6,111.8 342.9,112.0 343.3,112.2 343.6,112.4 343.9,112.5 344.2,112.7 344.6,112.9 344.9,113.1 345.2,113.3 345.5,113.5 345.9,113.8 346.2,114.0 346.5,114.3 346.8,114.5 347.2,114.7 347.5,114.9 347.8,115.1 348.1,115.5 348.4,115.7 348.8,116.0 349.1,116.4 349.4,116.7 349.7,117.0 350.1,117.4 350.4,117.8 350.7,118.2 351.0,118.5 351.4,118.9 351.7,119.3 352.0,119.6 352.3,119.9 352.6,120.2 353.0,120.5 353.3,120.8 353.6,121.1 353.9,121.3 354.3,121.5 354.6,121.7 354.9,121.9 355.2,122.1 355.6,122.3 355.9,122.5 356.2,122.6 356.5,122.8 356.8,123.0 357.2,123.2 357.5,123.4 357.8,123.6 358.1,123.7 358.5,123.9 358.8,124.1 359.1,124.2 359.4,124.2 359.8,124.3 360.1,124.5 360.4,124.7 360.7,124.9 361.1,125.1 361.4,125.3 361.7,125.4 362.0,125.6 362.3,125.7 362.7,125.8 363.0,125.9 363.3,126.1 363.6,126.2 364.0,126.3 364.3,126.4 364.6,126.4 364.9,126.4 365.3,126.3 365.6,126.3 365.9,126.4 366.2,126.4 366.5,126.4 366.9,126.4 367.2,126.4 367.5,126.5 367.8,126.6 368.2,126.7 368.5,126.8 368.8,126.9 369.1,127.1 369.5,127.3 369.8,127.5 370.1,127.7 370.4,127.9 370.7,128.1 371.1,128.4 371.4,128.7 371.7,128.9 372.0,129.2 372.4,129.4 372.7,129.6 373.0,129.8 373.3,129.9 373.7,130.1 374.0,130.2 374.3,130.3 374.6,130.5 374.9,130.5 375.3,130.6 375.6,130.7 375.9,130.8 376.2,131.0 376.6,131.1 376.9,131.2 377.2,131.3 377.5,131.4 377.9,131.6 378.2,131.7 378.5,131.7 378.8,131.8 379.2,131.9 379.5,132.0 379.8,132.1 380.1,132.2 380.4,132.3 380.8,132.4 381.1,132.4 381.4,132.5 381.7,132.7 382.1,132.8 382.4,133.0 382.7,133.2 383.0,133.4 383.4,133.6 383.7,133.8 384.0,133.9 384.3,134.0 384.6,134.2 385.0,134.3 385.3,134.4 385.6,134.4 385.9,134.5 386.3,134.6 386.6,134.6 386.9,134.6 387.2,134.6 387.6,134.7 387.9,134.7 388.2,134.8 388.5,134.8 388.8,134.8 389.2,134.9 389.5,135.0 389.8,135.1 390.1,135.1 390.5,135.2 390.8,135.2 391.1,135.2 391.4,135.3 391.8,135.3 392.1,135.3 392.4,135.4 392.7,135.5 393.1,135.6 393.4,135.7 393.7,135.8 394.0,136.0 394.3,136.1 394.7,136.3 395.0,136.4 395.3,136.7 395.6,136.8 396.0,137.1 396.3,137.2 396.6,137.4 396.9,137.5 397.3,137.6 397.6,137.8 397.9,137.9 398.2,138.1 398.5,138.3 398.9,138.6 399.2,138.8 399.5,139.0 399.8,139.2 400.2,139.4 400.5,139.6 400.8,139.8 401.1,140.1 401.5,140.3 401.8,140.5 402.1,140.7 402.4,140.9 402.7,141.0 403.1,141.1 403.4,141.2 403.7,141.3 404.0,141.4 404.4,141.5 404.7,141.6 405.0,141.6 405.3,141.7 405.7,141.7 406.0,141.8 406.3,141.9 406.6,141.9 406.9,142.0 407.3,142.1 407.6,142.2 407.9,142.4 408.2,142.5 408.6,142.7 408.9,142.9 409.2,143.1 409.5,143.2 409.9,143.4 410.2,143.5 410.5,143.6 410.8,143.7 411.2,143.8 411.5,143.9 411.8,144.0 412.1,144.0 412.4,144.0 412.8,143.9 413.1,143.9 413.4,143.9 413.7,143.8 414.1,143.9 414.4,143.8 414.7,143.8 415.0,143.7 415.4,143.6 415.7,143.6 416.0,143.5 416.3,143.4 416.6,143.3 417.0,143.2 417.3,143.1 417.6,142.9 417.9,142.8 418.3,142.6 418.6,142.5 418.9,142.4 419.2,142.3 419.6,142.2 419.9,142.1 420.2,142.1 420.5,142.1 420.8,142.1 421.2,142.1 421.5,142.2 421.8,142.4 422.1,142.5 422.5,142.6 422.8,142.7 423.1,142.8 423.4,142.9 423.8,143.0 424.1,143.1 424.4,143.2 424.7,143.2 425.1,143.3 425.4,143.4 425.7,143.4 426.0,143.3 426.3,143.3 426.7,143.4 427.0,143.4 427.3,143.5 427.6,143.5 428.0,143.5 428.3,143.5 428.6,143.5 428.9,143.4 429.3,143.4 429.6,143.4 429.9,143.4 430.2,143.4 430.5,143.4 430.9,143.3 431.2,143.2 431.5,143.1 431.8,143.1 432.2,143.1 432.5,143.1 432.8,143.1 433.1,143.1 433.5,143.1 433.8,143.1 434.1,143.2 434.4,143.2 434.7,143.2 435.1,143.2 435.4,143.2 435.7,143.2 436.0,143.2 436.4,143.1 436.7,143.0 437.0,142.9 437.3,142.7 437.7,142.5 438.0,142.4 438.3,142.2 438.6,142.0 438.9,141.8 439.3,141.6 439.6,141.4 439.9,141.1 440.2,140.9 440.6,140.7 440.9,140.5 441.2,140.4 441.5,140.3 441.9,140.1 442.2,140.0 442.5,139.9 442.8,139.8 443.2,139.7 443.5,139.6 443.8,139.6 444.1,139.5 444.4,139.5 444.8,139.4 445.1,139.3 445.4,139.2 445.7,139.1 446.1,139.1 446.4,139.1 446.7,139.1 447.0,139.0 447.4,139.0 447.7,138.9 448.0,138.9 448.3,138.9 448.6,138.8 449.0,138.8 449.3,138.8 449.6,138.8 449.9,138.7 450.3,138.7 450.6,138.5 450.9,138.4 451.2,138.2 451.6,138.2 451.9,138.1 452.2,138.1 452.5,138.0 452.8,137.9 453.2,137.9 453.5,137.9 453.8,137.8 454.1,137.8 454.5,137.8 454.8,137.8 455.1,137.9 455.4,137.9 455.8,137.8 456.1,137.7 456.4,137.6 456.7,137.6 457.1,137.5 457.4,137.5 457.7,137.4 458.0,137.4 458.3,137.3 458.7,137.3 459.0,137.2 459.3,137.2 459.6,137.2 460.0,137.1 460.3,137.1 460.6,137.0 460.9,136.9 461.3,136.8 461.6,136.7 461.9,136.5 462.2,136.4 462.5,136.2 462.9,136.0 463.2,135.8 463.5,135.6 463.8,135.4 464.2,135.2 464.5,135.0 464.8,134.8 465.1,134.7 465.5,134.5 465.8,134.4 466.1,134.2 466.4,134.0 466.7,133.9 467.1,133.8 467.4,133.7 467.7,133.6 468.0,133.5 468.4,133.5 468.7,133.4 469.0,133.4 469.3,133.3 469.7,133.3 470.0,133.2 470.3,133.2 470.6,133.1 470.9,133.0 471.3,132.8 471.6,132.7 471.9,132.6 472.2,132.4 472.6,132.2 472.9,132.1 473.2,132.0 473.5,131.9 473.9,131.8 474.2,131.6 474.5,131.5 474.8,131.4 475.2,131.2 475.5,131.1 475.8,131.0 476.1,130.8 476.4,130.6 476.8,130.5 477.1,130.4 477.4,130.2 477.7,130.1 478.1,129.9 478.4,129.8 478.7,129.7 479.0,129.6 479.4,129.6 479.7,129.5 480.0,129.4 480.3,129.2 480.6,129.1 481.0,128.9 481.3,128.7 481.6,128.4 481.9,128.2 482.3,127.9 482.6,127.6 482.9,127.3 483.2,127.0 483.6,126.7 483.9,126.4 484.2,126.2 484.5,125.9 484.8,125.7 485.2,125.4 485.5,125.2 485.8,125.0 486.1,124.8 486.5,124.7 486.8,124.5 487.1,124.3 487.4,124.2 487.8,124.1 488.1,123.9 488.4,123.8 488.7,123.7 489.1,123.6 489.4,123.5 489.7,123.4 490.0,123.3 490.3,123.2 490.7,123.0 491.0,122.9 491.3,122.8 491.6,122.7 492.0,122.5 492.3,122.3 492.6,122.1 492.9,121.9 493.3,121.8 493.6,121.6 493.9,121.3 494.2,121.1 494.5,120.8 494.9,120.6 495.2,120.3 495.5,120.0 495.8,119.7 496.2,119.4 496.5,119.2 496.8,118.9 497.1,118.6 497.5,118.3 497.8,118.0 498.1,117.7 498.4,117.4 498.7,117.1 499.1,116.7 499.4,116.5 499.7,116.2 500.0,116.0 500.4,115.7 500.7,115.5 501.0,115.2 501.3,115.0 501.7,114.8 502.0,114.6 502.3,114.4 502.6,114.2 502.9,114.0 503.3,113.9 503.6,113.7 503.9,113.6 504.2,113.5 504.6,113.4 504.9,113.3 505.2,113.2 505.5,113.1 505.9,113.0 506.2,112.8 506.5,112.8 506.8,112.7 507.2,112.6 507.5,112.5 507.8,112.4 508.1,112.3 508.4,112.2 508.8,112.1 509.1,112.0 509.4,111.9 509.7,111.7 510.1,111.6 510.4,111.4 510.7,111.2 511.0,111.1 511.4,111.0 511.7,110.9 512.0,110.7 512.3,110.6 512.6,110.4 513.0,110.2 513.3,109.9 513.6,109.7 513.9,109.5 514.3,109.3 514.6,109.1 514.9,108.9 515.2,108.7 515.6,108.5 515.9,108.2 516.2,108.0 516.5,107.8 516.8,107.7 517.2,107.5 517.5,107.4 517.8,107.3 518.1,107.2 518.5,107.1 518.8,106.9 519.1,106.9 519.4,106.9 519.8,106.8 520.1,106.7 520.4,106.7 520.7,106.7 521.1,106.6 521.4,106.6 521.7,106.5 522.0,106.4 522.3,106.4 522.7,106.4 523.0,106.3 523.3,106.2 523.6,106.1 524.0,106.0 524.3,105.8 524.6,105.5 524.9,105.3 525.3,105.1 525.6,104.9 525.9,104.8 526.2,104.5 526.5,104.3 526.9,104.1 527.2,103.8 527.5,103.6 527.8,103.3 528.2,103.1 528.5,102.8 528.8,102.6 529.1,102.3 529.5,102.0 529.8,101.7 530.1,101.4 530.4,101.1 530.7,100.8 531.1,100.6 531.4,100.3 531.7,100.1 532.0,99.9 532.4,99.7 532.7,99.5 533.0,99.3 533.3,99.1 533.7,98.9 534.0,98.7 534.3,98.4 534.6,98.2 534.9,98.0 535.3,97.8 535.6,97.7 535.9,97.5 536.2,97.4 536.6,97.3 536.9,97.2 537.2,97.1 537.5,97.0 537.9,96.9 538.2,96.9 538.5,96.9 538.8,96.9 539.2,96.8 539.5,96.8 539.8,96.7 540.1,96.6 540.4,96.4 540.8,96.3 541.1,96.1 541.4,95.9 541.7,95.8 542.1,95.6 542.4,95.4 542.7,95.2 543.0,95.0 543.4,94.8 543.7,94.6 544.0,94.3 544.3,94.0 544.6,93.7 545.0,93.4 545.3,93.0 545.6,92.7 545.9,92.3 546.3,92.0 546.6,91.7 546.9,91.3 547.2,91.0 547.6,90.6 547.9,90.3 548.2,90.0 548.5,89.7 548.8,89.4 549.2,89.1 549.5,88.9 549.8,88.7 550.1,88.5 550.5,88.2 550.8,88.0 551.1,87.7 551.4,87.5 551.8,87.2 552.1,87.0 552.4,86.8 552.7,86.7 553.1,86.6 553.4,86.5 553.7,86.3 554.0,86.2 554.3,86.1 554.7,86.0 555.0,85.9 555.3,85.8 555.6,85.7 556.0,85.7 556.3,85.6 556.6,85.5 556.9,85.4 557.3,85.2 557.6,85.1 557.9,84.9 558.2,84.8 558.5,84.6 558.9,84.5 559.2,84.4 559.5,84.3 559.8,84.2 560.2,84.1 560.5,84.0 560.8,83.8 561.1,83.8 561.5,83.7 561.8,83.6 562.1,83.6 562.4,83.5 562.7,83.4 563.1,83.4 563.4,83.3 563.7,83.3 564.0,83.2 564.4,83.1 564.7,82.9 565.0,82.8 565.3,82.7 565.7,82.6 566.0,82.5 566.3,82.4 566.6,82.4 566.9,82.3 567.3,82.3 567.6,82.3 567.9,82.3 568.2,82.3 568.6,82.3 568.9,82.3 569.2,82.3 569.5,82.3 569.9,82.2 570.2,82.2 570.5,82.1 570.8,82.0 571.2,81.8 571.5,81.7 571.8,81.5 572.1,81.3 572.4,81.1 572.8,80.9 573.1,80.7 573.4,80.4 573.7,80.2 574.1,80.0 574.4,79.8 574.7,79.5 575.0,79.3 575.4,79.1 575.7,78.8 576.0,78.6 576.3,78.3 576.6,78.1 577.0,77.9 577.3,77.8 577.6,77.7 577.9,77.6 578.3,77.5 578.6,77.5 578.9,77.5 579.2,77.5 579.6,77.4 579.9,77.4 580.2,77.3 580.5,77.2 580.8,77.1 581.2,77.0 581.5,76.9 581.8,76.8 582.1,76.7 582.5,76.5 582.8,76.3 583.1,76.1 583.4,75.9 583.8,75.8 584.1,75.6 584.4,75.5 584.7,75.4 585.1,75.3 585.4,75.3 585.7,75.3 586.0,75.2 586.3,75.1 586.7,75.1 587.0,75.1 587.3,75.2 587.6,75.2 588.0,75.2 588.3,75.2 588.6,75.1 588.9,75.1 589.3,75.1 589.6,75.0 589.9,74.9 590.2,74.9 590.5,74.8 590.9,74.7 591.2,74.7 591.5,74.5 591.8,74.4 592.2,74.2 592.5,74.1 592.8,74.0 593.1,73.9 593.5,73.9 593.8,73.8 594.1,73.7 594.4,73.6 594.7,73.4 595.1,73.3 595.4,73.1 595.7,73.0 596.0,72.9 596.4,72.8 596.7,72.8 597.0,72.7 597.3,72.6 597.7,72.5 598.0,72.4 598.3,72.3 598.6,72.2 598.9,72.1 599.3,72.0 599.6,72.0 599.9,72.0 600.2,71.9 600.6,71.9 600.9,71.9 601.2,71.9 601.5,71.8 601.9,71.7 602.2,71.6 602.5,71.5 602.8,71.5 603.2,71.4 603.5,71.3 603.8,71.2 604.1,71.1 604.4,71.0 604.8,70.8 605.1,70.7 605.4,70.5 605.7,70.4 606.1,70.3 606.4,70.2 606.7,70.2 607.0,70.1 607.4,70.1 607.7,70.1 608.0,70.1 608.3,70.0 608.6,70.0 609.0,70.0 609.3,69.8 609.6,69.8 609.9,69.7 610.3,69.6 610.6,69.5 610.9,69.4 611.2,69.3 611.6,69.2 611.9,69.1 612.2,69.0 612.5,68.9 612.8,68.8 613.2,68.8 613.5,68.8 613.8,68.8 614.1,68.8 614.5,68.8 614.8,68.8 615.1,68.9 615.4,68.9 615.8,69.0 616.1,68.9 616.4,68.9 616.7,68.8 617.1,68.7 617.4,68.7 617.7,68.6 618.0,68.4 618.3,68.3 618.7,68.1 619.0,68.0 619.3,67.8 619.6,67.7 620.0,67.6 620.3,67.5 620.6,67.4 620.9,67.4 621.3,67.3 621.6,67.2 621.9,67.1 622.2,67.0 622.5,66.9 622.9,66.7 623.2,66.5 623.5,66.4 623.8,66.3 624.2,66.1 624.5,66.0 624.8,65.9 625.1,65.9 625.5,65.8 625.8,65.8 626.1,65.8 626.4,65.8 626.7,65.8 627.1,65.9 627.4,66.0 627.7,66.1 628.0,66.2 628.4,66.3 628.7,66.3 629.0,66.4 629.3,66.5 629.7,66.6 630.0,66.7 630.3,66.8 630.6,66.9 630.9,67.0 631.3,67.2 631.6,67.3 631.9,67.4 632.2,67.6 632.6,67.7 632.9,67.9 633.2,68.0 633.5,68.2 633.9,68.3 634.2,68.6 634.5,68.8 634.8,68.9 635.2,69.1 635.5,69.2 635.8,69.2 636.1,69.3 636.4,69.3 636.8,69.3 637.1,69.3 637.4,69.4 637.7,69.4 638.1,69.4 638.4,69.4 638.7,69.3 639.0,69.3 639.4,69.3 639.7,69.3 640.0,69.4 640,160" fill="#cfe6e3"/><polyline points="0.0,119.9 0.3,119.9 0.6,119.9 1.0,119.8 1.3,119.8 1.6,119.8 1.9,119.8 2.3,119.9 2.6,119.9 2.9,120.0 3.2,120.1 3.6,120.3 3.9,120.3 4.2,120.5 4.5,120.6 4.8,120.7 5.2,120.9 5.5,121.1 5.8,121.3 6.1,121.4 6.5,121.4 6.8,121.5 7.1,121.5 7.4,121.4 7.8,121.4 8.1,121.3 8.4,121.3 8.7,121.1 9.1,121.0 9.4,120.9 9.7,120.8 10.0,120.7 10.3,120.6 10.7,120.6 11.0,120.6 11.3,120.5 11.6,120.6 12.0,120.6 12.3,120.7 12.6,120.8 12.9,121.0 13.3,121.2 13.6,121.3 13.9,121.5 14.2,121.6 14.5,121.7 14.9,121.9 15.2,122.0 15.5,122.1 15.8,122.2 16.2,122.2 16.5,122.3 16.8,122.3 17.1,122.3 17.5,122.3 17.8,122.3 18.1,122.2 18.4,122.2 18.7,122.1 19.1,122.0 19.4,121.9 19.7,121.9 20.0,121.9 20.4,121.9 20.7,121.9 21.0,121.9 21.3,121.9 21.7,121.8 22.0,121.8 22.3,121.8 22.6,121.7 22.9,121.7 23.3,121.6 23.6,121.5 23.9,121.3 24.2,121.2 24.6,121.1 24.9,120.9 25.2,120.8 25.5,120.7 25.9,120.7 26.2,120.7 26.5,120.7 26.8,120.7 27.2,120.7 27.5,120.8 27.8,120.9 28.1,121.0 28.4,121.1 28.8,121.2 29.1,121.3 29.4,121.3 29.7,121.3 30.1,121.2 30.4,121.2 30.7,121.0 31.0,120.9 31.4,120.8 31.7,120.6 32.0,120.5 32.3,120.3 32.6,120.1 33.0,119.8 33.3,119.6 33.6,119.3 33.9,119.1 34.3,119.0 34.6,118.9 34.9,118.8 35.2,118.8 35.6,118.7 35.9,118.6 36.2,118.6 36.5,118.5 36.8,118.4 37.2,118.4 37.5,118.4 37.8,118.4 38.1,118.5 38.5,118.5 38.8,118.5 39.1,118.4 39.4,118.3 39.8,118.2 40.1,118.2 40.4,118.1 40.7,118.0 41.1,118.0 41.4,118.0 41.7,118.0 42.0,117.9 42.3,117.8 42.7,117.7 43.0,117.6 43.3,117.5 43.6,117.5 44.0,117.4 44.3,117.3 44.6,117.3 44.9,117.2 45.3,117.2 45.6,117.2 45.9,117.1 46.2,117.1 46.5,117.0 46.9,116.9 47.2,116.9 47.5,116.8 47.8,116.7 48.2,116.6 48.5,116.5 48.8,116.4 49.1,116.3 49.5,116.2 49.8,116.1 50.1,116.0 50.4,115.9 50.7,115.9 51.1,115.8 51.4,115.8 51.7,115.7 52.0,115.7 52.4,115.7 52.7,115.7 53.0,115.7 53.3,115.7 53.7,115.8 54.0,115.8 54.3,115.9 54.6,115.9 54.9,116.0 55.3,115.9 55.6,115.9 55.9,115.9 56.2,115.9 56.6,115.8 56.9,115.8 57.2,115.8 57.5,115.8 57.9,115.7 58.2,115.7 58.5,115.5 58.8,115.3 59.2,115.1 59.5,115.0 59.8,114.9 60.1,114.7 60.4,114.5 60.8,114.4 61.1,114.2 61.4,114.1 61.7,113.9 62.1,113.8 62.4,113.7 62.7,113.7 63.0,113.7 63.4,113.6 63.7,113.5 64.0,113.5 64.3,113.6 64.6,113.5 65.0,113.5 65.3,113.4 65.6,113.4 65.9,113.3 66.3,113.2 66.6,113.1 66.9,113.0 67.2,112.9 67.6,112.9 67.9,112.8 68.2,112.8 68.5,112.7 68.8,112.6 69.2,112.6 69.5,112.5 69.8,112.5 70.1,112.4 70.5,112.3 70.8,112.1 71.1,112.0 71.4,111.9 71.8,111.7 72.1,111.5 72.4,111.3 72.7,111.1 73.1,110.8 73.4,110.6 73.7,110.3 74.0,110.1 74.3,109.8 74.7,109.6 75.0,109.3 75.3,109.1 75.6,108.8 76.0,108.7 76.3,108.5 76.6,108.4 76.9,108.2 77.3,108.1 77.6,108.0 77.9,107.9 78.2,107.7 78.5,107.6 78.9,107.5 79.2,107.5 79.5,107.3 79.8,107.3 80.2,107.2 80.5,107.1 80.8,107.0 81.1,106.9 81.5,106.8 81.8,106.7 82.1,106.6 82.4,106.6 82.7,106.5 83.1,106.5 83.4,106.4 83.7,106.3 84.0,106.2 84.4,106.1 84.7,106.1 85.0,105.9 85.3,105.8 85.7,105.8 86.0,105.7 86.3,105.6 86.6,105.6 86.9,105.5 87.3,105.6 87.6,105.6 87.9,105.6 88.2,105.6 88.6,105.6 88.9,105.5 89.2,105.5 89.5,105.6 89.9,105.5 90.2,105.5 90.5,105.4 90.8,105.3 91.2,105.2 91.5,104.9 91.8,104.7 92.1,104.4 92.4,104.2 92.8,103.9 93.1,103.7 93.4,103.4 93.7,103.1 94.1,102.9 94.4,102.6 94.7,102.5 95.0,102.3 95.4,102.2 95.7,102.1 96.0,102.0 96.3,102.0 96.6,102.0 97.0,101.9 97.3,101.9 97.6,101.8 97.9,101.8 98.3,101.8 98.6,101.7 98.9,101.7 99.2,101.7 99.6,101.7 99.9,101.7 100.2,101.6 100.5,101.6 100.8,101.5 101.2,101.5 101.5,101.5 101.8,101.5 102.1,101.5 102.5,101.5 102.8,101.5 103.1,101.4 103.4,101.2 103.8,101.1 104.1,100.9 104.4,100.7 104.7,100.6 105.1,100.4 105.4,100.2 105.7,100.0 106.0,99.8 106.3,99.5 106.7,99.2 107.0,98.9 107.3,98.7 107.6,98.5 108.0,98.3 108.3,98.1 108.6,97.9 108.9,97.7 109.3,97.5 109.6,97.2 109.9,97.0 110.2,96.7 110.5,96.4 110.9,96.1 111.2,95.9 111.5,95.7 111.8,95.5 112.2,95.3 112.5,95.1 112.8,94.9 113.1,94.7 113.5,94.5 113.8,94.3 114.1,94.1 114.4,93.9 114.7,93.8 115.1,93.7 115.4,93.5 115.7,93.3 116.0,93.1 116.4,92.8 116.7,92.6 117.0,92.4 117.3,92.2 117.7,92.1 118.0,91.9 118.3,91.8 118.6,91.7 118.9,91.5 119.3,91.3 119.6,91.2 119.9,91.2 120.2,91.1 120.6,91.1 120.9,91.2 121.2,91.2 121.5,91.2 121.9,91.2 122.2,91.2 122.5,91.1 122.8,91.0 123.2,91.0 123.5,91.0 123.8,90.9 124.1,90.9 124.4,90.9 124.8,90.9 125.1,90.9 125.4,90.8 125.7,90.8 126.1,90.8 126.4,90.8 126.7,90.8 127.0,90.8 127.4,90.7 127.7,90.6 128.0,90.5 128.3,90.3 128.6,90.1 129.0,89.9 129.3,89.6 129.6,89.4 129.9,89.1 130.3,88.9 130.6,88.6 130.9,88.3 131.2,88.1 131.6,87.9 131.9,87.7 132.2,87.5 132.5,87.3 132.8,87.2 133.2,87.0 133.5,86.8 133.8,86.6 134.1,86.4 134.5,86.2 134.8,86.0 135.1,85.8 135.4,85.7 135.8,85.5 136.1,85.3 136.4,85.2 136.7,85.0 137.1,84.8 137.4,84.7 137.7,84.6 138.0,84.4 138.3,84.3 138.7,84.1 139.0,83.9 139.3,83.7 139.6,83.6 140.0,83.4 140.3,83.2 140.6,83.1 140.9,82.8 141.3,82.6 141.6,82.4 141.9,82.2 142.2,82.0 142.5,81.9 142.9,81.8 143.2,81.7 143.5,81.5 143.8,81.4 144.2,81.2 144.5,81.1 144.8,81.0 145.1,80.9 145.5,80.8 145.8,80.7 146.1,80.6 146.4,80.5 146.7,80.3 147.1,80.1 147.4,79.9 147.7,79.8 148.0,79.6 148.4,79.4 148.7,79.2 149.0,78.9 149.3,78.6 149.7,78.3 150.0,78.0 150.3,77.7 150.6,77.4 150.9,77.1 151.3,76.8 151.6,76.5 151.9,76.2 152.2,75.9 152.6,75.7 152.9,75.4 153.2,75.3 153.5,75.1 153.9,74.9 154.2,74.7 154.5,74.6 154.8,74.4 155.2,74.3 155.5,74.2 155.8,74.1 156.1,74.0 156.4,73.9 156.8,73.8 157.1,73.7 157.4,73.4 157.7,73.3 158.1,73.1 158.4,73.0 158.7,72.9 159.0,72.7 159.4,72.5 159.7,72.4 160.0,72.2 160.3,72.0 160.6,71.9 161.0,71.8 161.3,71.8 161.6,71.7 161.9,71.6 162.3,71.5 162.6,71.4 162.9,71.2 163.2,71.1 163.6,71.1 163.9,71.0 164.2,70.9 164.5,70.7 164.8,70.6 165.2,70.4 165.5,70.3 165.8,70.1 166.1,70.0 166.5,69.8 166.8,69.6 167.1,69.5 167.4,69.3 167.8,69.1 168.1,68.9 168.4,68.7 168.7,68.5 169.1,68.4 169.4,68.2 169.7,68.1 170.0,67.9 170.3,67.7 170.7,67.6 171.0,67.4 171.3,67.2 171.6,67.1 172.0,66.9 172.3,66.7 172.6,66.6 172.9,66.5 173.3,66.3 173.6,66.2 173.9,66.0 174.2,65.9 174.5,65.9 174.9,65.9 175.2,65.8 175.5,65.8 175.8,65.8 176.2,65.7 176.5,65.7 176.8,65.6 177.1,65.5 177.5,65.4 177.8,65.3 178.1,65.3 178.4,65.1 178.7,64.9 179.1,64.8 179.4,64.6 179.7,64.4 180.0,64.2 180.4,64.1 180.7,63.9 181.0,63.9 181.3,63.8 181.7,63.7 182.0,63.7 182.3,63.6 182.6,63.6 182.9,63.6 183.3,63.6 183.6,63.5 183.9,63.5 184.2,63.4 184.6,63.3 184.9,63.2 185.2,63.1 185.5,62.9 185.9,62.8 186.2,62.6 186.5,62.4 186.8,62.3 187.2,62.2 187.5,62.1 187.8,62.0 188.1,61.9 188.4,61.8 188.8,61.8 189.1,61.8 189.4,61.7 189.7,61.7 190.1,61.6 190.4,61.6 190.7,61.5 191.0,61.4 191.4,61.3 191.7,61.3 192.0,61.2 192.3,61.1 192.6,61.1 193.0,61.0 193.3,60.9 193.6,60.8 193.9,60.8 194.3,60.7 194.6,60.6 194.9,60.5 195.2,60.4 195.6,60.3 195.9,60.2 196.2,60.2 196.5,60.1 196.8,60.0 197.2,60.0 197.5,60.1 197.8,60.1 198.1,60.3 198.5,60.4 198.8,60.5 199.1,60.6 199.4,60.8 199.8,60.9 200.1,61.0 200.4,61.1 200.7,61.2 201.1,61.4 201.4,61.5 201.7,61.6 202.0,61.7 202.3,61.8 202.7,61.9 203.0,62.0 203.3,62.0 203.6,62.1 204.0,62.2 204.3,62.3 204.6,62.4 204.9,62.5 205.3,62.6 205.6,62.6 205.9,62.6 206.2,62.6 206.5,62.6 206.9,62.5 207.2,62.5 207.5,62.4 207.8,62.4 208.2,62.4 208.5,62.3 208.8,62.3 209.1,62.2 209.5,62.1 209.8,62.1 210.1,62.0 210.4,62.0 210.7,62.1 211.1,62.2 211.4,62.3 211.7,62.4 212.0,62.5 212.4,62.6 212.7,62.7 213.0,62.8 213.3,62.9 213.7,63.1 214.0,63.2 214.3,63.4 214.6,63.5 214.9,63.7 215.3,63.9 215.6,64.0 215.9,64.2 216.2,64.4 216.6,64.6 216.9,64.9 217.2,65.1 217.5,65.4 217.9,65.6 218.2,65.7 218.5,65.9 218.8,66.0 219.2,66.0 219.5,66.1 219.8,66.2 220.1,66.3 220.4,66.3 220.8,66.3 221.1,66.3 221.4,66.2 221.7,66.2 222.1,66.2 222.4,66.3 222.7,66.3 223.0,66.3 223.4,66.3 223.7,66.3 224.0,66.3 224.3,66.3 224.6,66.2 225.0,66.2 225.3,66.1 225.6,66.1 225.9,66.0 226.3,65.8 226.6,65.7 226.9,65.6 227.2,65.4 227.6,65.3 227.9,65.3 228.2,65.2 228.5,65.1 228.8,65.0 229.2,64.9 229.5,64.8 229.8,64.7 230.1,64.6 230.5,64.6 230.8,64.6 231.1,64.5 231.4,64.5 231.8,64.5 232.1,64.5 232.4,64.5 232.7,64.6 233.1,64.6 233.4,64.6 233.7,64.7 234.0,64.8 234.3,64.8 234.7,64.9 235.0,65.0 235.3,65.0 235.6,65.1 236.0,65.1 236.3,65.2 236.6,65.3 236.9,65.4 237.3,65.5 237.6,65.6 237.9,65.7 238.2,65.8 238.5,65.9 238.9,66.0 239.2,66.0 239.5,66.1 239.8,66.2 240.2,66.4 240.5,66.5 240.8,66.6 241.1,66.8 241.5,66.9 241.8,67.0 242.1,67.2 242.4,67.3 242.7,67.5 243.1,67.7 243.4,67.9 243.7,68.0 244.0,68.0 244.4,68.0 244.7,68.1 245.0,68.1 245.3,68.1 245.7,68.1 246.0,68.0 246.3,68.0 246.6,67.9 246.9,67.8 247.3,67.8 247.6,67.7 247.9,67.8 248.2,67.8 248.6,67.8 248.9,67.9 249.2,67.9 249.5,67.9 249.9,67.9 250.2,68.0 250.5,68.0 250.8,68.0 251.2,68.1 251.5,68.1 251.8,68.0 252.1,68.0 252.4,67.9 252.8,67.9 253.1,67.8 253.4,67.8 253.7,67.8 254.1,67.8 254.4,67.8 254.7,67.8 255.0,67.8 255.4,67.9 255.7,68.0 256.0,68.1 256.3,68.3 256.6,68.5 257.0,68.7 257.3,68.9 257.6,69.1 257.9,69.2 258.3,69.4 258.6,69.6 258.9,69.7 259.2,69.8 259.6,69.9 259.9,70.0 260.2,70.0 260.5,70.1 260.8,70.1 261.2,70.1 261.5,70.1 261.8,70.1 262.1,70.2 262.5,70.2 262.8,70.2 263.1,70.3 263.4,70.3 263.8,70.5 264.1,70.6 264.4,70.7 264.7,70.8 265.1,70.9 265.4,70.9 265.7,70.9 266.0,71.0 266.3,71.0 266.7,71.1 267.0,71.2 267.3,71.4 267.6,71.5 268.0,71.5 268.3,71.6 268.6,71.7 268.9,71.8 269.3,72.0 269.6,72.1 269.9,72.3 270.2,72.5 270.5,72.6 270.9,72.8 271.2,72.9 271.5,73.0 271.8,73.2 272.2,73.3 272.5,73.4 272.8,73.6 273.1,73.7 273.5,73.9 273.8,74.0 274.1,74.1 274.4,74.2 274.7,74.3 275.1,74.4 275.4,74.5 275.7,74.5 276.0,74.6 276.4,74.7 276.7,74.8 277.0,74.9 277.3,75.0 277.7,75.1 278.0,75.2 278.3,75.3 278.6,75.6 278.9,75.8 279.3,76.1 279.6,76.3 279.9,76.6 280.2,76.8 280.6,77.0 280.9,77.1 281.2,77.2 281.5,77.3 281.9,77.4 282.2,77.4 282.5,77.5 282.8,77.6 283.2,77.6 283.5,77.7 283.8,77.7 284.1,77.8 284.4,78.0 284.8,78.2 285.1,78.4 285.4,78.6 285.7,78.8 286.1,79.1 286.4,79.3 286.7,79.5 287.0,79.6 287.4,79.7 287.7,79.9 288.0,80.1 288.3,80.2 288.6,80.3 289.0,80.4 289.3,80.6 289.6,80.8 289.9,81.0 290.3,81.1 290.6,81.4 290.9,81.6 291.2,81.8 291.6,81.9 291.9,82.1 292.2,82.3 292.5,82.5 292.8,82.7 293.2,82.9 293.5,83.0 293.8,83.2 294.1,83.3 294.5,83.4 294.8,83.5 295.1,83.6 295.4,83.7 295.8,84.0 296.1,84.2 296.4,84.4 296.7,84.6 297.1,84.8 297.4,84.9 297.7,85.0 298.0,85.2 298.3,85.4 298.7,85.6 299.0,85.9 299.3,86.1 299.6,86.2 300.0,86.4 300.3,86.5 300.6,86.6 300.9,86.8 301.3,87.0 301.6,87.2 301.9,87.4 302.2,87.5 302.5,87.7 302.9,87.9 303.2,88.1 303.5,88.3 303.8,88.5 304.2,88.8 304.5,88.9 304.8,89.1 305.1,89.2 305.5,89.4 305.8,89.6 306.1,89.8 306.4,90.0 306.7,90.2 307.1,90.4 307.4,90.5 307.7,90.6 308.0,90.8 308.4,90.9 308.7,91.1 309.0,91.3 309.3,91.5 309.7,91.7 310.0,91.8 310.3,92.0 310.6,92.2 310.9,92.4 311.3,92.6 311.6,92.8 311.9,93.1 312.2,93.3 312.6,93.6 312.9,93.8 313.2,94.0 313.5,94.3 313.9,94.6 314.2,94.8 314.5,94.9 314.8,95.1 315.2,95.3 315.5,95.4 315.8,95.4 316.1,95.5 316.4,95.6 316.8,95.7 317.1,95.8 317.4,95.8 317.7,95.9 318.1,96.0 318.4,96.1 318.7,96.1 319.0,96.2 319.4,96.3 319.7,96.4 320.0,96.6 320.3,96.7 320.6,96.9 321.0,97.0 321.3,97.1 321.6,97.3 321.9,97.4 322.3,97.6 322.6,97.8 322.9,98.1 323.2,98.3 323.6,98.6 323.9,98.8 324.2,99.1 324.5,99.3 324.8,99.6 325.2,99.9 325.5,100.2 325.8,100.4 326.1,100.6 326.5,100.8 326.8,101.0 327.1,101.2 327.4,101.4 327.8,101.7 328.1,101.9 328.4,102.0 328.7,102.3 329.1,102.5 329.4,102.7 329.7,102.9 330.0,103.2 330.3,103.5 330.7,103.8 331.0,104.1 331.3,104.4 331.6,104.6 332.0,104.8 332.3,105.0 332.6,105.3 332.9,105.4 333.3,105.6 333.6,105.8 333.9,106.0 334.2,106.1 334.5,106.3 334.9,106.4 335.2,106.6 335.5,106.8 335.8,107.1 336.2,107.4 336.5,107.7 336.8,108.1 337.1,108.4 337.5,108.6 337.8,108.9 338.1,109.1 338.4,109.4 338.7,109.7 339.1,109.9 339.4,110.2 339.7,110.4 340.0,110.6 340.4,110.7 340.7,110.8 341.0,111.0 341.3,111.2 341.7,111.3 342.0,111.5 342.3,111.6 342.6,111.8 342.9,112.0 343.3,112.2 343.6,112.4 343.9,112.5 344.2,112.7 344.6,112.9 344.9,113.1 345.2,113.3 345.5,113.5 345.9,113.8 346.2,114.0 346.5,114.3 346.8,114.5 347.2,114.7 347.5,114.9 347.8,115.1 348.1,115.5 348.4,115.7 348.8,116.0 349.1,116.4 349.4,116.7 349.7,117.0 350.1,117.4 350.4,117.8 350.7,118.2 351.0,118.5 351.4,118.9 351.7,119.3 352.0,119.6 352.3,119.9 352.6,120.2 353.0,120.5 353.3,120.8 353.6,121.1 353.9,121.3 354.3,121.5 354.6,121.7 354.9,121.9 355.2,122.1 355.6,122.3 355.9,122.5 356.2,122.6 356.5,122.8 356.8,123.0 357.2,123.2 357.5,123.4 357.8,123.6 358.1,123.7 358.5,123.9 358.8,124.1 359.1,124.2 359.4,124.2 359.8,124.3 360.1,124.5 360.4,124.7 360.7,124.9 361.1,125.1 361.4,125.3 361.7,125.4 362.0,125.6 362.3,125.7 362.7,125.8 363.0,125.9 363.3,126.1 363.6,126.2 364.0,126.3 364.3,126.4 364.6,126.4 364.9,126.4 365.3,126.3 365.6,126.3 365.9,126.4 366.2,126.4 366.5,126.4 366.9,126.4 367.2,126.4 367.5,126.5 367.8,126.6 368.2,126.7 368.5,126.8 368.8,126.9 369.1,127.1 369.5,127.3 369.8,127.5 370.1,127.7 370.4,127.9 370.7,128.1 371.1,128.4 371.4,128.7 371.7,128.9 372.0,129.2 372.4,129.4 372.7,129.6 373.0,129.8 373.3,129.9 373.7,130.1 374.0,130.2 374.3,130.3 374.6,130.5 374.9,130.5 375.3,130.6 375.6,130.7 375.9,130.8 376.2,131.0 376.6,131.1 376.9,131.2 377.2,131.3 377.5,131.4 377.9,131.6 378.2,131.7 378.5,131.7 378.8,131.8 379.2,131.9 379.5,132.0 379.8,132.1 380.1,132.2 380.4,132.3 380.8,132.4 381.1,132.4 381.4,132.5 381.7,132.7 382.1,132.8 382.4,133.0 382.7,133.2 383.0,133.4 383.4,133.6 383.7,133.8 384.0,133.9 384.3,134.0 384.6,134.2 385.0,134.3 385.3,134.4 385.6,134.4 385.9,134.5 386.3,134.6 386.6,134.6 386.9,134.6 387.2,134.6 387.6,134.7 387.9,134.7 388.2,134.8 388.5,134.8 388.8,134.8 389.2,134.9 389.5,135.0 389.8,135.1 390.1,135.1 390.5,135.2 390.8,135.2 391.1,135.2 391.4,135.3 391.8,135.3 392.1,135.3 392.4,135.4 392.7,135.5 393.1,135.6 393.4,135.7 393.7,135.8 394.0,136.0 394.3,136.1 394.7,136.3 395.0,136.4 395.3,136.7 395.6,136.8 396.0,137.1 396.3,137.2 396.6,137.4 396.9,137.5 397.3,137.6 397.6,137.8 397.9,137.9 398.2,138.1 398.5,138.3 398.9,138.6 399.2,138.8 399.5,139.0 399.8,139.2 400.2,139.4 400.5,139.6 400.8,139.8 401.1,140.1 401.5,140.3 401.8,140.5 402.1,140.7 402.4,140.9 402.7,141.0 403.1,141.1 403.4,141.2 403.7,141.3 404.0,141.4 404.4,141.5 404.7,141.6 405.0,141.6 405.3,141.7 405.7,141.7 406.0,141.8 406.3,141.9 406.6,141.9 406.9,142.0 407.3,142.1 407.6,142.2 407.9,142.4 408.2,142.5 408.6,142.7 408.9,142.9 409.2,143.1 409.5,143.2 409.9,143.4 410.2,143.5 410.5,143.6 410.8,143.7 411.2,143.8 411.5,143.9 411.8,144.0 412.1,144.0 412.4,144.0 412.8,143.9 413.1,143.9 413.4,143.9 413.7,143.8 414.1,143.9 414.4,143.8 414.7,143.8 415.0,143.7 415.4,143.6 415.7,143.6 416.0,143.5 416.3,143.4 416.6,143.3 417.0,143.2 417.3,143.1 417.6,142.9 417.9,142.8 418.3,142.6 418.6,142.5 418.9,142.4 419.2,142.3 419.6,142.2 419.9,142.1 420.2,142.1 420.5,142.1 420.8,142.1 421.2,142.1 421.5,142.2 421.8,142.4 422.1,142.5 422.5,142.6 422.8,142.7 423.1,142.8 423.4,142.9 423.8,143.0 424.1,143.1 424.4,143.2 424.7,143.2 425.1,143.3 425.4,143.4 425.7,143.4 426.0,143.3 426.3,143.3 426.7,143.4 427.0,143.4 427.3,143.5 427.6,143.5 428.0,143.5 428.3,143.5 428.6,143.5 428.9,143.4 429.3,143.4 429.6,143.4 429.9,143.4 430.2,143.4 430.5,143.4 430.9,143.3 431.2,143.2 431.5,143.1 431.8,143.1 432.2,143.1 432.5,143.1 432.8,143.1 433.1,143.1 433.5,143.1 433.8,143.1 434.1,143.2 434.4,143.2 434.7,143.2 435.1,143.2 435.4,143.2 435.7,143.2 436.0,143.2 436.4,143.1 436.7,143.0 437.0,142.9 437.3,142.7 437.7,142.5 438.0,142.4 438.3,142.2 438.6,142.0 438.9,141.8 439.3,141.6 439.6,141.4 439.9,141.1 440.2,140.9 440.6,140.7 440.9,140.5 441.2,140.4 441.5,140.3 441.9,140.1 442.2,140.0 442.5,139.9 442.8,139.8 443.2,139.7 443.5,139.6 443.8,139.6 444.1,139.5 444.4,139.5 444.8,139.4 445.1,139.3 445.4,139.2 445.7,139.1 446.1,139.1 446.4,139.1 446.7,139.1 447.0,139.0 447.4,139.0 447.7,138.9 448.0,138.9 448.3,138.9 448.6,138.8 449.0,138.8 449.3,138.8 449.6,138.8 449.9,138.7 450.3,138.7 450.6,138.5 450.9,138.4 451.2,138.2 451.6,138.2 451.9,138.1 452.2,138.1 452.5,138.0 452.8,137.9 453.2,137.9 453.5,137.9 453.8,137.8 454.1,137.8 454.5,137.8 454.8,137.8 455.1,137.9 455.4,137.9 455.8,137.8 456.1,137.7 456.4,137.6 456.7,137.6 457.1,137.5 457.4,137.5 457.7,137.4 458.0,137.4 458.3,137.3 458.7,137.3 459.0,137.2 459.3,137.2 459.6,137.2 460.0,137.1 460.3,137.1 460.6,137.0 460.9,136.9 461.3,136.8 461.6,136.7 461.9,136.5 462.2,136.4 462.5,136.2 462.9,136.0 463.2,135.8 463.5,135.6 463.8,135.4 464.2,135.2 464.5,135.0 464.8,134.8 465.1,134.7 465.5,134.5 465.8,134.4 466.1,134.2 466.4,134.0 466.7,133.9 467.1,133.8 467.4,133.7 467.7,133.6 468.0,133.5 468.4,133.5 468.7,133.4 469.0,133.4 469.3,133.3 469.7,133.3 470.0,133.2 470.3,133.2 470.6,133.1 470.9,133.0 471.3,132.8 471.6,132.7 471.9,132.6 472.2,132.4 472.6,132.2 472.9,132.1 473.2,132.0 473.5,131.9 473.9,131.8 474.2,131.6 474.5,131.5 474.8,131.4 475.2,131.2 475.5,131.1 475.8,131.0 476.1,130.8 476.4,130.6 476.8,130.5 477.1,130.4 477.4,130.2 477.7,130.1 478.1,129.9 478.4,129.8 478.7,129.7 479.0,129.6 479.4,129.6 479.7,129.5 480.0,129.4 480.3,129.2 480.6,129.1 481.0,128.9 481.3,128.7 481.6,128.4 481.9,128.2 482.3,127.9 482.6,127.6 482.9,127.3 483.2,127.0 483.6,126.7 483.9,126.4 484.2,126.2 484.5,125.9 484.8,125.7 485.2,125.4 485.5,125.2 485.8,125.0 486.1,124.8 486.5,124.7 486.8,124.5 487.1,124.3 487.4,124.2 487.8,124.1 488.1,123.9 488.4,123.8 488.7,123.7 489.1,123.6 489.4,123.5 489.7,123.4 490.0,123.3 490.3,123.2 490.7,123.0 491.0,122.9 491.3,122.8 491.6,122.7 492.0,122.5 492.3,122.3 492.6,122.1 492.9,121.9 493.3,121.8 493.6,121.6 493.9,121.3 494.2,121.1 494.5,120.8 494.9,120.6 495.2,120.3 495.5,120.0 495.8,119.7 496.2,119.4 496.5,119.2 496.8,118.9 497.1,118.6 497.5,118.3 497.8,118.0 498.1,117.7 498.4,117.4 498.7,117.1 499.1,116.7 499.4,116.5 499.7,116.2 500.0,116.0 500.4,115.7 500.7,115.5 501.0,115.2 501.3,115.0 501.7,114.8 502.0,114.6 502.3,114.4 502.6,114.2 502.9,114.0 503.3,113.9 503.6,113.7 503.9,113.6 504.2,113.5 504.6,113.4 504.9,113.3 505.2,113.2 505.5,113.1 505.9,113.0 506.2,112.8 506.5,112.8 506.8,112.7 507.2,112.6 507.5,112.5 507.8,112.4 508.1,112.3 508.4,112.2 508.8,112.1 509.1,112.0 509.4,111.9 509.7,111.7 510.1,111.6 510.4,111.4 510.7,111.2 511.0,111.1 511.4,111.0 511.7,110.9 512.0,110.7 512.3,110.6 512.6,110.4 513.0,110.2 513.3,109.9 513.6,109.7 513.9,109.5 514.3,109.3 514.6,109.1 514.9,108.9 515.2,108.7 515.6,108.5 515.9,108.2 516.2,108.0 516.5,107.8 516.8,107.7 517.2,107.5 517.5,107.4 517.8,107.3 518.1,107.2 518.5,107.1 518.8,106.9 519.1,106.9 519.4,106.9 519.8,106.8 520.1,106.7 520.4,106.7 520.7,106.7 521.1,106.6 521.4,106.6 521.7,106.5 522.0,106.4 522.3,106.4 522.7,106.4 523.0,106.3 523.3,106.2 523.6,106.1 524.0,106.0 524.3,105.8 524.6,105.5 524.9,105.3 525.3,105.1 525.6,104.9 525.9,104.8 526.2,104.5 526.5,104.3 526.9,104.1 527.2,103.8 527.5,103.6 527.8,103.3 528.2,103.1 528.5,102.8 528.8,102.6 529.1,102.3 529.5,102.0 529.8,101.7 530.1,101.4 530.4,101.1 530.7,100.8 531.1,100.6 531.4,100.3 531.7,100.1 532.0,99.9 532.4,99.7 532.7,99.5 533.0,99.3 533.3,99.1 533.7,98.9 534.0,98.7 534.3,98.4 534.6,98.2 534.9,98.0 535.3,97.8 535.6,97.7 535.9,97.5 536.2,97.4 536.6,97.3 536.9,97.2 537.2,97.1 537.5,97.0 537.9,96.9 538.2,96.9 538.5,96.9 538.8,96.9 539.2,96.8 539.5,96.8 539.8,96.7 540.1,96.6 540.4,96.4 540.8,96.3 541.1,96.1 541.4,95.9 541.7,95.8 542.1,95.6 542.4,95.4 542.7,95.2 543.0,95.0 543.4,94.8 543.7,94.6 544.0,94.3 544.3,94.0 544.6,93.7 545.0,93.4 545.3,93.0 545.6,92.7 545.9,92.3 546.3,92.0 546.6,91.7 546.9,91.3 547.2,91.0 547.6,90.6 547.9,90.3 548.2,90.0 548.5,89.7 548.8,89.4 549.2,89.1 549.5,88.9 549.8,88.7 550.1,88.5 550.5,88.2 550.8,88.0 551.1,87.7 551.4,87.5 551.8,87.2 552.1,87.0 552.4,86.8 552.7,86.7 553.1,86.6 553.4,86.5 553.7,86.3 554.0,86.2 554.3,86.1 554.7,86.0 555.0,85.9 555.3,85.8 555.6,85.7 556.0,85.7 556.3,85.6 556.6,85.5 556.9,85.4 557.3,85.2 557.6,85.1 557.9,84.9 558.2,84.8 558.5,84.6 558.9,84.5 559.2,84.4 559.5,84.3 559.8,84.2 560.2,84.1 560.5,84.0 560.8,83.8 561.1,83.8 561.5,83.7 561.8,83.6 562.1,83.6 562.4,83.5 562.7,83.4 563.1,83.4 563.4,83.3 563.7,83.3 564.0,83.2 564.4,83.1 564.7,82.9 565.0,82.8 565.3,82.7 565.7,82.6 566.0,82.5 566.3,82.4 566.6,82.4 566.9,82.3 567.3,82.3 567.6,82.3 567.9,82.3 568.2,82.3 568.6,82.3 568.9,82.3 569.2,82.3 569.5,82.3 569.9,82.2 570.2,82.2 570.5,82.1 570.8,82.0 571.2,81.8 571.5,81.7 571.8,81.5 572.1,81.3 572.4,81.1 572.8,80.9 573.1,80.7 573.4,80.4 573.7,80.2 574.1,80.0 574.4,79.8 574.7,79.5 575.0,79.3 575.4,79.1 575.7,78.8 576.0,78.6 576.3,78.3 576.6,78.1 577.0,77.9 577.3,77.8 577.6,77.7 577.9,77.6 578.3,77.5 578.6,77.5 578.9,77.5 579.2,77.5 579.6,77.4 579.9,77.4 580.2,77.3 580.5,77.2 580.8,77.1 581.2,77.0 581.5,76.9 581.8,76.8 582.1,76.7 582.5,76.5 582.8,76.3 583.1,76.1 583.4,75.9 583.8,75.8 584.1,75.6 584.4,75.5 584.7,75.4 585.1,75.3 585.4,75.3 585.7,75.3 586.0,75.2 586.3,75.1 586.7,75.1 587.0,75.1 587.3,75.2 587.6,75.2 588.0,75.2 588.3,75.2 588.6,75.1 588.9,75.1 589.3,75.1 589.6,75.0 589.9,74.9 590.2,74.9 590.5,74.8 590.9,74.7 591.2,74.7 591.5,74.5 591.8,74.4 592.2,74.2 592.5,74.1 592.8,74.0 593.1,73.9 593.5,73.9 593.8,73.8 594.1,73.7 594.4,73.6 594.7,73.4 595.1,73.3 595.4,73.1 595.7,73.0 596.0,72.9 596.4,72.8 596.7,72.8 597.0,72.7 597.3,72.6 597.7,72.5 598.0,72.4 598.3,72.3 598.6,72.2 598.9,72.1 599.3,72.0 599.6,72.0 599.9,72.0 600.2,71.9 600.6,71.9 600.9,71.9 601.2,71.9 601.5,71.8 601.9,71.7 602.2,71.6 602.5,71.5 602.8,71.5 603.2,71.4 603.5,71.3 603.8,71.2 604.1,71.1 604.4,71.0 604.8,70.8 605.1,70.7 605.4,70.5 605.7,70.4 606.1,70.3 606.4,70.2 606.7,70.2 607.0,70.1 607.4,70.1 607.7,70.1 608.0,70.1 608.3,70.0 608.6,70.0 609.0,70.0 609.3,69.8 609.6,69.8 609.9,69.7 610.3,69.6 610.6,69.5 610.9,69.4 611.2,69.3 611.6,69.2 611.9,69.1 612.2,69.0 612.5,68.9 612.8,68.8 613.2,68.8 613.5,68.8 613.8,68.8 614.1,68.8 614.5,68.8 614.8,68.8 615.1,68.9 615.4,68.9 615.8,69.0 616.1,68.9 616.4,68.9 616.7,68.8 617.1,68.7 617.4,68.7 617.7,68.6 618.0,68.4 618.3,68.3 618.7,68.1 619.0,68.0 619.3,67.8 619.6,67.7 620.0,67.6 620.3,67.5 620.6,67.4 620.9,67.4 621.3,67.3 621.6,67.2 621.9,67.1 622.2,67.0 622.5,66.9 622.9,66.7 623.2,66.5 623.5,66.4 623.8,66.3 624.2,66.1 624.5,66.0 624.8,65.9 625.1,65.9 625.5,65.8 625.8,65.8 626.1,65.8 626.4,65.8 626.7,65.8 627.1,65.9 627.4,66.0 627.7,66.1 628.0,66.2 628.4,66.3 628.7,66.3 629.0,66.4 629.3,66.5 629.7,66.6 630.0,66.7 630.3,66.8 630.6,66.9 630.9,67.0 631.3,67.2 631.6,67.3 631.9,67.4 632.2,67.6 632.6,67.7 632.9,67.9 633.2,68.0 633.5,68.2 633.9,68.3 634.2,68.6 634.5,68.8 634.8,68.9 635.2,69.1 635.5,69.2 635.8,69.2 636.1,69.3 636.4,69.3 636.8,69.3 637.1,69.3 637.4,69.4 637.7,69.4 638.1,69.4 638.4,69.4 638.7,69.3 639.0,69.3 639.4,69.3 639.7,69.3 640.0,69.4" fill="none" stroke="#0d6e6e" stroke-width="2"/><text x="6" y="14" font-size="11" fill="#355">18 m</text><text x="634" y="154" font-size="11" fill="#355" text-anchor="end">198 km</text></svg>
+<p><a class="btn" href="/assets/tidewell/gpx/wadden-200.gpx" download>Download GPX track</a> <span class="small">1981 points · recorded and smoothed</span></p>
+<h2>Waypoints</h2><ol class="stops"><li>City station</li><li>Dyke road</li><li>Ferry port</li><li>Island loop</li><li>Fishing village</li><li>Return station</li></ol><h2>Know before you go</h2><ul><li>Headwind is the real climb. Check the forecast and ride it with the wind behind you.</li><li>Water taps at every ferry port; few shops on the dyke sections.</li></ul>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_ROUTES_WADDEN_200_HTML
+cat > "${WEBROOT}/survey.html" <<'EOF_SURVEY_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How routes in the atlas are surveyed and checked.">
+<title>How we survey | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<h1>How we survey</h1><ol class="stops"><li>Walk or ride the route with two GPS units and a written log.</li>
+<li>Note every gate, step, surface change and tidal section with the water level that closes it.</li><li>Smooth the track, compare both recordings and remove wander.</li>
+<li>Re-check tidal timings on a spring tide.</li><li>Publish, then re-survey at least once a year.</li></ol>
+<p>Spotted a change? Corrections are welcome; note the waypoint name and what you saw on the ground.</p>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_SURVEY_HTML
+cat > "${WEBROOT}/terms.html" <<'EOF_TERMS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Terms for using routes and GPX tracks.">
+<title>Use of routes | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<h1>Use of routes</h1><p>Routes and tracks are free for personal use. You are responsible for your own safety: conditions on the coast change quickly, paths erode and tides vary with the weather.</p><p>Do not rely on a GPX track or the tide planner alone near the sea.</p>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_TERMS_HTML
+cat > "${WEBROOT}/tides.html" <<'EOF_TIDES_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How to read a tide table, springs and neaps, and the rule of twelfths.">
+<title>Reading tides | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html">Tide planner</a></li><li><a href="/tides.html" class="on">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<h1>Reading a tide table</h1><p class="intro">Ten minutes with a tide table is the most useful preparation for a coastal day.</p>
+<h2>High and low water</h2><p>Most coasts have two high and two low waters a day, about 6 hours 12 minutes apart. Times shift later by roughly 50 minutes each day.</p>
+<h2>Springs and neaps</h2><p>Around new and full moon, tides are bigger (springs): higher highs, lower lows and faster flows. A week later they are smaller (neaps). Tidal paths flood sooner on springs.</p>
+<h2>The rule of twelfths</h2><table class="list"><thead><tr><th>Hour after low water</th><th class="num">Share of the rise</th></tr></thead><tbody>
+<tr><td>1st</td><td class="num">1/12</td></tr><tr><td>2nd</td><td class="num">2/12</td></tr><tr><td>3rd</td><td class="num">3/12</td></tr><tr><td>4th</td><td class="num">3/12</td></tr><tr><td>5th</td><td class="num">2/12</td></tr><tr><td>6th</td><td class="num">1/12</td></tr></tbody></table>
+<p>The middle two hours bring half the water. That is when causeways disappear fastest.</p>
+<h2>Surge and wind</h2><p>Onshore gales and low pressure raise the sea above the predicted level. Add a margin on stormy days or choose an inland route.</p>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>
+EOF_TIDES_HTML
+}
+# <<< SITE-tidewell END
 
 write_shared_nginx() {
 cat > "${NGINX_DIR}/nginx.conf" <<'EOF_NGINX_SHARED'

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Work out safe start times for tidal routes from the time of high water.">
+<title>Tide planner | Tidewell</title>
+<link rel="stylesheet" href="/assets/tidewell/atlas.css">
+<link rel="icon" href="/assets/tidewell/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="logo" href="/index.html"><span class="wave" aria-hidden="true">≈</span> Tidewell</a>
+<p class="sub">Coastal routes, surveyed on foot and by bike</p><nav aria-label="Sections"><ul><li><a href="/index.html">Atlas</a></li><li><a href="/routes.html">Routes</a></li><li><a href="/planner.html" class="on">Tide planner</a></li><li><a href="/tides.html">Reading tides</a></li><li><a href="/conditions.html">Seasons & wind</a></li><li><a href="/gear.html">Gear lists</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/about.html">About</a></li></ul></nav>
+<p class="side-note">Routes are checked on the ground at least once a year. Last full survey: autumn 2026.</p></aside>
+<main class="content" id="content">
+<h1>Tide planner</h1><p class="intro">Enter the time of high water from your local tide table. The planner shows when each tidal route is safe to start and when you must be off the tidal section.</p>
+<form class="planner" data-planner><label>Route <select name="route"><option value="saltmarsh-loop">Saltmarsh Loop</option><option value="lighthouse-spit">Lighthouse Spit</option><option value="causeway-crossing">Causeway Crossing</option><option value="oyster-creeks">Oyster Creeks</option></select></label>
+<label>High water <input type="time" name="hw" value="14:20"></label><label>Your pace <select name="pace"><option value="1">Usual</option><option value="1.3">Relaxed</option><option value="0.85">Brisk</option></select></label>
+<output class="result"></output></form>
+<div class="warn">The planner is a planning aid, not a safety device. Weather, surges and wind can bring the sea in early. If in doubt, do not cross.</div>
+<h2>How the windows are worked out</h2><p>For each tidal section we recorded the water level at which the path floods and the time it takes to walk or ride it at a usual pace. The safe window ends early enough that you are off the section with a one-hour margin.</p>
+<footer class="legal"><a href="/survey.html">How we survey</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Use of routes</a><span>© Tidewell atlas</span></footer>
+</main>
+</div>
+<script src="/assets/tidewell/atlas.js"></script>
+</body>
+</html>

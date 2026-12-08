@@ -61,6 +61,8 @@ bash <(curl -fsSL https://raw.githubusercontent.com/ibmaga/SS-fast/main/install.
 | `--apex-relay` | Apex Relay, клуб симрейсинга | `apex` |
 | `--signal-archive` | Signal Archive, аудиолаборатория с кейсами, сметой и расчётом хранилища | `archive` |
 | `--keyform` | Keyform Workshop, мастерская с каталогом деталей, сборками и конфигуратором | `keyform` |
+| `--kilnmark` | Kilnmark, керамическая мастерская с открытой библиотекой глазурей (рецепты CSV), обжигом и курсами | `kilnmark` |
+| `--tidewell` | Tidewell, атлас прибрежных маршрутов с GPX-треками, профилями высот и планировщиком по приливам | `tidewell` |
 
 ```bash
 # Установка с Stillform Studio
@@ -87,8 +89,19 @@ bash <(curl -fsSL https://raw.githubusercontent.com/ibmaga/SS-fast/main/install.
 хотя бы один домен получает отдельный сайт, для обновления указывайте домен.
 
 Исходники встроенных сайтов лежат в `sites/mona/`,
-`sites/stillform/`, `sites/apex/`, `sites/archive/` и `sites/keyform/`. После правки пересоберите соответствующий
+`sites/stillform/`, `sites/apex/`, `sites/archive/`, `sites/keyform/`, `sites/kilnmark/` и `sites/tidewell/`. После правки пересоберите соответствующий
 блок и проверьте синтаксис установщика.
+
+`sites/kilnmark/` и `sites/tidewell/` собираются генераторами: правьте `tools/gen_kilnmark.py`
+и `tools/gen_tidewell.py`, а не HTML. Название бренда задано одной константой `BRAND`
+в начале генератора — после покупки домена переименование делается одной правкой.
+В страницах нет имени хоста, поэтому один сайт можно отдавать с любого поддомена.
+
+```bash
+python3 tools/gen_kilnmark.py && python3 tools/embed-site.py kilnmark
+python3 tools/gen_tidewell.py && python3 tools/embed-site.py tidewell
+bash -n install.sh
+```
 
 ```bash
 python3 tools/embed-site.py stillform

@@ -1,0 +1,9 @@
+# Kilnmark glaze library — Rust Shore
+# cone 6 oxidation, satin
+material,percent,role
+Custer feldspar,35,base
+Silica,25,base
+Whiting,15,base
+Talc,5,base
+EPK kaolin,20,base
+Red iron oxide,9,addition

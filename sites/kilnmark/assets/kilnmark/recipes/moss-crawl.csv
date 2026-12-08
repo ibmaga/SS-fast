@@ -1,0 +1,8 @@
+# Kilnmark glaze library — Moss Crawl
+# cone 6 oxidation, textured
+material,percent,role
+Nepheline syenite,30,base
+Magnesium carbonate,30,base
+EPK kaolin,20,base
+Silica,20,base
+Chrome oxide,1,addition
