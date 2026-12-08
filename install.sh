@@ -16,10 +16,12 @@
 #    --apex-relay Apex Relay       (SS_SITE=apex)
 #    --signal-archive Signal Archive (SS_SITE=archive)
 #    --keyform Keyform Workshop    (SS_SITE=keyform)
+#    --driftreel Driftreel        (SS_SITE=driftreel)
+#    --lumarack Lumarack          (SS_SITE=lumarack)
 #    Флаг можно ставить где угодно:  bash install.sh -m <domain>   |   bash install.sh update -m
 #
 #  ОБНОВЛЕНИЕ САЙТА (для ВСЕХ доменов ноды, без cert/compose):
-#    bash install.sh update [<domain>] [-z|-m|--stillform|--apex-relay|--signal-archive|--keyform]
+#    bash install.sh update [<domain>] [-z|-m|--stillform|--apex-relay|--signal-archive|--keyform|--driftreel|--lumarack]
 # =============================================================================
 set -euo pipefail
 
@@ -50,15 +52,17 @@ for _a in "$@"; do
         --apex-relay) SITE="apex" ;;
         --signal-archive) SITE="archive" ;;
         --keyform) SITE="keyform" ;;
+        --driftreel) SITE="driftreel" ;;
+        --lumarack) SITE="lumarack" ;;
         *)         _POS+=("${_a}") ;;
     esac
 done
 set -- ${_POS[@]+"${_POS[@]}"}
 if [[ "${1:-}" == "update" ]]; then MODE="update"; shift; fi
 case "${SITE}" in
-    zro|mona|stillform|apex|archive|keyform) ;;
+    zro|mona|stillform|apex|archive|keyform|driftreel|lumarack) ;;
     *)
-        echo "Неизвестный сайт '${SITE}': используйте -z, -m, --stillform, --apex-relay, --signal-archive или --keyform" >&2
+        echo "Неизвестный сайт '${SITE}': используйте -z, -m, --stillform, --apex-relay, --signal-archive, --keyform, --driftreel или --lumarack" >&2
         exit 1
         ;;
 esac
@@ -1288,7 +1292,11 @@ site_clean() {
              pricing.html privacy.html robots.txt site.webmanifest sitemap.xml terms.html how-it-works.html help.html \
              projects.html approach.html field-notes.html calendar.html guide.html paddock.html \
              studio.html estimate.html formats.html formats cases.html cases delivery.html prepare.html archive-help.html planning.html sample-files.html listening-guide.html \
-             build.html parts.html catalog.html catalog builds.html builds compare.html; do
+             build.html parts.html catalog.html catalog builds.html builds compare.html \
+             films stream browse.html collections.html collections plans.html devices.html help.html help watch.html signin.html \
+             account.html about.html filmmakers.html press.html cookies.html \
+             product pricing.html regions.html security.html status.html incidents api .well-known changelog.html download.html \
+             customers.html customers dpa.html; do
         rm -rf "${WEBROOT:?}/${f}"
     done
 }
@@ -1302,6 +1310,8 @@ write_html() {
         apex)      write_html_apex ;;
         archive)   write_html_archive ;;
         keyform)   write_html_keyform ;;
+        driftreel) write_html_driftreel ;;
+        lumarack)  write_html_lumarack ;;
     esac
     info "Сайт: ${SITE}"
 }
@@ -177047,6 +177057,3451 @@ cat > "${WEBROOT}/parts.html" <<'EOF_PARTS_HTML'
 EOF_PARTS_HTML
 }
 # <<< SITE-keyform END
+
+# >>> SITE-driftreel BEGIN (сгенерировано tools/embed-site.py, не править руками — правьте sites/driftreel/)
+write_html_driftreel() {
+    mkdir -p "${WEBROOT}" "${WEBROOT}/assets/driftreel" "${WEBROOT}/assets/driftreel/posters" "${WEBROOT}/collections" "${WEBROOT}/films" "${WEBROOT}/help" "${WEBROOT}/stream/bread-for-the-city" "${WEBROOT}/stream/deep-field" "${WEBROOT}/stream/finish-line-at-dawn" "${WEBROOT}/stream/hands-of-the-weavers" "${WEBROOT}/stream/kitchen-atlas" "${WEBROOT}/stream/long-way-to-the-sea" "${WEBROOT}/stream/night-shift-radio" "${WEBROOT}/stream/orbit-of-small-things" "${WEBROOT}/stream/salt-and-iron" "${WEBROOT}/stream/signal-in-the-noise" "${WEBROOT}/stream/the-last-cinema" "${WEBROOT}/stream/the-mapmakers" "${WEBROOT}/stream/the-quiet-glacier" "${WEBROOT}/stream/tidewater" "${WEBROOT}/stream/underground-orchestra" "${WEBROOT}/stream/voices-of-the-archive"
+cat > "${WEBROOT}/404.html" <<'EOF_404_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found · Driftreel</title>
+<meta name="description" content="Page not found.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1>Scene missing</h1><p class="muted">This page is not in our catalogue. <a href="/browse.html">Browse films</a> instead.</p>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_404_HTML
+cat > "${WEBROOT}/about.html" <<'EOF_ABOUT_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Driftreel</title>
+<meta name="description" content="About Driftreel.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1>About Driftreel</h1><p style="font-size:19px;max-width:760px">Driftreel is a subscription service for independent documentaries. We license films directly from the people who made them and pay half of subscription revenue back to filmmakers, by minutes watched.</p>
+<div class="cols"><div class="card"><h3>16 titles</h3><p class="muted">Added at a pace of four to six per month.</p></div><div class="card"><h3>Mastered for home</h3><p class="muted">Every title is re-graded and re-mixed for TVs and headphones.</p></div><div class="card"><h3>No adverts</h3><p class="muted">Subscribers only. No tracking for advertising.</p></div></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_ABOUT_HTML
+cat > "${WEBROOT}/account.html" <<'EOF_ACCOUNT_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account · Driftreel</title>
+<meta name="description" content="Manage your account.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1>Account</h1><p class="muted">Sign in to manage your plan, profiles, playback quality, downloads and devices.</p><p><a class="btn" href="/signin.html">Sign in</a></p>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_ACCOUNT_HTML
+cat > "${WEBROOT}/assets/driftreel/app.css" <<'EOF_ASSETS_DRIFTREEL_APP_CSS'
+:root{--bg:#0e0f12;--panel:#17191e;--line:#262a31;--text:#e9e6df;--dim:#9a9a96;--accent:#e8b04a;--accent2:#d0643c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,"Segoe UI",Roboto,system-ui,sans-serif}
+a{color:var(--text)}a:hover{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(14,15,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1320px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--accent);font-size:18px}
+.bar nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.bar nav a{text-decoration:none;color:var(--dim)}.bar nav a.cur{color:var(--text)}
+.bar .act{margin-left:auto;display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#16120a;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:4px;border:0;cursor:pointer;font-size:15px}
+.btn.alt{background:transparent;color:var(--text);border:1px solid #3a3e46}.btn:hover{color:#16120a;filter:brightness(1.08)}.btn.alt:hover{color:var(--accent)}
+main{max-width:1320px;margin:0 auto;padding:28px 24px 64px}
+.hero{position:relative;border-radius:8px;overflow:hidden;min-height:440px;display:flex;align-items:flex-end;margin-bottom:34px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}.hero .txt{position:relative;padding:40px;max-width:640px;background:linear-gradient(90deg,rgba(0,0,0,.65),transparent)}
+h1{font-size:clamp(30px,4.6vw,56px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}h2{font-size:22px;margin:38px 0 14px}
+.muted{color:var(--dim)}.small{font-size:13px;color:var(--dim)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:14px;overflow-x:auto;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.tile{text-decoration:none;display:block}.tile svg{width:100%;height:auto;border-radius:6px;display:block;transition:transform .15s}
+.tile:hover svg{transform:translateY(-3px)}.tile b{display:block;margin-top:8px;font-size:15px}.tile span{font-size:13px;color:var(--dim)}
+.detail{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start}.detail svg{width:100%;height:auto;border-radius:8px}
+.tags span{display:inline-block;border:1px solid #3a3e46;border-radius:3px;font-size:12px;padding:3px 7px;margin:0 6px 6px 0;color:var(--dim)}
+.tags .k{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:6px;overflow:hidden;font-size:15px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--dim);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.eps li{display:grid;grid-template-columns:44px 1fr 70px;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.eps{list-style:none;padding:0}
+.eps .no{color:var(--accent);font-weight:700}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px}.plan.hi{border-color:var(--accent)}
+.plan .price{font-size:34px;font-weight:800}.plan ul{padding-left:18px;color:var(--dim)}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 24px}
+input,select{background:var(--panel);color:var(--text);border:1px solid #3a3e46;border-radius:4px;padding:9px 11px;font:15px system-ui,sans-serif}
+.player{position:relative;background:#000;border-radius:8px;overflow:hidden;aspect-ratio:16/9}
+.player svg.poster{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.player .ui{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.8));display:flex;gap:14px;align-items:center;font-size:14px}
+.player .track{flex:1;height:4px;background:#444;border-radius:2px;position:relative}.player .track i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);border-radius:2px}
+.player .gate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:20px}
+.player .gate[hidden]{display:none}.log{font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);background:var(--panel);border-radius:6px;padding:12px;white-space:pre-wrap;min-height:60px}
+.form{max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:26px}.form label{display:block;margin:12px 0 4px;font-size:14px;color:var(--dim)}
+.form input{width:100%}.err{color:var(--accent2);min-height:22px;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.foot{border-top:1px solid var(--line);color:var(--dim);font-size:14px}.foot .in{max-width:1320px;margin:0 auto;padding:30px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px}
+.foot a{color:var(--dim);text-decoration:none;display:block;margin:4px 0}.foot b{color:var(--text)}
+@media (max-width:760px){.detail{grid-template-columns:1fr}.hero{min-height:360px}.hero .txt{padding:22px}.bar .act{margin-left:0}}
+EOF_ASSETS_DRIFTREEL_APP_CSS
+cat > "${WEBROOT}/assets/driftreel/app.js" <<'EOF_ASSETS_DRIFTREEL_APP_JS'
+(function(){
+  function $(s,r){return (r||document).querySelector(s)}
+  var cat=$('[data-catalog]');
+  if(cat){fetch('/assets/driftreel/catalog.json').then(function(r){return r.json()}).then(function(items){
+    var q=$('[name=q]'),g=$('[name=genre]'),k=$('[name=uhd]'),out=$('[data-count]');
+    function draw(){var s=(q.value||'').toLowerCase(),n=0;cat.innerHTML='';
+      items.forEach(function(t){if(g.value&&t.genre!==g.value)return;if(k.checked&&!t.uhd)return;
+        if(s&&(t.name+' '+t.director+' '+t.country+' '+t.synopsis).toLowerCase().indexOf(s)<0)return;n++;
+        var a=document.createElement('a');a.className='tile';a.href='/films/'+t.slug+'.html';
+        a.innerHTML='<img src="/assets/driftreel/posters/'+t.slug+'.svg" alt="" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b></b><span></span>';
+        a.querySelector('b').textContent=t.name;a.querySelector('span').textContent=t.year+' · '+t.country+(t.uhd?' · 4K':'');cat.appendChild(a);});
+      out.textContent=n+' titles';}
+    [q,g,k].forEach(function(e){e.addEventListener('input',draw)});draw();});}
+  var pl=$('[data-player]');
+  if(pl){var slug=new URLSearchParams(location.search).get('t')||pl.dataset.default,log=$('.log'),gate=$('.gate',pl);
+    function w(m){log.textContent+=m+'\n'}
+    var title=$('[data-title]');if(title)title.textContent=(pl.dataset.names?JSON.parse(pl.dataset.names)[slug]:'')||'';
+    w('session: probing bandwidth…');var t0=performance.now();
+    fetch('/stream/'+slug+'/master.m3u8',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(m){
+      var ms=Math.max(1,performance.now()-t0),lines=m.split('\n'),v=lines.filter(function(l){return l.indexOf('#EXT-X-STREAM-INF')===0});
+      w('manifest: '+v.length+' renditions, '+m.length+' bytes in '+ms.toFixed(0)+' ms');
+      var est=(m.length*8/ms).toFixed(1);w('estimate: '+est+' kbit/s (manifest only, refining on first segment)');
+      v.forEach(function(l){var b=/BANDWIDTH=(\d+)/.exec(l),res=/RESOLUTION=(\d+x\d+)/.exec(l);w('  '+(res?res[1]:'?')+' @ '+(b?(b[1]/1e6).toFixed(1):'?')+' Mbit/s')});
+      var pick=v.length>3?lines[lines.indexOf(v[3])+1]:'720p/index.m3u8';
+      return fetch('/stream/'+slug+'/'+pick,{cache:'no-store'}).then(function(r){w('rendition '+pick+': HTTP '+r.status+' — a signed-in session is required');gate.hidden=false;});
+    }).catch(function(e){w('manifest error: '+e.message);gate.hidden=false;});}
+  var f=$('[data-signin]');
+  if(f){f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Checking…';
+    setTimeout(function(){$('.err',f).textContent='That email and password do not match an account.';b.disabled=false;b.textContent='Sign in';},900);});}
+  var chk=$('[data-check]');
+  if(chk){chk.addEventListener('click',function(){var o=$('[data-check-out]');o.textContent='Measuring…';var t0=performance.now();
+    fetch('/assets/driftreel/catalog.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+      var ms=performance.now()-t0;o.textContent='Round trip '+ms.toFixed(0)+' ms. The app measures throughput on the first video segment and picks a quality automatically.';});});}
+})();
+EOF_ASSETS_DRIFTREEL_APP_JS
+cat > "${WEBROOT}/assets/driftreel/catalog.json" <<'EOF_ASSETS_DRIFTREEL_CATALOG_JSON'
+[
+ {
+  "slug": "salt-and-iron",
+  "name": "Salt and Iron",
+  "year": 2025,
+  "country": "Norway",
+  "director": "Ingrid Solvang",
+  "genre": "Society",
+  "uhd": true,
+  "minutes": 94,
+  "episodes": 0,
+  "synopsis": "A year aboard the last steel trawler of a fishing town that is learning to live without fish."
+ },
+ {
+  "slug": "the-quiet-glacier",
+  "name": "The Quiet Glacier",
+  "year": 2024,
+  "country": "Iceland",
+  "director": "Bragi Hálfdanarson",
+  "genre": "Nature",
+  "uhd": true,
+  "minutes": 78,
+  "episodes": 0,
+  "synopsis": "Seismic microphones listen to a glacier as it thins, crack by crack, over a single summer."
+ },
+ {
+  "slug": "night-shift-radio",
+  "name": "Night Shift Radio",
+  "year": 2023,
+  "country": "Portugal",
+  "director": "Marta Correia",
+  "genre": "Music",
+  "uhd": false,
+  "minutes": 86,
+  "episodes": 0,
+  "synopsis": "Inside a pirate radio station that has broadcast fado to taxi drivers every night since 1989."
+ },
+ {
+  "slug": "orbit-of-small-things",
+  "name": "Orbit of Small Things",
+  "year": 2025,
+  "country": "Germany",
+  "director": "Lukas Brenner",
+  "genre": "Science",
+  "uhd": true,
+  "minutes": 102,
+  "episodes": 0,
+  "synopsis": "Students build a shoebox-sized satellite and wait two years for a launch slot."
+ },
+ {
+  "slug": "long-way-to-the-sea",
+  "name": "Long Way to the Sea",
+  "year": 2022,
+  "country": "Mongolia",
+  "director": "Oyun Batbayar",
+  "genre": "Nature",
+  "uhd": true,
+  "minutes": 111,
+  "episodes": 0,
+  "synopsis": "A river followed from a steppe spring to the Arctic Ocean over 4,000 kilometres."
+ },
+ {
+  "slug": "the-last-cinema",
+  "name": "The Last Cinema",
+  "year": 2024,
+  "country": "Italy",
+  "director": "Paolo Ferri",
+  "genre": "Society",
+  "uhd": false,
+  "minutes": 88,
+  "episodes": 0,
+  "synopsis": "A single-screen cinema in the Apennines shows its final season of films to a village of 300."
+ },
+ {
+  "slug": "signal-in-the-noise",
+  "name": "Signal in the Noise",
+  "year": 2025,
+  "country": "Netherlands",
+  "director": "Femke de Wit",
+  "genre": "Science",
+  "uhd": true,
+  "minutes": 97,
+  "episodes": 0,
+  "synopsis": "Radio astronomers spend a winter chasing a repeating burst from deep space."
+ },
+ {
+  "slug": "hands-of-the-weavers",
+  "name": "Hands of the Weavers",
+  "year": 2023,
+  "country": "Morocco",
+  "director": "Youssef Amrani",
+  "genre": "History",
+  "uhd": false,
+  "minutes": 73,
+  "episodes": 0,
+  "synopsis": "Three generations of carpet weavers in the Atlas mountains, and the patterns they refuse to sell."
+ },
+ {
+  "slug": "finish-line-at-dawn",
+  "name": "Finish Line at Dawn",
+  "year": 2024,
+  "country": "Kenya",
+  "director": "Wanjiru Kamau",
+  "genre": "Sport",
+  "uhd": true,
+  "minutes": 92,
+  "episodes": 0,
+  "synopsis": "Young runners in a highland training camp, one season before the trials that decide everything."
+ },
+ {
+  "slug": "underground-orchestra",
+  "name": "Underground Orchestra",
+  "year": 2025,
+  "country": "Czechia",
+  "director": "Tomáš Novák",
+  "genre": "Music",
+  "uhd": true,
+  "minutes": 81,
+  "episodes": 0,
+  "synopsis": "A symphony orchestra rehearses in a disused metro station while its concert hall is rebuilt."
+ },
+ {
+  "slug": "the-mapmakers",
+  "name": "The Mapmakers",
+  "year": 2022,
+  "country": "Canada",
+  "director": "Claire Tremblay",
+  "genre": "History",
+  "uhd": false,
+  "minutes": 99,
+  "episodes": 0,
+  "synopsis": "Indigenous cartographers redraw a coastline their grandparents named."
+ },
+ {
+  "slug": "bread-for-the-city",
+  "name": "Bread for the City",
+  "year": 2023,
+  "country": "Georgia",
+  "director": "Nino Beridze",
+  "genre": "Society",
+  "uhd": false,
+  "minutes": 76,
+  "episodes": 0,
+  "synopsis": "A twenty-four-hour bakery in Tbilisi and the city that passes through its door."
+ },
+ {
+  "slug": "tidewater",
+  "name": "Tidewater",
+  "year": 2025,
+  "country": "United Kingdom",
+  "director": "Eleanor Hughes",
+  "genre": "Nature",
+  "uhd": true,
+  "minutes": 0,
+  "episodes": 6,
+  "synopsis": "A six-part series about the estuaries where rivers meet the sea."
+ },
+ {
+  "slug": "kitchen-atlas",
+  "name": "Kitchen Atlas",
+  "year": 2024,
+  "country": "France",
+  "director": "Camille Laurent",
+  "genre": "Society",
+  "uhd": true,
+  "minutes": 0,
+  "episodes": 8,
+  "synopsis": "Eight home cooks, eight cities, eight dishes that carry a family's migration."
+ },
+ {
+  "slug": "deep-field",
+  "name": "Deep Field",
+  "year": 2025,
+  "country": "Chile",
+  "director": "Andrés Morales",
+  "genre": "Science",
+  "uhd": true,
+  "minutes": 0,
+  "episodes": 4,
+  "synopsis": "Four episodes on the observatories of the Atacama desert."
+ },
+ {
+  "slug": "voices-of-the-archive",
+  "name": "Voices of the Archive",
+  "year": 2022,
+  "country": "Poland",
+  "director": "Agnieszka Wróbel",
+  "genre": "History",
+  "uhd": false,
+  "minutes": 84,
+  "episodes": 0,
+  "synopsis": "Restorers recover voices from 1930s wax cylinders found in a farmhouse attic."
+ }
+]
+EOF_ASSETS_DRIFTREEL_CATALOG_JSON
+cat > "${WEBROOT}/assets/driftreel/icon.svg" <<'EOF_ASSETS_DRIFTREEL_ICON_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#0e0f12"/><path d="M11 8l14 8-14 8z" fill="#e8b04a"/></svg>
+EOF_ASSETS_DRIFTREEL_ICON_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/bread-for-the-city.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_BREAD_FOR_THE_CITY_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(40,45%,32%)"/><stop offset="1" stop-color="hsl(80,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(40,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="206" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">BREAD FOR</text><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">THE CITY</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">NINO BERIDZE</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2023</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_BREAD_FOR_THE_CITY_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/deep-field.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_DEEP_FIELD_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(203,45%,32%)"/><stop offset="1" stop-color="hsl(243,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(203,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">DEEP FIELD</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">ANDRÉS MORALES</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2025 · 4K HDR</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_DEEP_FIELD_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/finish-line-at-dawn.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_FINISH_LINE_AT_DAWN_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(110,45%,32%)"/><stop offset="1" stop-color="hsl(150,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(110,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="206" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">FINISH LINE</text><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">AT DAWN</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">WANJIRU KAMAU</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2024 · 4K HDR</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_FINISH_LINE_AT_DAWN_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/hands-of-the-weavers.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_HANDS_OF_THE_WEAVERS_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(179,45%,32%)"/><stop offset="1" stop-color="hsl(219,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(179,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="206" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">HANDS OF THE</text><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">WEAVERS</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">YOUSSEF AMRANI</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2023</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_HANDS_OF_THE_WEAVERS_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/kitchen-atlas.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_KITCHEN_ATLAS_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(184,45%,32%)"/><stop offset="1" stop-color="hsl(224,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(184,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="206" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">KITCHEN</text><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">ATLAS</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">CAMILLE LAURENT</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2024 · 4K HDR</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_KITCHEN_ATLAS_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/long-way-to-the-sea.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_LONG_WAY_TO_THE_SEA_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(341,45%,32%)"/><stop offset="1" stop-color="hsl(21,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(341,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="206" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">LONG WAY TO</text><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">THE SEA</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">OYUN BATBAYAR</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2022 · 4K HDR</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_LONG_WAY_TO_THE_SEA_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/night-shift-radio.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_NIGHT_SHIFT_RADIO_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(347,45%,32%)"/><stop offset="1" stop-color="hsl(27,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(347,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="206" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">NIGHT SHIFT</text><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">RADIO</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">MARTA CORREIA</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2023</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_NIGHT_SHIFT_RADIO_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/orbit-of-small-things.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_ORBIT_OF_SMALL_THINGS_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(223,45%,32%)"/><stop offset="1" stop-color="hsl(263,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(223,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="206" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">ORBIT OF</text><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">SMALL THINGS</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">LUKAS BRENNER</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2025 · 4K HDR</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_ORBIT_OF_SMALL_THINGS_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/salt-and-iron.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_SALT_AND_IRON_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(258,45%,32%)"/><stop offset="1" stop-color="hsl(298,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(258,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="206" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">SALT AND</text><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">IRON</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">INGRID SOLVANG</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2025 · 4K HDR</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_SALT_AND_IRON_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/signal-in-the-noise.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_SIGNAL_IN_THE_NOISE_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(90,45%,32%)"/><stop offset="1" stop-color="hsl(130,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(90,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="206" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">SIGNAL IN</text><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">THE NOISE</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">FEMKE DE WIT</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2025 · 4K HDR</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_SIGNAL_IN_THE_NOISE_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/the-last-cinema.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_THE_LAST_CINEMA_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(172,45%,32%)"/><stop offset="1" stop-color="hsl(212,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(172,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="206" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">THE LAST</text><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">CINEMA</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">PAOLO FERRI</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2024</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_THE_LAST_CINEMA_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/the-mapmakers.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_THE_MAPMAKERS_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(33,45%,32%)"/><stop offset="1" stop-color="hsl(73,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(33,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="206" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">THE</text><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">MAPMAKERS</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">CLAIRE TREMBLAY</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2022</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_THE_MAPMAKERS_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/the-quiet-glacier.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_THE_QUIET_GLACIER_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(93,45%,32%)"/><stop offset="1" stop-color="hsl(133,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(93,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="206" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">THE QUIET</text><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">GLACIER</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">BRAGI HÁLFDANARSON</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2024 · 4K HDR</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_THE_QUIET_GLACIER_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/tidewater.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_TIDEWATER_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(91,45%,32%)"/><stop offset="1" stop-color="hsl(131,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(91,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">TIDEWATER</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">ELEANOR HUGHES</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2025 · 4K HDR</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_TIDEWATER_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/underground-orchestra.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_UNDERGROUND_ORCHESTRA_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(34,45%,32%)"/><stop offset="1" stop-color="hsl(74,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(34,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="206" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">UNDERGROUND</text><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">ORCHESTRA</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">TOMÁŠ NOVÁK</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2025 · 4K HDR</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_UNDERGROUND_ORCHESTRA_SVG
+cat > "${WEBROOT}/assets/driftreel/posters/voices-of-the-archive.svg" <<'EOF_ASSETS_DRIFTREEL_POSTERS_VOICES_OF_THE_ARCHIVE_SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(265,45%,32%)"/><stop offset="1" stop-color="hsl(305,55%,12%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#p)"/><circle cx="144" cy="90" r="72" fill="hsl(265,60%,60%)" opacity=".18"/><path d="M0 186 Q 100 150 200 180 V 300 H 0 Z" fill="#000" opacity=".35"/><text x="16" y="206" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">VOICES OF</text><text x="16" y="230" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#fff" letter-spacing="1">THE ARCHIVE</text><text x="16" y="260" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ddd">AGNIESZKA WRÓBEL</text><text x="16" y="280" font-family="Inter,Arial,sans-serif" font-size="11" fill="#e8b04a">2022</text></svg>
+EOF_ASSETS_DRIFTREEL_POSTERS_VOICES_OF_THE_ARCHIVE_SVG
+cat > "${WEBROOT}/browse.html" <<'EOF_BROWSE_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browse · Driftreel</title>
+<meta name="description" content="Search and filter the full documentary catalogue.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1>Browse</h1><p class="muted">16 films and series from 16 countries.</p>
+<form class="search" onsubmit="return false"><input name="q" type="search" placeholder="Search titles, directors, countries" aria-label="Search">
+<select name="genre" aria-label="Genre"><option value="">All genres</option><option>History</option><option>Music</option><option>Nature</option><option>Science</option><option>Society</option><option>Sport</option></select>
+<label class="small"><input type="checkbox" name="uhd"> 4K only</label><span class="small" data-count></span></form>
+<div class="grid" data-catalog><a class="tile" href="/films/salt-and-iron.html"><img src="/assets/driftreel/posters/salt-and-iron.svg" alt="Salt and Iron poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Salt and Iron</b><span>2025 · Norway · 94 min</span></a><a class="tile" href="/films/the-quiet-glacier.html"><img src="/assets/driftreel/posters/the-quiet-glacier.svg" alt="The Quiet Glacier poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Quiet Glacier</b><span>2024 · Iceland · 78 min</span></a><a class="tile" href="/films/night-shift-radio.html"><img src="/assets/driftreel/posters/night-shift-radio.svg" alt="Night Shift Radio poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Night Shift Radio</b><span>2023 · Portugal · 86 min</span></a><a class="tile" href="/films/orbit-of-small-things.html"><img src="/assets/driftreel/posters/orbit-of-small-things.svg" alt="Orbit of Small Things poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Orbit of Small Things</b><span>2025 · Germany · 102 min</span></a><a class="tile" href="/films/long-way-to-the-sea.html"><img src="/assets/driftreel/posters/long-way-to-the-sea.svg" alt="Long Way to the Sea poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Long Way to the Sea</b><span>2022 · Mongolia · 111 min</span></a><a class="tile" href="/films/the-last-cinema.html"><img src="/assets/driftreel/posters/the-last-cinema.svg" alt="The Last Cinema poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Last Cinema</b><span>2024 · Italy · 88 min</span></a><a class="tile" href="/films/signal-in-the-noise.html"><img src="/assets/driftreel/posters/signal-in-the-noise.svg" alt="Signal in the Noise poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Signal in the Noise</b><span>2025 · Netherlands · 97 min</span></a><a class="tile" href="/films/hands-of-the-weavers.html"><img src="/assets/driftreel/posters/hands-of-the-weavers.svg" alt="Hands of the Weavers poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Hands of the Weavers</b><span>2023 · Morocco · 73 min</span></a><a class="tile" href="/films/finish-line-at-dawn.html"><img src="/assets/driftreel/posters/finish-line-at-dawn.svg" alt="Finish Line at Dawn poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Finish Line at Dawn</b><span>2024 · Kenya · 92 min</span></a><a class="tile" href="/films/underground-orchestra.html"><img src="/assets/driftreel/posters/underground-orchestra.svg" alt="Underground Orchestra poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Underground Orchestra</b><span>2025 · Czechia · 81 min</span></a><a class="tile" href="/films/the-mapmakers.html"><img src="/assets/driftreel/posters/the-mapmakers.svg" alt="The Mapmakers poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Mapmakers</b><span>2022 · Canada · 99 min</span></a><a class="tile" href="/films/bread-for-the-city.html"><img src="/assets/driftreel/posters/bread-for-the-city.svg" alt="Bread for the City poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Bread for the City</b><span>2023 · Georgia · 76 min</span></a><a class="tile" href="/films/tidewater.html"><img src="/assets/driftreel/posters/tidewater.svg" alt="Tidewater poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Tidewater</b><span>2025 · United Kingdom · 6 episodes</span></a><a class="tile" href="/films/kitchen-atlas.html"><img src="/assets/driftreel/posters/kitchen-atlas.svg" alt="Kitchen Atlas poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Kitchen Atlas</b><span>2024 · France · 8 episodes</span></a><a class="tile" href="/films/deep-field.html"><img src="/assets/driftreel/posters/deep-field.svg" alt="Deep Field poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Deep Field</b><span>2025 · Chile · 4 episodes</span></a><a class="tile" href="/films/voices-of-the-archive.html"><img src="/assets/driftreel/posters/voices-of-the-archive.svg" alt="Voices of the Archive poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Voices of the Archive</b><span>2022 · Poland · 84 min</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_BROWSE_HTML
+cat > "${WEBROOT}/collections.html" <<'EOF_COLLECTIONS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collections · Driftreel</title>
+<meta name="description" content="Curated collections of documentaries.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html" class="cur">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1>Collections</h1><p class="muted">Hand-picked by our programmers every month.</p><div class="cols"><a class="card" href="/collections/cold-places.html" style="text-decoration:none"><h3>Cold places</h3><p class="muted">Ice, snow and the people who work in it.</p><span class=small>3 titles</span></a><a class="card" href="/collections/sound-and-music.html" style="text-decoration:none"><h3>Sound and music</h3><p class="muted">Films to watch with good headphones.</p><span class=small>4 titles</span></a><a class="card" href="/collections/looking-up.html" style="text-decoration:none"><h3>Looking up</h3><p class="muted">Space, signals and the patience it takes.</p><span class=small>3 titles</span></a><a class="card" href="/collections/everyday-work.html" style="text-decoration:none"><h3>Everyday work</h3><p class="muted">Bakers, weavers, projectionists and crews.</p><span class=small>4 titles</span></a><a class="card" href="/collections/water.html" style="text-decoration:none"><h3>Water</h3><p class="muted">Rivers, tides and the sea.</p><span class=small>3 titles</span></a><a class="card" href="/collections/new-this-month.html" style="text-decoration:none"><h3>New this month</h3><p class="muted">Added in the last four weeks.</p><span class=small>6 titles</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_COLLECTIONS_HTML
+cat > "${WEBROOT}/collections/cold-places.html" <<'EOF_COLLECTIONS_COLD_PLACES_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold places · Driftreel</title>
+<meta name="description" content="Ice, snow and the people who work in it.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html" class="cur">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/collections.html">Collections</a></p><h1>Cold places</h1><p class="muted">Ice, snow and the people who work in it.</p><div class="grid"><a class="tile" href="/films/the-quiet-glacier.html"><img src="/assets/driftreel/posters/the-quiet-glacier.svg" alt="The Quiet Glacier poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Quiet Glacier</b><span>2024 · Iceland · 78 min</span></a><a class="tile" href="/films/salt-and-iron.html"><img src="/assets/driftreel/posters/salt-and-iron.svg" alt="Salt and Iron poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Salt and Iron</b><span>2025 · Norway · 94 min</span></a><a class="tile" href="/films/long-way-to-the-sea.html"><img src="/assets/driftreel/posters/long-way-to-the-sea.svg" alt="Long Way to the Sea poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Long Way to the Sea</b><span>2022 · Mongolia · 111 min</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_COLLECTIONS_COLD_PLACES_HTML
+cat > "${WEBROOT}/collections/everyday-work.html" <<'EOF_COLLECTIONS_EVERYDAY_WORK_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everyday work · Driftreel</title>
+<meta name="description" content="Bakers, weavers, projectionists and crews.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html" class="cur">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/collections.html">Collections</a></p><h1>Everyday work</h1><p class="muted">Bakers, weavers, projectionists and crews.</p><div class="grid"><a class="tile" href="/films/bread-for-the-city.html"><img src="/assets/driftreel/posters/bread-for-the-city.svg" alt="Bread for the City poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Bread for the City</b><span>2023 · Georgia · 76 min</span></a><a class="tile" href="/films/hands-of-the-weavers.html"><img src="/assets/driftreel/posters/hands-of-the-weavers.svg" alt="Hands of the Weavers poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Hands of the Weavers</b><span>2023 · Morocco · 73 min</span></a><a class="tile" href="/films/the-last-cinema.html"><img src="/assets/driftreel/posters/the-last-cinema.svg" alt="The Last Cinema poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Last Cinema</b><span>2024 · Italy · 88 min</span></a><a class="tile" href="/films/salt-and-iron.html"><img src="/assets/driftreel/posters/salt-and-iron.svg" alt="Salt and Iron poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Salt and Iron</b><span>2025 · Norway · 94 min</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_COLLECTIONS_EVERYDAY_WORK_HTML
+cat > "${WEBROOT}/collections/looking-up.html" <<'EOF_COLLECTIONS_LOOKING_UP_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looking up · Driftreel</title>
+<meta name="description" content="Space, signals and the patience it takes.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html" class="cur">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/collections.html">Collections</a></p><h1>Looking up</h1><p class="muted">Space, signals and the patience it takes.</p><div class="grid"><a class="tile" href="/films/orbit-of-small-things.html"><img src="/assets/driftreel/posters/orbit-of-small-things.svg" alt="Orbit of Small Things poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Orbit of Small Things</b><span>2025 · Germany · 102 min</span></a><a class="tile" href="/films/signal-in-the-noise.html"><img src="/assets/driftreel/posters/signal-in-the-noise.svg" alt="Signal in the Noise poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Signal in the Noise</b><span>2025 · Netherlands · 97 min</span></a><a class="tile" href="/films/deep-field.html"><img src="/assets/driftreel/posters/deep-field.svg" alt="Deep Field poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Deep Field</b><span>2025 · Chile · 4 episodes</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_COLLECTIONS_LOOKING_UP_HTML
+cat > "${WEBROOT}/collections/new-this-month.html" <<'EOF_COLLECTIONS_NEW_THIS_MONTH_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New this month · Driftreel</title>
+<meta name="description" content="Added in the last four weeks.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html" class="cur">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/collections.html">Collections</a></p><h1>New this month</h1><p class="muted">Added in the last four weeks.</p><div class="grid"><a class="tile" href="/films/salt-and-iron.html"><img src="/assets/driftreel/posters/salt-and-iron.svg" alt="Salt and Iron poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Salt and Iron</b><span>2025 · Norway · 94 min</span></a><a class="tile" href="/films/orbit-of-small-things.html"><img src="/assets/driftreel/posters/orbit-of-small-things.svg" alt="Orbit of Small Things poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Orbit of Small Things</b><span>2025 · Germany · 102 min</span></a><a class="tile" href="/films/signal-in-the-noise.html"><img src="/assets/driftreel/posters/signal-in-the-noise.svg" alt="Signal in the Noise poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Signal in the Noise</b><span>2025 · Netherlands · 97 min</span></a><a class="tile" href="/films/tidewater.html"><img src="/assets/driftreel/posters/tidewater.svg" alt="Tidewater poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Tidewater</b><span>2025 · United Kingdom · 6 episodes</span></a><a class="tile" href="/films/deep-field.html"><img src="/assets/driftreel/posters/deep-field.svg" alt="Deep Field poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Deep Field</b><span>2025 · Chile · 4 episodes</span></a><a class="tile" href="/films/underground-orchestra.html"><img src="/assets/driftreel/posters/underground-orchestra.svg" alt="Underground Orchestra poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Underground Orchestra</b><span>2025 · Czechia · 81 min</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_COLLECTIONS_NEW_THIS_MONTH_HTML
+cat > "${WEBROOT}/collections/sound-and-music.html" <<'EOF_COLLECTIONS_SOUND_AND_MUSIC_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound and music · Driftreel</title>
+<meta name="description" content="Films to watch with good headphones.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html" class="cur">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/collections.html">Collections</a></p><h1>Sound and music</h1><p class="muted">Films to watch with good headphones.</p><div class="grid"><a class="tile" href="/films/night-shift-radio.html"><img src="/assets/driftreel/posters/night-shift-radio.svg" alt="Night Shift Radio poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Night Shift Radio</b><span>2023 · Portugal · 86 min</span></a><a class="tile" href="/films/underground-orchestra.html"><img src="/assets/driftreel/posters/underground-orchestra.svg" alt="Underground Orchestra poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Underground Orchestra</b><span>2025 · Czechia · 81 min</span></a><a class="tile" href="/films/the-quiet-glacier.html"><img src="/assets/driftreel/posters/the-quiet-glacier.svg" alt="The Quiet Glacier poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Quiet Glacier</b><span>2024 · Iceland · 78 min</span></a><a class="tile" href="/films/voices-of-the-archive.html"><img src="/assets/driftreel/posters/voices-of-the-archive.svg" alt="Voices of the Archive poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Voices of the Archive</b><span>2022 · Poland · 84 min</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_COLLECTIONS_SOUND_AND_MUSIC_HTML
+cat > "${WEBROOT}/collections/water.html" <<'EOF_COLLECTIONS_WATER_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water · Driftreel</title>
+<meta name="description" content="Rivers, tides and the sea.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html" class="cur">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/collections.html">Collections</a></p><h1>Water</h1><p class="muted">Rivers, tides and the sea.</p><div class="grid"><a class="tile" href="/films/tidewater.html"><img src="/assets/driftreel/posters/tidewater.svg" alt="Tidewater poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Tidewater</b><span>2025 · United Kingdom · 6 episodes</span></a><a class="tile" href="/films/long-way-to-the-sea.html"><img src="/assets/driftreel/posters/long-way-to-the-sea.svg" alt="Long Way to the Sea poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Long Way to the Sea</b><span>2022 · Mongolia · 111 min</span></a><a class="tile" href="/films/salt-and-iron.html"><img src="/assets/driftreel/posters/salt-and-iron.svg" alt="Salt and Iron poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Salt and Iron</b><span>2025 · Norway · 94 min</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_COLLECTIONS_WATER_HTML
+cat > "${WEBROOT}/cookies.html" <<'EOF_COOKIES_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookies · Driftreel</title>
+<meta name="description" content="Cookies policy.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1>Cookies</h1><p>We use one cookie to keep you signed in and one to remember playback settings. No advertising or analytics cookies.</p>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_COOKIES_HTML
+cat > "${WEBROOT}/devices.html" <<'EOF_DEVICES_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devices · Driftreel</title>
+<meta name="description" content="Supported devices and connection requirements.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html" class="cur">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1>Watch on any screen</h1><div class="cols">
+<div class="card"><h3>Smart TVs</h3><p class="muted">Samsung (2019+), LG webOS 5+, Android TV, Google TV.</p></div><div class="card"><h3>Streaming players</h3><p class="muted">Apple TV 4K, Fire TV, Chromecast with Google TV.</p></div>
+<div class="card"><h3>Phones and tablets</h3><p class="muted">iOS 16+, iPadOS 16+, Android 10+. Downloads available.</p></div><div class="card"><h3>Web</h3><p class="muted">Chrome, Firefox, Safari and Edge. 4K in Edge and Safari on supported hardware.</p></div></div>
+<h2 id="check">Connection check</h2><p class="muted">Checks how quickly this device reaches our servers.</p><p><button class="btn" data-check type="button">Run check</button></p><p data-check-out class="small"></p>
+<h2>What your connection needs</h2><table><thead><tr><th>Quality</th><th class=n>Speed</th><th class=n>Data per hour</th></tr></thead><tbody>
+<tr><td>720p</td><td class=n>3 Mbit/s</td><td class=n>1.3 GB</td></tr><tr><td>1080p</td><td class=n>6 Mbit/s</td><td class=n>2.7 GB</td></tr><tr><td>4K HDR</td><td class=n>16–25 Mbit/s</td><td class=n>up to 7.2 GB</td></tr></tbody></table>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_DEVICES_HTML
+cat > "${WEBROOT}/filmmakers.html" <<'EOF_FILMMAKERS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For filmmakers · Driftreel</title>
+<meta name="description" content="Submission and delivery specifications for filmmakers.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1>For filmmakers</h1><p class="muted" style="max-width:760px">We review documentary features and series completed in the last three years. Programmers answer every submission within eight weeks.</p>
+<h2>Delivery specification</h2><table><tbody><tr><th>Picture</th><td>ProRes 4444 XQ or DNxHR 444, UHD 3840×2160 preferred, HDR10 or Dolby Vision</td></tr><tr><th>Sound</th><td>5.1 or Atmos ADM BWF, plus stereo mix and M&E</td></tr>
+<tr><th>Captions</th><td>Timed text (TTML or SRT) in the original language</td></tr><tr><th>Upload</th><td>Resumable upload in the filmmaker portal; typical delivery 300–900 GB</td></tr></tbody></table>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMMAKERS_HTML
+cat > "${WEBROOT}/films/bread-for-the-city.html" <<'EOF_FILMS_BREAD_FOR_THE_CITY_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bread for the City · Driftreel</title>
+<meta name="description" content="A twenty-four-hour bakery in Tbilisi and the city that passes through its door.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/bread-for-the-city.svg" alt="Bread for the City poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / Society</p><h1>Bread for the City</h1>
+<div class="tags"><span class="k">Society</span><span>HD</span><span>2023</span><span>Georgia</span><span>76 min</span></div><p style="font-size:19px">A twenty-four-hour bakery in Tbilisi and the city that passes through its door.</p><p class="muted">Shot entirely from behind the counter, the film follows one bakery through a year of elections, weddings and power cuts.</p>
+<p><a class="btn" href="/watch.html?t=bread-for-the-city">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Nino Beridze</td></tr><tr><th>Audio</th><td>Georgian, Russian</td></tr>
+<tr><th>Subtitles</th><td>English, German</td></tr><tr><th>Best quality</th><td>1080p · stereo</td></tr>
+<tr><th>Data per hour</th><td>up to 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>More society</h2><div class="row"><a class="tile" href="/films/salt-and-iron.html"><img src="/assets/driftreel/posters/salt-and-iron.svg" alt="Salt and Iron poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Salt and Iron</b><span>2025 · Norway · 94 min</span></a><a class="tile" href="/films/the-last-cinema.html"><img src="/assets/driftreel/posters/the-last-cinema.svg" alt="The Last Cinema poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Last Cinema</b><span>2024 · Italy · 88 min</span></a><a class="tile" href="/films/kitchen-atlas.html"><img src="/assets/driftreel/posters/kitchen-atlas.svg" alt="Kitchen Atlas poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Kitchen Atlas</b><span>2024 · France · 8 episodes</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_BREAD_FOR_THE_CITY_HTML
+cat > "${WEBROOT}/films/deep-field.html" <<'EOF_FILMS_DEEP_FIELD_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Field · Driftreel</title>
+<meta name="description" content="Four episodes on the observatories of the Atacama desert.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/deep-field.svg" alt="Deep Field poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / Science</p><h1>Deep Field</h1>
+<div class="tags"><span class="k">Science</span><span class=k>4K HDR</span><span>2025</span><span>Chile</span><span>4 episodes</span></div><p style="font-size:19px">Four episodes on the observatories of the Atacama desert.</p><p class="muted">From mirror polishing to the night shift, the series shows what it takes to look further than anyone has before.</p>
+<p><a class="btn" href="/watch.html?t=deep-field">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Andrés Morales</td></tr><tr><th>Audio</th><td>Spanish, English</td></tr>
+<tr><th>Subtitles</th><td>English, Spanish, German, Japanese</td></tr><tr><th>Best quality</th><td>2160p HDR10 · Dolby Atmos</td></tr>
+<tr><th>Data per hour</th><td>up to 7.2 GB in 4K, 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>Episodes</h2><ol class=eps><li><span class=no>01</span><div><a href="/watch.html?t=deep-field"><b>Dry air</b></a><br><span class=small>Why the driest desert on Earth sees the most stars.</span></div><span class=small>49 min</span></li><li><span class=no>02</span><div><a href="/watch.html?t=deep-field"><b>Mirror</b></a><br><span class=small>Eight years to polish 8.4 metres of glass.</span></div><span class=small>52 min</span></li><li><span class=no>03</span><div><a href="/watch.html?t=deep-field"><b>Night shift</b></a><br><span class=small>Twelve hours, one target, a cloud from nowhere.</span></div><span class=small>47 min</span></li><li><span class=no>04</span><div><a href="/watch.html?t=deep-field"><b>Data</b></a><br><span class=small>Petabytes leave the desert every year.</span></div><span class=small>50 min</span></li></ol><h2>More science</h2><div class="row"><a class="tile" href="/films/orbit-of-small-things.html"><img src="/assets/driftreel/posters/orbit-of-small-things.svg" alt="Orbit of Small Things poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Orbit of Small Things</b><span>2025 · Germany · 102 min</span></a><a class="tile" href="/films/signal-in-the-noise.html"><img src="/assets/driftreel/posters/signal-in-the-noise.svg" alt="Signal in the Noise poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Signal in the Noise</b><span>2025 · Netherlands · 97 min</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_DEEP_FIELD_HTML
+cat > "${WEBROOT}/films/finish-line-at-dawn.html" <<'EOF_FILMS_FINISH_LINE_AT_DAWN_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finish Line at Dawn · Driftreel</title>
+<meta name="description" content="Young runners in a highland training camp, one season before the trials that decide everything.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/finish-line-at-dawn.svg" alt="Finish Line at Dawn poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / Sport</p><h1>Finish Line at Dawn</h1>
+<div class="tags"><span class="k">Sport</span><span class=k>4K HDR</span><span>2024</span><span>Kenya</span><span>92 min</span></div><p style="font-size:19px">Young runners in a highland training camp, one season before the trials that decide everything.</p><p class="muted">Five a.m. runs, borrowed shoes and a coach who has seen champions come and go. The film is about the ones who almost make it.</p>
+<p><a class="btn" href="/watch.html?t=finish-line-at-dawn">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Wanjiru Kamau</td></tr><tr><th>Audio</th><td>Swahili, English</td></tr>
+<tr><th>Subtitles</th><td>English, French, German</td></tr><tr><th>Best quality</th><td>2160p HDR10 · Dolby Atmos</td></tr>
+<tr><th>Data per hour</th><td>up to 7.2 GB in 4K, 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>More sport</h2><div class="row"></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_FINISH_LINE_AT_DAWN_HTML
+cat > "${WEBROOT}/films/hands-of-the-weavers.html" <<'EOF_FILMS_HANDS_OF_THE_WEAVERS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hands of the Weavers · Driftreel</title>
+<meta name="description" content="Three generations of carpet weavers in the Atlas mountains, and the patterns they refuse to sell.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/hands-of-the-weavers.svg" alt="Hands of the Weavers poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / History</p><h1>Hands of the Weavers</h1>
+<div class="tags"><span class="k">History</span><span>HD</span><span>2023</span><span>Morocco</span><span>73 min</span></div><p style="font-size:19px">Three generations of carpet weavers in the Atlas mountains, and the patterns they refuse to sell.</p><p class="muted">Patterns here are records: births, marriages, droughts. The film follows one carpet from shearing to the loom, and the argument about whether it should ever leave the family.</p>
+<p><a class="btn" href="/watch.html?t=hands-of-the-weavers">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Youssef Amrani</td></tr><tr><th>Audio</th><td>Arabic, Tamazight, French</td></tr>
+<tr><th>Subtitles</th><td>English, French, Spanish</td></tr><tr><th>Best quality</th><td>1080p · stereo</td></tr>
+<tr><th>Data per hour</th><td>up to 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>More history</h2><div class="row"><a class="tile" href="/films/the-mapmakers.html"><img src="/assets/driftreel/posters/the-mapmakers.svg" alt="The Mapmakers poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Mapmakers</b><span>2022 · Canada · 99 min</span></a><a class="tile" href="/films/voices-of-the-archive.html"><img src="/assets/driftreel/posters/voices-of-the-archive.svg" alt="Voices of the Archive poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Voices of the Archive</b><span>2022 · Poland · 84 min</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_HANDS_OF_THE_WEAVERS_HTML
+cat > "${WEBROOT}/films/kitchen-atlas.html" <<'EOF_FILMS_KITCHEN_ATLAS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen Atlas · Driftreel</title>
+<meta name="description" content="Eight home cooks, eight cities, eight dishes that carry a family&#x27;s migration.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/kitchen-atlas.svg" alt="Kitchen Atlas poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / Society</p><h1>Kitchen Atlas</h1>
+<div class="tags"><span class="k">Society</span><span class=k>4K HDR</span><span>2024</span><span>France</span><span>8 episodes</span></div><p style="font-size:19px">Eight home cooks, eight cities, eight dishes that carry a family&#x27;s migration.</p><p class="muted">A series filmed in home kitchens, with the cooks narrating their own recipes and the routes that brought them.</p>
+<p><a class="btn" href="/watch.html?t=kitchen-atlas">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Camille Laurent</td></tr><tr><th>Audio</th><td>French, English, Arabic, Vietnamese</td></tr>
+<tr><th>Subtitles</th><td>English, French, German</td></tr><tr><th>Best quality</th><td>2160p HDR10 · Dolby Atmos</td></tr>
+<tr><th>Data per hour</th><td>up to 7.2 GB in 4K, 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>Episodes</h2><ol class=eps><li><span class=no>01</span><div><a href="/watch.html?t=kitchen-atlas"><b>Marseille</b></a><br><span class=small>Couscous on a Friday.</span></div><span class=small>38 min</span></li><li><span class=no>02</span><div><a href="/watch.html?t=kitchen-atlas"><b>Lyon</b></a><br><span class=small>Pho from a market stall recipe.</span></div><span class=small>41 min</span></li><li><span class=no>03</span><div><a href="/watch.html?t=kitchen-atlas"><b>Lille</b></a><br><span class=small>A Congolese moambe.</span></div><span class=small>36 min</span></li><li><span class=no>04</span><div><a href="/watch.html?t=kitchen-atlas"><b>Toulouse</b></a><br><span class=small>Armenian dolma.</span></div><span class=small>39 min</span></li><li><span class=no>05</span><div><a href="/watch.html?t=kitchen-atlas"><b>Nantes</b></a><br><span class=small>Senegalese thieboudienne.</span></div><span class=small>37 min</span></li><li><span class=no>06</span><div><a href="/watch.html?t=kitchen-atlas"><b>Paris</b></a><br><span class=small>A Lebanese breakfast.</span></div><span class=small>42 min</span></li><li><span class=no>07</span><div><a href="/watch.html?t=kitchen-atlas"><b>Bordeaux</b></a><br><span class=small>Portuguese bacalhau.</span></div><span class=small>40 min</span></li><li><span class=no>08</span><div><a href="/watch.html?t=kitchen-atlas"><b>Strasbourg</b></a><br><span class=small>Turkish lahmacun.</span></div><span class=small>44 min</span></li></ol><h2>More society</h2><div class="row"><a class="tile" href="/films/salt-and-iron.html"><img src="/assets/driftreel/posters/salt-and-iron.svg" alt="Salt and Iron poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Salt and Iron</b><span>2025 · Norway · 94 min</span></a><a class="tile" href="/films/the-last-cinema.html"><img src="/assets/driftreel/posters/the-last-cinema.svg" alt="The Last Cinema poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Last Cinema</b><span>2024 · Italy · 88 min</span></a><a class="tile" href="/films/bread-for-the-city.html"><img src="/assets/driftreel/posters/bread-for-the-city.svg" alt="Bread for the City poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Bread for the City</b><span>2023 · Georgia · 76 min</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_KITCHEN_ATLAS_HTML
+cat > "${WEBROOT}/films/long-way-to-the-sea.html" <<'EOF_FILMS_LONG_WAY_TO_THE_SEA_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Way to the Sea · Driftreel</title>
+<meta name="description" content="A river followed from a steppe spring to the Arctic Ocean over 4,000 kilometres.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/long-way-to-the-sea.svg" alt="Long Way to the Sea poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / Nature</p><h1>Long Way to the Sea</h1>
+<div class="tags"><span class="k">Nature</span><span class=k>4K HDR</span><span>2022</span><span>Mongolia</span><span>111 min</span></div><p style="font-size:19px">A river followed from a steppe spring to the Arctic Ocean over 4,000 kilometres.</p><p class="muted">Herders, ferrymen, a hydropower engineer and a family of fishermen live along one river. Each tells the part of it they know.</p>
+<p><a class="btn" href="/watch.html?t=long-way-to-the-sea">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Oyun Batbayar</td></tr><tr><th>Audio</th><td>Mongolian, Russian, English</td></tr>
+<tr><th>Subtitles</th><td>English, German, French</td></tr><tr><th>Best quality</th><td>2160p HDR10 · Dolby Atmos</td></tr>
+<tr><th>Data per hour</th><td>up to 7.2 GB in 4K, 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>More nature</h2><div class="row"><a class="tile" href="/films/the-quiet-glacier.html"><img src="/assets/driftreel/posters/the-quiet-glacier.svg" alt="The Quiet Glacier poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Quiet Glacier</b><span>2024 · Iceland · 78 min</span></a><a class="tile" href="/films/tidewater.html"><img src="/assets/driftreel/posters/tidewater.svg" alt="Tidewater poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Tidewater</b><span>2025 · United Kingdom · 6 episodes</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_LONG_WAY_TO_THE_SEA_HTML
+cat > "${WEBROOT}/films/night-shift-radio.html" <<'EOF_FILMS_NIGHT_SHIFT_RADIO_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Shift Radio · Driftreel</title>
+<meta name="description" content="Inside a pirate radio station that has broadcast fado to taxi drivers every night since 1989.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/night-shift-radio.svg" alt="Night Shift Radio poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / Music</p><h1>Night Shift Radio</h1>
+<div class="tags"><span class="k">Music</span><span>HD</span><span>2023</span><span>Portugal</span><span>86 min</span></div><p style="font-size:19px">Inside a pirate radio station that has broadcast fado to taxi drivers every night since 1989.</p><p class="muted">Three hosts, one transmitter on a rooftop and a phone line that never stops ringing. The film rides along with the drivers who call in, and the music that keeps them awake.</p>
+<p><a class="btn" href="/watch.html?t=night-shift-radio">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Marta Correia</td></tr><tr><th>Audio</th><td>Portuguese</td></tr>
+<tr><th>Subtitles</th><td>English, Spanish, French</td></tr><tr><th>Best quality</th><td>1080p · stereo</td></tr>
+<tr><th>Data per hour</th><td>up to 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>More music</h2><div class="row"><a class="tile" href="/films/underground-orchestra.html"><img src="/assets/driftreel/posters/underground-orchestra.svg" alt="Underground Orchestra poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Underground Orchestra</b><span>2025 · Czechia · 81 min</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_NIGHT_SHIFT_RADIO_HTML
+cat > "${WEBROOT}/films/orbit-of-small-things.html" <<'EOF_FILMS_ORBIT_OF_SMALL_THINGS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit of Small Things · Driftreel</title>
+<meta name="description" content="Students build a shoebox-sized satellite and wait two years for a launch slot.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/orbit-of-small-things.svg" alt="Orbit of Small Things poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / Science</p><h1>Orbit of Small Things</h1>
+<div class="tags"><span class="k">Science</span><span class=k>4K HDR</span><span>2025</span><span>Germany</span><span>102 min</span></div><p style="font-size:19px">Students build a shoebox-sized satellite and wait two years for a launch slot.</p><p class="muted">From soldering irons to a clean room in French Guiana, a university team learns how space hardware fails and how a ten-centimetre cube becomes their whole life.</p>
+<p><a class="btn" href="/watch.html?t=orbit-of-small-things">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Lukas Brenner</td></tr><tr><th>Audio</th><td>German, English</td></tr>
+<tr><th>Subtitles</th><td>English, French, Italian, Polish</td></tr><tr><th>Best quality</th><td>2160p HDR10 · Dolby Atmos</td></tr>
+<tr><th>Data per hour</th><td>up to 7.2 GB in 4K, 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>More science</h2><div class="row"><a class="tile" href="/films/signal-in-the-noise.html"><img src="/assets/driftreel/posters/signal-in-the-noise.svg" alt="Signal in the Noise poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Signal in the Noise</b><span>2025 · Netherlands · 97 min</span></a><a class="tile" href="/films/deep-field.html"><img src="/assets/driftreel/posters/deep-field.svg" alt="Deep Field poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Deep Field</b><span>2025 · Chile · 4 episodes</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_ORBIT_OF_SMALL_THINGS_HTML
+cat > "${WEBROOT}/films/salt-and-iron.html" <<'EOF_FILMS_SALT_AND_IRON_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt and Iron · Driftreel</title>
+<meta name="description" content="A year aboard the last steel trawler of a fishing town that is learning to live without fish.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/salt-and-iron.svg" alt="Salt and Iron poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / Society</p><h1>Salt and Iron</h1>
+<div class="tags"><span class="k">Society</span><span class=k>4K HDR</span><span>2025</span><span>Norway</span><span>94 min</span></div><p style="font-size:19px">A year aboard the last steel trawler of a fishing town that is learning to live without fish.</p><p class="muted">Shot over four seasons, the film follows a crew of six who keep a 1974 trawler working while quotas shrink and the harbour turns into a marina. It is a portrait of craft, debt and stubborn friendship.</p>
+<p><a class="btn" href="/watch.html?t=salt-and-iron">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Ingrid Solvang</td></tr><tr><th>Audio</th><td>Norwegian, English (AD)</td></tr>
+<tr><th>Subtitles</th><td>English, German, French, Spanish</td></tr><tr><th>Best quality</th><td>2160p HDR10 · Dolby Atmos</td></tr>
+<tr><th>Data per hour</th><td>up to 7.2 GB in 4K, 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>More society</h2><div class="row"><a class="tile" href="/films/the-last-cinema.html"><img src="/assets/driftreel/posters/the-last-cinema.svg" alt="The Last Cinema poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Last Cinema</b><span>2024 · Italy · 88 min</span></a><a class="tile" href="/films/bread-for-the-city.html"><img src="/assets/driftreel/posters/bread-for-the-city.svg" alt="Bread for the City poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Bread for the City</b><span>2023 · Georgia · 76 min</span></a><a class="tile" href="/films/kitchen-atlas.html"><img src="/assets/driftreel/posters/kitchen-atlas.svg" alt="Kitchen Atlas poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Kitchen Atlas</b><span>2024 · France · 8 episodes</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_SALT_AND_IRON_HTML
+cat > "${WEBROOT}/films/signal-in-the-noise.html" <<'EOF_FILMS_SIGNAL_IN_THE_NOISE_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal in the Noise · Driftreel</title>
+<meta name="description" content="Radio astronomers spend a winter chasing a repeating burst from deep space.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/signal-in-the-noise.svg" alt="Signal in the Noise poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / Science</p><h1>Signal in the Noise</h1>
+<div class="tags"><span class="k">Science</span><span class=k>4K HDR</span><span>2025</span><span>Netherlands</span><span>97 min</span></div><p style="font-size:19px">Radio astronomers spend a winter chasing a repeating burst from deep space.</p><p class="muted">Between coffee, snow on the dishes and a data pipeline that crashes every Sunday, a small observatory tries to tell a real signal from interference.</p>
+<p><a class="btn" href="/watch.html?t=signal-in-the-noise">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Femke de Wit</td></tr><tr><th>Audio</th><td>Dutch, English</td></tr>
+<tr><th>Subtitles</th><td>English, German, French, Spanish</td></tr><tr><th>Best quality</th><td>2160p HDR10 · Dolby Atmos</td></tr>
+<tr><th>Data per hour</th><td>up to 7.2 GB in 4K, 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>More science</h2><div class="row"><a class="tile" href="/films/orbit-of-small-things.html"><img src="/assets/driftreel/posters/orbit-of-small-things.svg" alt="Orbit of Small Things poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Orbit of Small Things</b><span>2025 · Germany · 102 min</span></a><a class="tile" href="/films/deep-field.html"><img src="/assets/driftreel/posters/deep-field.svg" alt="Deep Field poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Deep Field</b><span>2025 · Chile · 4 episodes</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_SIGNAL_IN_THE_NOISE_HTML
+cat > "${WEBROOT}/films/the-last-cinema.html" <<'EOF_FILMS_THE_LAST_CINEMA_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Cinema · Driftreel</title>
+<meta name="description" content="A single-screen cinema in the Apennines shows its final season of films to a village of 300.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/the-last-cinema.svg" alt="The Last Cinema poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / Society</p><h1>The Last Cinema</h1>
+<div class="tags"><span class="k">Society</span><span>HD</span><span>2024</span><span>Italy</span><span>88 min</span></div><p style="font-size:19px">A single-screen cinema in the Apennines shows its final season of films to a village of 300.</p><p class="muted">The projectionist is 79. The audience is often five. The film watches them watch, and asks what a town loses when its screen goes dark.</p>
+<p><a class="btn" href="/watch.html?t=the-last-cinema">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Paolo Ferri</td></tr><tr><th>Audio</th><td>Italian</td></tr>
+<tr><th>Subtitles</th><td>English, French, German</td></tr><tr><th>Best quality</th><td>1080p · stereo</td></tr>
+<tr><th>Data per hour</th><td>up to 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>More society</h2><div class="row"><a class="tile" href="/films/salt-and-iron.html"><img src="/assets/driftreel/posters/salt-and-iron.svg" alt="Salt and Iron poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Salt and Iron</b><span>2025 · Norway · 94 min</span></a><a class="tile" href="/films/bread-for-the-city.html"><img src="/assets/driftreel/posters/bread-for-the-city.svg" alt="Bread for the City poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Bread for the City</b><span>2023 · Georgia · 76 min</span></a><a class="tile" href="/films/kitchen-atlas.html"><img src="/assets/driftreel/posters/kitchen-atlas.svg" alt="Kitchen Atlas poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Kitchen Atlas</b><span>2024 · France · 8 episodes</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_THE_LAST_CINEMA_HTML
+cat > "${WEBROOT}/films/the-mapmakers.html" <<'EOF_FILMS_THE_MAPMAKERS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mapmakers · Driftreel</title>
+<meta name="description" content="Indigenous cartographers redraw a coastline their grandparents named.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/the-mapmakers.svg" alt="The Mapmakers poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / History</p><h1>The Mapmakers</h1>
+<div class="tags"><span class="k">History</span><span>HD</span><span>2022</span><span>Canada</span><span>99 min</span></div><p style="font-size:19px">Indigenous cartographers redraw a coastline their grandparents named.</p><p class="muted">Place names, tides and old survey errors: a community map project becomes a negotiation with the state about who gets to name the land.</p>
+<p><a class="btn" href="/watch.html?t=the-mapmakers">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Claire Tremblay</td></tr><tr><th>Audio</th><td>English, French, Inuktitut</td></tr>
+<tr><th>Subtitles</th><td>English, French</td></tr><tr><th>Best quality</th><td>1080p · stereo</td></tr>
+<tr><th>Data per hour</th><td>up to 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>More history</h2><div class="row"><a class="tile" href="/films/hands-of-the-weavers.html"><img src="/assets/driftreel/posters/hands-of-the-weavers.svg" alt="Hands of the Weavers poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Hands of the Weavers</b><span>2023 · Morocco · 73 min</span></a><a class="tile" href="/films/voices-of-the-archive.html"><img src="/assets/driftreel/posters/voices-of-the-archive.svg" alt="Voices of the Archive poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Voices of the Archive</b><span>2022 · Poland · 84 min</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_THE_MAPMAKERS_HTML
+cat > "${WEBROOT}/films/the-quiet-glacier.html" <<'EOF_FILMS_THE_QUIET_GLACIER_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quiet Glacier · Driftreel</title>
+<meta name="description" content="Seismic microphones listen to a glacier as it thins, crack by crack, over a single summer.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/the-quiet-glacier.svg" alt="The Quiet Glacier poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / Nature</p><h1>The Quiet Glacier</h1>
+<div class="tags"><span class="k">Nature</span><span class=k>4K HDR</span><span>2024</span><span>Iceland</span><span>78 min</span></div><p style="font-size:19px">Seismic microphones listen to a glacier as it thins, crack by crack, over a single summer.</p><p class="muted">Using hydrophones and geophones placed by a small research team, the film turns the slow retreat of an outlet glacier into sound. No narration: just the ice, the scientists and the weather.</p>
+<p><a class="btn" href="/watch.html?t=the-quiet-glacier">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Bragi Hálfdanarson</td></tr><tr><th>Audio</th><td>Icelandic, English</td></tr>
+<tr><th>Subtitles</th><td>English, German, Japanese</td></tr><tr><th>Best quality</th><td>2160p HDR10 · Dolby Atmos</td></tr>
+<tr><th>Data per hour</th><td>up to 7.2 GB in 4K, 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>More nature</h2><div class="row"><a class="tile" href="/films/long-way-to-the-sea.html"><img src="/assets/driftreel/posters/long-way-to-the-sea.svg" alt="Long Way to the Sea poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Long Way to the Sea</b><span>2022 · Mongolia · 111 min</span></a><a class="tile" href="/films/tidewater.html"><img src="/assets/driftreel/posters/tidewater.svg" alt="Tidewater poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Tidewater</b><span>2025 · United Kingdom · 6 episodes</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_THE_QUIET_GLACIER_HTML
+cat > "${WEBROOT}/films/tidewater.html" <<'EOF_FILMS_TIDEWATER_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewater · Driftreel</title>
+<meta name="description" content="A six-part series about the estuaries where rivers meet the sea.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/tidewater.svg" alt="Tidewater poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / Nature</p><h1>Tidewater</h1>
+<div class="tags"><span class="k">Nature</span><span class=k>4K HDR</span><span>2025</span><span>United Kingdom</span><span>6 episodes</span></div><p style="font-size:19px">A six-part series about the estuaries where rivers meet the sea.</p><p class="muted">Each episode spends one tide cycle in a different estuary, from salt marshes to oil terminals.</p>
+<p><a class="btn" href="/watch.html?t=tidewater">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Eleanor Hughes</td></tr><tr><th>Audio</th><td>English</td></tr>
+<tr><th>Subtitles</th><td>English, German, French, Spanish, Dutch</td></tr><tr><th>Best quality</th><td>2160p HDR10 · Dolby Atmos</td></tr>
+<tr><th>Data per hour</th><td>up to 7.2 GB in 4K, 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>Episodes</h2><ol class=eps><li><span class=no>01</span><div><a href="/watch.html?t=tidewater"><b>Salt marsh</b></a><br><span class=small>Birds, mud and the farmers who drained it.</span></div><span class=small>48 min</span></li><li><span class=no>02</span><div><a href="/watch.html?t=tidewater"><b>The working river</b></a><br><span class=small>Cranes, dredgers and a port that never sleeps.</span></div><span class=small>51 min</span></li><li><span class=no>03</span><div><a href="/watch.html?t=tidewater"><b>Seagrass</b></a><br><span class=small>Divers replant the meadows that once fed the coast.</span></div><span class=small>46 min</span></li><li><span class=no>04</span><div><a href="/watch.html?t=tidewater"><b>Flood</b></a><br><span class=small>A barrier, a storm and the town behind it.</span></div><span class=small>52 min</span></li><li><span class=no>05</span><div><a href="/watch.html?t=tidewater"><b>Night tide</b></a><br><span class=small>Eels, poachers and the bailiffs who chase them.</span></div><span class=small>47 min</span></li><li><span class=no>06</span><div><a href="/watch.html?t=tidewater"><b>Return</b></a><br><span class=small>One estuary, forty years after the factory closed.</span></div><span class=small>55 min</span></li></ol><h2>More nature</h2><div class="row"><a class="tile" href="/films/the-quiet-glacier.html"><img src="/assets/driftreel/posters/the-quiet-glacier.svg" alt="The Quiet Glacier poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Quiet Glacier</b><span>2024 · Iceland · 78 min</span></a><a class="tile" href="/films/long-way-to-the-sea.html"><img src="/assets/driftreel/posters/long-way-to-the-sea.svg" alt="Long Way to the Sea poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Long Way to the Sea</b><span>2022 · Mongolia · 111 min</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_TIDEWATER_HTML
+cat > "${WEBROOT}/films/underground-orchestra.html" <<'EOF_FILMS_UNDERGROUND_ORCHESTRA_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underground Orchestra · Driftreel</title>
+<meta name="description" content="A symphony orchestra rehearses in a disused metro station while its concert hall is rebuilt.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/underground-orchestra.svg" alt="Underground Orchestra poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / Music</p><h1>Underground Orchestra</h1>
+<div class="tags"><span class="k">Music</span><span class=k>4K HDR</span><span>2025</span><span>Czechia</span><span>81 min</span></div><p style="font-size:19px">A symphony orchestra rehearses in a disused metro station while its concert hall is rebuilt.</p><p class="muted">Echo, trains, damp and a conductor who decides the station sounds better than the hall. A season of music in the wrong place.</p>
+<p><a class="btn" href="/watch.html?t=underground-orchestra">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Tomáš Novák</td></tr><tr><th>Audio</th><td>Czech, English</td></tr>
+<tr><th>Subtitles</th><td>English, German, Polish</td></tr><tr><th>Best quality</th><td>2160p HDR10 · Dolby Atmos</td></tr>
+<tr><th>Data per hour</th><td>up to 7.2 GB in 4K, 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>More music</h2><div class="row"><a class="tile" href="/films/night-shift-radio.html"><img src="/assets/driftreel/posters/night-shift-radio.svg" alt="Night Shift Radio poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Night Shift Radio</b><span>2023 · Portugal · 86 min</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_UNDERGROUND_ORCHESTRA_HTML
+cat > "${WEBROOT}/films/voices-of-the-archive.html" <<'EOF_FILMS_VOICES_OF_THE_ARCHIVE_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voices of the Archive · Driftreel</title>
+<meta name="description" content="Restorers recover voices from 1930s wax cylinders found in a farmhouse attic.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html" class="cur">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<div class="detail"><div><img src="/assets/driftreel/posters/voices-of-the-archive.svg" alt="Voices of the Archive poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"></div><div><p class="small"><a href="/browse.html">Browse</a> / History</p><h1>Voices of the Archive</h1>
+<div class="tags"><span class="k">History</span><span>HD</span><span>2022</span><span>Poland</span><span>84 min</span></div><p style="font-size:19px">Restorers recover voices from 1930s wax cylinders found in a farmhouse attic.</p><p class="muted">Laser scanners, cracked wax and a family that hears a great-grandmother sing for the first time.</p>
+<p><a class="btn" href="/watch.html?t=voices-of-the-archive">▶ Play</a> <a class="btn alt" href="/plans.html">Add to list</a></p>
+<table><tbody><tr><th>Director</th><td>Agnieszka Wróbel</td></tr><tr><th>Audio</th><td>Polish, Yiddish, English</td></tr>
+<tr><th>Subtitles</th><td>English, German, Hebrew</td></tr><tr><th>Best quality</th><td>1080p · stereo</td></tr>
+<tr><th>Data per hour</th><td>up to 2.7 GB in HD</td></tr></tbody></table></div></div>
+<h2>More history</h2><div class="row"><a class="tile" href="/films/hands-of-the-weavers.html"><img src="/assets/driftreel/posters/hands-of-the-weavers.svg" alt="Hands of the Weavers poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Hands of the Weavers</b><span>2023 · Morocco · 73 min</span></a><a class="tile" href="/films/the-mapmakers.html"><img src="/assets/driftreel/posters/the-mapmakers.svg" alt="The Mapmakers poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Mapmakers</b><span>2022 · Canada · 99 min</span></a></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_FILMS_VOICES_OF_THE_ARCHIVE_HTML
+cat > "${WEBROOT}/help.html" <<'EOF_HELP_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help centre · Driftreel</title>
+<meta name="description" content="Help with playback, devices and your account.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html" class="cur">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1>Help centre</h1><p class="muted">Answers to the questions we get most.</p><div class="cols"><div class="card"><h3>Playback</h3><a href="/help/data-usage.html" style="display:block;margin:6px 0">How much data does streaming use?</a><a href="/help/buffering.html" style="display:block;margin:6px 0">Fixing buffering and low quality</a><a href="/help/network-requirements.html" style="display:block;margin:6px 0">Network requirements</a><a href="/help/offline.html" style="display:block;margin:6px 0">Downloading for offline viewing</a><a href="/help/subtitles.html" style="display:block;margin:6px 0">Subtitles and audio description</a></div><div class="card"><h3>Devices</h3><a href="/help/devices-supported.html" style="display:block;margin:6px 0">Supported devices</a><a href="/help/casting.html" style="display:block;margin:6px 0">Casting to a TV</a></div><div class="card"><h3>Account</h3><a href="/help/sharing.html" style="display:block;margin:6px 0">Profiles and sharing</a><a href="/help/billing.html" style="display:block;margin:6px 0">Billing and payment</a><a href="/help/cancel.html" style="display:block;margin:6px 0">Cancelling your plan</a><a href="/help/security.html" style="display:block;margin:6px 0">Keeping your account safe</a></div><div class="card"><h3>Filmmakers</h3><a href="/help/filmmakers.html" style="display:block;margin:6px 0">Submitting a film</a></div></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_HELP_HTML
+cat > "${WEBROOT}/help/billing.html" <<'EOF_HELP_BILLING_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billing and payment · Driftreel</title>
+<meta name="description" content="Billing and payment">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html" class="cur">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/help.html">Help</a> / Account</p><h1>Billing and payment</h1><div style="max-width:760px"><p>Plans renew monthly or yearly on the date you joined. We accept major cards and gift codes. Prices include VAT where it applies.</p></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_HELP_BILLING_HTML
+cat > "${WEBROOT}/help/buffering.html" <<'EOF_HELP_BUFFERING_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixing buffering and low quality · Driftreel</title>
+<meta name="description" content="Fixing buffering and low quality">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html" class="cur">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/help.html">Help</a> / Playback</p><h1>Fixing buffering and low quality</h1><div style="max-width:760px"><ol><li>Run the connection check on the <a href="/devices.html#check">devices page</a>.</li><li>Move closer to your router or use a cable for TVs.</li><li>Pause other large downloads on the same network.</li><li>Restart the app: it re-measures your connection when it starts.</li></ol><p>Driftreel streams over a single encrypted connection on port 443, so it works on most office, hotel and mobile networks.</p></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_HELP_BUFFERING_HTML
+cat > "${WEBROOT}/help/cancel.html" <<'EOF_HELP_CANCEL_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancelling your plan · Driftreel</title>
+<meta name="description" content="Cancelling your plan">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html" class="cur">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/help.html">Help</a> / Account</p><h1>Cancelling your plan</h1><div style="max-width:760px"><p>Cancel any time in Account → Plan. You keep access until the end of the billing period. Downloads are removed when access ends.</p></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_HELP_CANCEL_HTML
+cat > "${WEBROOT}/help/casting.html" <<'EOF_HELP_CASTING_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casting to a TV · Driftreel</title>
+<meta name="description" content="Casting to a TV">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html" class="cur">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/help.html">Help</a> / Devices</p><h1>Casting to a TV</h1><div style="max-width:760px"><p>Start a film on your phone and tap the cast icon. The TV fetches the stream directly, so your phone can go to sleep without stopping playback.</p></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_HELP_CASTING_HTML
+cat > "${WEBROOT}/help/data-usage.html" <<'EOF_HELP_DATA_USAGE_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much data does streaming use? · Driftreel</title>
+<meta name="description" content="How much data does streaming use?">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html" class="cur">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/help.html">Help</a> / Playback</p><h1>How much data does streaming use?</h1><div style="max-width:760px"><p>Driftreel adjusts picture quality to your connection every few seconds. The table shows typical use per hour of viewing.</p><table><thead><tr><th>Quality</th><th>Resolution</th><th class=n>Per hour</th></tr></thead><tbody><tr><td>Data saver</td><td>360p</td><td class=n>0.3 GB</td></tr><tr><td>Standard</td><td>720p</td><td class=n>1.3 GB</td></tr><tr><td>HD</td><td>1080p</td><td class=n>2.7 GB</td></tr><tr><td>4K HDR</td><td>2160p</td><td class=n>up to 7.2 GB</td></tr></tbody></table><p>Downloads for offline viewing use the same amount once, when the file is saved. Set a quality limit per device in <a href="/account.html">Account → Playback</a>.</p></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_HELP_DATA_USAGE_HTML
+cat > "${WEBROOT}/help/devices-supported.html" <<'EOF_HELP_DEVICES_SUPPORTED_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supported devices · Driftreel</title>
+<meta name="description" content="Supported devices">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html" class="cur">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/help.html">Help</a> / Devices</p><h1>Supported devices</h1><div style="max-width:760px"><p>Web browsers (current Chrome, Firefox, Safari, Edge), iOS 16+, Android 10+, Android TV, Apple TV, Fire TV and recent Samsung and LG smart TVs. 4K HDR needs a 4K plan and a 4K HDR device.</p></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_HELP_DEVICES_SUPPORTED_HTML
+cat > "${WEBROOT}/help/filmmakers.html" <<'EOF_HELP_FILMMAKERS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submitting a film · Driftreel</title>
+<meta name="description" content="Submitting a film">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html" class="cur">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/help.html">Help</a> / Filmmakers</p><h1>Submitting a film</h1><div style="max-width:760px"><p>We review feature and series documentaries completed in the last three years. See <a href="/filmmakers.html">for filmmakers</a> for delivery specifications.</p></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_HELP_FILMMAKERS_HTML
+cat > "${WEBROOT}/help/network-requirements.html" <<'EOF_HELP_NETWORK_REQUIREMENTS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network requirements · Driftreel</title>
+<meta name="description" content="Network requirements">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html" class="cur">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/help.html">Help</a> / Playback</p><h1>Network requirements</h1><div style="max-width:760px"><table><thead><tr><th>Quality</th><th class=n>Sustained speed</th></tr></thead><tbody><tr><td>720p</td><td class=n>3 Mbit/s</td></tr><tr><td>1080p</td><td class=n>6 Mbit/s</td></tr><tr><td>4K HDR</td><td class=n>16–25 Mbit/s</td></tr></tbody></table><p>All video, audio, subtitles and artwork are delivered over HTTPS (TLS 1.3) on TCP port 443. Players keep one connection open for the whole session and fetch the next segments ahead of time, so a two-hour film is one long download rather than many short ones.</p></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_HELP_NETWORK_REQUIREMENTS_HTML
+cat > "${WEBROOT}/help/offline.html" <<'EOF_HELP_OFFLINE_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloading for offline viewing · Driftreel</title>
+<meta name="description" content="Downloading for offline viewing">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html" class="cur">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/help.html">Help</a> / Playback</p><h1>Downloading for offline viewing</h1><div style="max-width:760px"><p>On phones and tablets, tap the download icon on a film or episode. Downloads stay available for 30 days and 48 hours after you start watching. Up to 25 titles per account can be stored at once.</p></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_HELP_OFFLINE_HTML
+cat > "${WEBROOT}/help/security.html" <<'EOF_HELP_SECURITY_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping your account safe · Driftreel</title>
+<meta name="description" content="Keeping your account safe">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html" class="cur">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/help.html">Help</a> / Account</p><h1>Keeping your account safe</h1><div style="max-width:760px"><p>Use a unique password and turn on sign-in codes in Account → Security. Sign out of all devices from the same page if you lose a phone.</p></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_HELP_SECURITY_HTML
+cat > "${WEBROOT}/help/sharing.html" <<'EOF_HELP_SHARING_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profiles and sharing · Driftreel</title>
+<meta name="description" content="Profiles and sharing">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html" class="cur">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/help.html">Help</a> / Account</p><h1>Profiles and sharing</h1><div style="max-width:760px"><p>Plans include up to five profiles. The number of screens that can play at the same time depends on the plan. Sharing outside your household is not allowed by the <a href="/terms.html">terms</a>.</p></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_HELP_SHARING_HTML
+cat > "${WEBROOT}/help/subtitles.html" <<'EOF_HELP_SUBTITLES_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtitles and audio description · Driftreel</title>
+<meta name="description" content="Subtitles and audio description">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html" class="cur">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<p class="small"><a href="/help.html">Help</a> / Playback</p><h1>Subtitles and audio description</h1><div style="max-width:760px"><p>Choose subtitles and audio tracks from the speech-bubble menu in the player. Audio description (AD) is available on titles marked AD. Subtitle size and background can be changed in Account → Accessibility.</p></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_HELP_SUBTITLES_HTML
+cat > "${WEBROOT}/index.html" <<'EOF_INDEX_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driftreel</title>
+<meta name="description" content="Driftreel: independent documentaries, streamed in 4k. Films and series from independent filmmakers.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html" class="cur">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<section class="hero"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(258,40%,28%)"/><stop offset="1" stop-color="#07080a"/></linearGradient></defs><rect width="1200" height="500" fill="url(#h)"/><path d="M0 360 Q 300 300 600 340 T 1200 330 V500 H0Z" fill="#000" opacity=".45"/><path d="M760 330 h260 l-30 -40 h-60 v-60 h-30 v60 h-110z" fill="#000" opacity=".6"/><circle cx="980" cy="120" r="60" fill="#e8b04a" opacity=".25"/></svg><div class="txt"><p class="small" style="color:#e8b04a">NEW · SOCIETY · 4K HDR</p><h1>Salt and Iron</h1>
+<p>A year aboard the last steel trawler of a fishing town that is learning to live without fish.</p><p><a class="btn" href="/watch.html?t=salt-and-iron">▶ Play</a> <a class="btn alt" href="/films/salt-and-iron.html">Details</a></p></div></section>
+<h2>New this month</h2><div class="row"><a class="tile" href="/films/salt-and-iron.html"><img src="/assets/driftreel/posters/salt-and-iron.svg" alt="Salt and Iron poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Salt and Iron</b><span>2025 · Norway · 94 min</span></a><a class="tile" href="/films/orbit-of-small-things.html"><img src="/assets/driftreel/posters/orbit-of-small-things.svg" alt="Orbit of Small Things poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Orbit of Small Things</b><span>2025 · Germany · 102 min</span></a><a class="tile" href="/films/signal-in-the-noise.html"><img src="/assets/driftreel/posters/signal-in-the-noise.svg" alt="Signal in the Noise poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Signal in the Noise</b><span>2025 · Netherlands · 97 min</span></a><a class="tile" href="/films/tidewater.html"><img src="/assets/driftreel/posters/tidewater.svg" alt="Tidewater poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Tidewater</b><span>2025 · United Kingdom · 6 episodes</span></a><a class="tile" href="/films/deep-field.html"><img src="/assets/driftreel/posters/deep-field.svg" alt="Deep Field poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Deep Field</b><span>2025 · Chile · 4 episodes</span></a><a class="tile" href="/films/underground-orchestra.html"><img src="/assets/driftreel/posters/underground-orchestra.svg" alt="Underground Orchestra poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Underground Orchestra</b><span>2025 · Czechia · 81 min</span></a></div><h2><a href="/collections/cold-places.html" style="text-decoration:none">Cold places ›</a></h2><div class="row"><a class="tile" href="/films/the-quiet-glacier.html"><img src="/assets/driftreel/posters/the-quiet-glacier.svg" alt="The Quiet Glacier poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Quiet Glacier</b><span>2024 · Iceland · 78 min</span></a><a class="tile" href="/films/salt-and-iron.html"><img src="/assets/driftreel/posters/salt-and-iron.svg" alt="Salt and Iron poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Salt and Iron</b><span>2025 · Norway · 94 min</span></a><a class="tile" href="/films/long-way-to-the-sea.html"><img src="/assets/driftreel/posters/long-way-to-the-sea.svg" alt="Long Way to the Sea poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Long Way to the Sea</b><span>2022 · Mongolia · 111 min</span></a></div><h2><a href="/collections/sound-and-music.html" style="text-decoration:none">Sound and music ›</a></h2><div class="row"><a class="tile" href="/films/night-shift-radio.html"><img src="/assets/driftreel/posters/night-shift-radio.svg" alt="Night Shift Radio poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Night Shift Radio</b><span>2023 · Portugal · 86 min</span></a><a class="tile" href="/films/underground-orchestra.html"><img src="/assets/driftreel/posters/underground-orchestra.svg" alt="Underground Orchestra poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Underground Orchestra</b><span>2025 · Czechia · 81 min</span></a><a class="tile" href="/films/the-quiet-glacier.html"><img src="/assets/driftreel/posters/the-quiet-glacier.svg" alt="The Quiet Glacier poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Quiet Glacier</b><span>2024 · Iceland · 78 min</span></a><a class="tile" href="/films/voices-of-the-archive.html"><img src="/assets/driftreel/posters/voices-of-the-archive.svg" alt="Voices of the Archive poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Voices of the Archive</b><span>2022 · Poland · 84 min</span></a></div><h2><a href="/collections/looking-up.html" style="text-decoration:none">Looking up ›</a></h2><div class="row"><a class="tile" href="/films/orbit-of-small-things.html"><img src="/assets/driftreel/posters/orbit-of-small-things.svg" alt="Orbit of Small Things poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Orbit of Small Things</b><span>2025 · Germany · 102 min</span></a><a class="tile" href="/films/signal-in-the-noise.html"><img src="/assets/driftreel/posters/signal-in-the-noise.svg" alt="Signal in the Noise poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Signal in the Noise</b><span>2025 · Netherlands · 97 min</span></a><a class="tile" href="/films/deep-field.html"><img src="/assets/driftreel/posters/deep-field.svg" alt="Deep Field poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Deep Field</b><span>2025 · Chile · 4 episodes</span></a></div><h2><a href="/collections/everyday-work.html" style="text-decoration:none">Everyday work ›</a></h2><div class="row"><a class="tile" href="/films/bread-for-the-city.html"><img src="/assets/driftreel/posters/bread-for-the-city.svg" alt="Bread for the City poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Bread for the City</b><span>2023 · Georgia · 76 min</span></a><a class="tile" href="/films/hands-of-the-weavers.html"><img src="/assets/driftreel/posters/hands-of-the-weavers.svg" alt="Hands of the Weavers poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Hands of the Weavers</b><span>2023 · Morocco · 73 min</span></a><a class="tile" href="/films/the-last-cinema.html"><img src="/assets/driftreel/posters/the-last-cinema.svg" alt="The Last Cinema poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>The Last Cinema</b><span>2024 · Italy · 88 min</span></a><a class="tile" href="/films/salt-and-iron.html"><img src="/assets/driftreel/posters/salt-and-iron.svg" alt="Salt and Iron poster" width="200" height="300" style="width:100%;height:auto;border-radius:6px"><b>Salt and Iron</b><span>2025 · Norway · 94 min</span></a></div>
+<div class="cols" style="margin-top:40px"><div class="card"><h3>Watch anywhere</h3><p class="muted">Phones, tablets, TVs and the web. Start on one, finish on another.</p><a href="/devices.html">Devices</a></div>
+<div class="card"><h3>Download and go</h3><p class="muted">Save up to 25 titles for flights and trains.</p><a href="/help/offline.html">How downloads work</a></div>
+<div class="card"><h3>Made by filmmakers</h3><p class="muted">Half of every subscription goes to the people who made what you watch.</p><a href="/about.html">About Driftreel</a></div></div>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_INDEX_HTML
+cat > "${WEBROOT}/plans.html" <<'EOF_PLANS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans · Driftreel</title>
+<meta name="description" content="Streaming plans and prices.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html" class="cur">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1>Choose a plan</h1><p class="muted">No adverts. Cancel any time. Yearly plans get two months free.</p><div class="plans"><div class="plan"><h3>Mobile</h3><div class="price">€4.99<span class=small> / month</span></div><ul><li>1 screen at a time</li><li>Phones and tablets</li><li>720p</li><li>10 downloads</li></ul><a class="btn alt" href="/signin.html">Choose Mobile</a></div><div class="plan hi"><h3>Standard</h3><div class="price">€8.99<span class=small> / month</span></div><ul><li>2 screens at a time</li><li>All devices</li><li>1080p</li><li>25 downloads</li></ul><a class="btn" href="/signin.html">Choose Standard</a></div><div class="plan"><h3>Premium</h3><div class="price">€12.99<span class=small> / month</span></div><ul><li>4 screens at a time</li><li>All devices</li><li>4K HDR and Dolby Atmos</li><li>25 downloads per device</li></ul><a class="btn alt" href="/signin.html">Choose Premium</a></div></div>
+<h2>Compare</h2><table><thead><tr><th></th><th>Mobile</th><th>Standard</th><th>Premium</th></tr></thead><tbody>
+<tr><td>Best picture</td><td>720p</td><td>1080p</td><td>2160p HDR</td></tr><tr><td>Typical data per hour</td><td>1.3 GB</td><td>2.7 GB</td><td>up to 7.2 GB</td></tr>
+<tr><td>Screens at once</td><td>1</td><td>2</td><td>4</td></tr><tr><td>Profiles</td><td>5</td><td>5</td><td>5</td></tr></tbody></table>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_PLANS_HTML
+cat > "${WEBROOT}/press.html" <<'EOF_PRESS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press · Driftreel</title>
+<meta name="description" content="Press resources.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1>Press</h1><p class="muted">Stills, posters and screeners are available to accredited press through the press portal.</p><h2>Recent</h2><ul><li>Salt and Iron premieres on the service in December.</li><li>Tidewater series added in 4K HDR.</li><li>Deep Field wins a festival audience award.</li></ul>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_PRESS_HTML
+cat > "${WEBROOT}/privacy.html" <<'EOF_PRIVACY_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Driftreel</title>
+<meta name="description" content="Privacy policy.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1>Privacy</h1><p>We process account, billing and viewing data to run the service. Viewing history powers your Continue Watching row and is never sold or used for advertising. Server logs are kept for 30 days.</p>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_PRIVACY_HTML
+cat > "${WEBROOT}/robots.txt" <<'EOF_ROBOTS_TXT'
+User-agent: *
+Disallow: /stream/
+Disallow: /account.html
+EOF_ROBOTS_TXT
+cat > "${WEBROOT}/signin.html" <<'EOF_SIGNIN_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Driftreel</title>
+<meta name="description" content="Sign in to your account.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1>Sign in</h1><form class="form" data-signin><label for="e">Email</label><input id="e" type="email" autocomplete="username" required>
+<label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required><p class="err"></p><button class="btn" type="submit">Sign in</button>
+<p class="small"><a href="/help/security.html">Forgot password?</a> · New here? <a href="/plans.html">Choose a plan</a></p></form>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_SIGNIN_HTML
+cat > "${WEBROOT}/site.webmanifest" <<'EOF_SITE_WEBMANIFEST'
+{
+ "name": "Driftreel",
+ "short_name": "Driftreel",
+ "start_url": "/index.html",
+ "display": "standalone",
+ "background_color": "#0e0f12",
+ "theme_color": "#0e0f12",
+ "icons": [
+  {
+   "src": "/assets/driftreel/icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
+EOF_SITE_WEBMANIFEST
+cat > "${WEBROOT}/stream/bread-for-the-city/master.m3u8" <<'EOF_STREAM_BREAD_FOR_THE_CITY_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="Georgian",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="German",LANGUAGE="de",AUTOSELECT=NO,URI="subs/de/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+EOF_STREAM_BREAD_FOR_THE_CITY_MASTER_M3U8
+cat > "${WEBROOT}/stream/deep-field/master.m3u8" <<'EOF_STREAM_DEEP_FIELD_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="Spanish",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="Spanish",LANGUAGE="es",AUTOSELECT=NO,URI="subs/es/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="German",LANGUAGE="de",AUTOSELECT=NO,URI="subs/de/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="Japanese",LANGUAGE="ja",AUTOSELECT=NO,URI="subs/ja/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=10000000,AVERAGE-BANDWIDTH=8200000,RESOLUTION=2560x1440,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1440p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=16000000,AVERAGE-BANDWIDTH=13120000,RESOLUTION=3840x2160,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+2160p/index.m3u8
+EOF_STREAM_DEEP_FIELD_MASTER_M3U8
+cat > "${WEBROOT}/stream/finish-line-at-dawn/master.m3u8" <<'EOF_STREAM_FINISH_LINE_AT_DAWN_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="Swahili",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="French",LANGUAGE="fr",AUTOSELECT=NO,URI="subs/fr/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="German",LANGUAGE="de",AUTOSELECT=NO,URI="subs/de/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=10000000,AVERAGE-BANDWIDTH=8200000,RESOLUTION=2560x1440,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1440p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=16000000,AVERAGE-BANDWIDTH=13120000,RESOLUTION=3840x2160,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+2160p/index.m3u8
+EOF_STREAM_FINISH_LINE_AT_DAWN_MASTER_M3U8
+cat > "${WEBROOT}/stream/hands-of-the-weavers/master.m3u8" <<'EOF_STREAM_HANDS_OF_THE_WEAVERS_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="Arabic",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="French",LANGUAGE="fr",AUTOSELECT=NO,URI="subs/fr/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="Spanish",LANGUAGE="es",AUTOSELECT=NO,URI="subs/es/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+EOF_STREAM_HANDS_OF_THE_WEAVERS_MASTER_M3U8
+cat > "${WEBROOT}/stream/kitchen-atlas/master.m3u8" <<'EOF_STREAM_KITCHEN_ATLAS_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="French",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="French",LANGUAGE="fr",AUTOSELECT=NO,URI="subs/fr/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="German",LANGUAGE="de",AUTOSELECT=NO,URI="subs/de/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=10000000,AVERAGE-BANDWIDTH=8200000,RESOLUTION=2560x1440,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1440p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=16000000,AVERAGE-BANDWIDTH=13120000,RESOLUTION=3840x2160,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+2160p/index.m3u8
+EOF_STREAM_KITCHEN_ATLAS_MASTER_M3U8
+cat > "${WEBROOT}/stream/long-way-to-the-sea/master.m3u8" <<'EOF_STREAM_LONG_WAY_TO_THE_SEA_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="Mongolian",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="German",LANGUAGE="de",AUTOSELECT=NO,URI="subs/de/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="French",LANGUAGE="fr",AUTOSELECT=NO,URI="subs/fr/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=10000000,AVERAGE-BANDWIDTH=8200000,RESOLUTION=2560x1440,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1440p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=16000000,AVERAGE-BANDWIDTH=13120000,RESOLUTION=3840x2160,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+2160p/index.m3u8
+EOF_STREAM_LONG_WAY_TO_THE_SEA_MASTER_M3U8
+cat > "${WEBROOT}/stream/night-shift-radio/master.m3u8" <<'EOF_STREAM_NIGHT_SHIFT_RADIO_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="Portuguese",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="Spanish",LANGUAGE="es",AUTOSELECT=NO,URI="subs/es/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="French",LANGUAGE="fr",AUTOSELECT=NO,URI="subs/fr/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+EOF_STREAM_NIGHT_SHIFT_RADIO_MASTER_M3U8
+cat > "${WEBROOT}/stream/orbit-of-small-things/master.m3u8" <<'EOF_STREAM_ORBIT_OF_SMALL_THINGS_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="German",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="French",LANGUAGE="fr",AUTOSELECT=NO,URI="subs/fr/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="Italian",LANGUAGE="it",AUTOSELECT=NO,URI="subs/it/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="Polish",LANGUAGE="pl",AUTOSELECT=NO,URI="subs/pl/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=10000000,AVERAGE-BANDWIDTH=8200000,RESOLUTION=2560x1440,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1440p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=16000000,AVERAGE-BANDWIDTH=13120000,RESOLUTION=3840x2160,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+2160p/index.m3u8
+EOF_STREAM_ORBIT_OF_SMALL_THINGS_MASTER_M3U8
+cat > "${WEBROOT}/stream/salt-and-iron/master.m3u8" <<'EOF_STREAM_SALT_AND_IRON_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="Norwegian",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="German",LANGUAGE="de",AUTOSELECT=NO,URI="subs/de/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="French",LANGUAGE="fr",AUTOSELECT=NO,URI="subs/fr/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="Spanish",LANGUAGE="es",AUTOSELECT=NO,URI="subs/es/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=10000000,AVERAGE-BANDWIDTH=8200000,RESOLUTION=2560x1440,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1440p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=16000000,AVERAGE-BANDWIDTH=13120000,RESOLUTION=3840x2160,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+2160p/index.m3u8
+EOF_STREAM_SALT_AND_IRON_MASTER_M3U8
+cat > "${WEBROOT}/stream/signal-in-the-noise/master.m3u8" <<'EOF_STREAM_SIGNAL_IN_THE_NOISE_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="Dutch",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="German",LANGUAGE="de",AUTOSELECT=NO,URI="subs/de/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="French",LANGUAGE="fr",AUTOSELECT=NO,URI="subs/fr/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="Spanish",LANGUAGE="es",AUTOSELECT=NO,URI="subs/es/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=10000000,AVERAGE-BANDWIDTH=8200000,RESOLUTION=2560x1440,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1440p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=16000000,AVERAGE-BANDWIDTH=13120000,RESOLUTION=3840x2160,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+2160p/index.m3u8
+EOF_STREAM_SIGNAL_IN_THE_NOISE_MASTER_M3U8
+cat > "${WEBROOT}/stream/the-last-cinema/master.m3u8" <<'EOF_STREAM_THE_LAST_CINEMA_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="Italian",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="French",LANGUAGE="fr",AUTOSELECT=NO,URI="subs/fr/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="German",LANGUAGE="de",AUTOSELECT=NO,URI="subs/de/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+EOF_STREAM_THE_LAST_CINEMA_MASTER_M3U8
+cat > "${WEBROOT}/stream/the-mapmakers/master.m3u8" <<'EOF_STREAM_THE_MAPMAKERS_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="English",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="French",LANGUAGE="fr",AUTOSELECT=NO,URI="subs/fr/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+EOF_STREAM_THE_MAPMAKERS_MASTER_M3U8
+cat > "${WEBROOT}/stream/the-quiet-glacier/master.m3u8" <<'EOF_STREAM_THE_QUIET_GLACIER_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="Icelandic",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="German",LANGUAGE="de",AUTOSELECT=NO,URI="subs/de/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="Japanese",LANGUAGE="ja",AUTOSELECT=NO,URI="subs/ja/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=10000000,AVERAGE-BANDWIDTH=8200000,RESOLUTION=2560x1440,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1440p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=16000000,AVERAGE-BANDWIDTH=13120000,RESOLUTION=3840x2160,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+2160p/index.m3u8
+EOF_STREAM_THE_QUIET_GLACIER_MASTER_M3U8
+cat > "${WEBROOT}/stream/tidewater/master.m3u8" <<'EOF_STREAM_TIDEWATER_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="English",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="German",LANGUAGE="de",AUTOSELECT=NO,URI="subs/de/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="French",LANGUAGE="fr",AUTOSELECT=NO,URI="subs/fr/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="Spanish",LANGUAGE="es",AUTOSELECT=NO,URI="subs/es/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="Dutch",LANGUAGE="nl",AUTOSELECT=NO,URI="subs/nl/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=10000000,AVERAGE-BANDWIDTH=8200000,RESOLUTION=2560x1440,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1440p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=16000000,AVERAGE-BANDWIDTH=13120000,RESOLUTION=3840x2160,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+2160p/index.m3u8
+EOF_STREAM_TIDEWATER_MASTER_M3U8
+cat > "${WEBROOT}/stream/underground-orchestra/master.m3u8" <<'EOF_STREAM_UNDERGROUND_ORCHESTRA_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="Czech",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="German",LANGUAGE="de",AUTOSELECT=NO,URI="subs/de/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="Polish",LANGUAGE="pl",AUTOSELECT=NO,URI="subs/pl/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=10000000,AVERAGE-BANDWIDTH=8200000,RESOLUTION=2560x1440,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1440p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=16000000,AVERAGE-BANDWIDTH=13120000,RESOLUTION=3840x2160,CODECS="hvc1.2.4.L150.B0,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+2160p/index.m3u8
+EOF_STREAM_UNDERGROUND_ORCHESTRA_MASTER_M3U8
+cat > "${WEBROOT}/stream/voices-of-the-archive/master.m3u8" <<'EOF_STREAM_VOICES_OF_THE_ARCHIVE_MASTER_M3U8'
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="Polish",DEFAULT=YES,AUTOSELECT=YES,URI="audio/aac-128/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",LANGUAGE="en",AUTOSELECT=NO,URI="subs/en/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="German",LANGUAGE="de",AUTOSELECT=NO,URI="subs/de/index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="Hebrew",LANGUAGE="he",AUTOSELECT=NO,URI="subs/he/index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,AVERAGE-BANDWIDTH=328000,RESOLUTION=426x240,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+240p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=800000,AVERAGE-BANDWIDTH=656000,RESOLUTION=640x360,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1400000,AVERAGE-BANDWIDTH=1148000,RESOLUTION=854x480,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+480p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,AVERAGE-BANDWIDTH=2460000,RESOLUTION=1280x720,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AVERAGE-BANDWIDTH=4920000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2",FRAME-RATE=25.000,AUDIO="aac",SUBTITLES="subs"
+1080p/index.m3u8
+EOF_STREAM_VOICES_OF_THE_ARCHIVE_MASTER_M3U8
+cat > "${WEBROOT}/terms.html" <<'EOF_TERMS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of use · Driftreel</title>
+<meta name="description" content="Terms of use.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1>Terms of use</h1><ol><li>Your plan is for personal, non-commercial viewing in your household.</li><li>Content may not be copied, recorded or redistributed.</li><li>We may change the catalogue; titles can leave the service when licences end.</li><li>You can cancel at any time; access continues to the end of the billing period.</li></ol>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_TERMS_HTML
+cat > "${WEBROOT}/watch.html" <<'EOF_WATCH_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch · Driftreel</title>
+<meta name="description" content="Watch documentaries in up to 4K HDR.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="/assets/driftreel/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/driftreel/app.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/index.html">Driftreel</a><nav aria-label="Primary"><a href="/index.html">Home</a><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/plans.html">Plans</a><a href="/devices.html">Devices</a><a href="/help.html">Help</a></nav>
+<div class="act"><a class="btn alt" href="/signin.html">Sign in</a><a class="btn" href="/plans.html">Start watching</a></div></div></header>
+<main>
+<h1 data-title></h1><div class="player" data-player data-default="salt-and-iron" data-names='{&quot;salt-and-iron&quot;: &quot;Salt and Iron&quot;, &quot;the-quiet-glacier&quot;: &quot;The Quiet Glacier&quot;, &quot;night-shift-radio&quot;: &quot;Night Shift Radio&quot;, &quot;orbit-of-small-things&quot;: &quot;Orbit of Small Things&quot;, &quot;long-way-to-the-sea&quot;: &quot;Long Way to the Sea&quot;, &quot;the-last-cinema&quot;: &quot;The Last Cinema&quot;, &quot;signal-in-the-noise&quot;: &quot;Signal in the Noise&quot;, &quot;hands-of-the-weavers&quot;: &quot;Hands of the Weavers&quot;, &quot;finish-line-at-dawn&quot;: &quot;Finish Line at Dawn&quot;, &quot;underground-orchestra&quot;: &quot;Underground Orchestra&quot;, &quot;the-mapmakers&quot;: &quot;The Mapmakers&quot;, &quot;bread-for-the-city&quot;: &quot;Bread for the City&quot;, &quot;tidewater&quot;: &quot;Tidewater&quot;, &quot;kitchen-atlas&quot;: &quot;Kitchen Atlas&quot;, &quot;deep-field&quot;: &quot;Deep Field&quot;, &quot;voices-of-the-archive&quot;: &quot;Voices of the Archive&quot;}'>
+<svg class="poster" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1600" height="900" fill="#1b1d22"/><circle cx="800" cy="450" r="260" fill="#e8b04a" opacity=".06"/></svg>
+<div class="gate" hidden><h2 style="margin:0">Sign in to keep watching</h2><p class="muted">Your plan includes this title in up to 4K HDR.</p><p><a class="btn" href="/signin.html">Sign in</a> <a class="btn alt" href="/plans.html">See plans</a></p></div>
+<div class="ui"><span>▶</span><span>00:00</span><div class="track"><i></i></div><span>Auto</span><span>CC</span><span>⛶</span></div></div>
+<h2>Playback log</h2><div class="log" aria-live="polite"></div><p class="small">Streaming uses adaptive bitrate over HTTPS. See <a href="/help/data-usage.html">data usage</a>.</p>
+</main>
+<footer class="foot"><div class="in"><div><b>Driftreel</b><p>Independent documentaries, streamed in 4K.</p></div>
+<div><b>Watch</b><a href="/browse.html">Browse</a><a href="/collections.html">Collections</a><a href="/devices.html">Devices</a></div>
+<div><b>Company</b><a href="/about.html">About</a><a href="/filmmakers.html">For filmmakers</a><a href="/press.html">Press</a></div>
+<div><b>Help</b><a href="/help.html">Help centre</a><a href="/help/data-usage.html">Data usage</a><a href="/account.html">Account</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy</a><a href="/cookies.html">Cookies</a></div></div></footer>
+<script src="/assets/driftreel/app.js" defer></script>
+</body>
+</html>
+EOF_WATCH_HTML
+}
+# <<< SITE-driftreel END
+
+# >>> SITE-lumarack BEGIN (сгенерировано tools/embed-site.py, не править руками — правьте sites/lumarack/)
+write_html_lumarack() {
+    mkdir -p "${WEBROOT}" "${WEBROOT}/.well-known" "${WEBROOT}/api/v1" "${WEBROOT}/assets/lumarack" "${WEBROOT}/customers" "${WEBROOT}/docs" "${WEBROOT}/incidents" "${WEBROOT}/product"
+cat > "${WEBROOT}/.well-known/security.txt" <<'EOF__WELL_KNOWN_SECURITY_TXT'
+Contact: see the Security page
+Preferred-Languages: en
+Policy: /security.html
+EOF__WELL_KNOWN_SECURITY_TXT
+cat > "${WEBROOT}/404.html" <<'EOF_404_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found | Lumarack</title>
+<meta name="description" content="Page not found.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><h1>404 — this tab has no stream</h1><p class="lead">The page you asked for does not exist. Try the <a href="/docs.html">documentation</a> or the <a href="/index.html">home page</a>.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_404_HTML
+cat > "${WEBROOT}/api/v1/regions.json" <<'EOF_API_V1_REGIONS_JSON'
+[
+ {
+  "code": "eu-ams",
+  "city": "Amsterdam",
+  "area": "Europe",
+  "status": "available"
+ },
+ {
+  "code": "eu-fra",
+  "city": "Frankfurt",
+  "area": "Europe",
+  "status": "available"
+ },
+ {
+  "code": "eu-war",
+  "city": "Warsaw",
+  "area": "Europe",
+  "status": "available"
+ },
+ {
+  "code": "eu-sto",
+  "city": "Stockholm",
+  "area": "Europe",
+  "status": "available"
+ },
+ {
+  "code": "eu-hel",
+  "city": "Helsinki",
+  "area": "Europe",
+  "status": "available"
+ },
+ {
+  "code": "eu-mad",
+  "city": "Madrid",
+  "area": "Europe",
+  "status": "available"
+ },
+ {
+  "code": "us-nyc",
+  "city": "New York",
+  "area": "North America",
+  "status": "available"
+ },
+ {
+  "code": "us-dal",
+  "city": "Dallas",
+  "area": "North America",
+  "status": "available"
+ },
+ {
+  "code": "ap-sgp",
+  "city": "Singapore",
+  "area": "Asia Pacific",
+  "status": "available"
+ }
+]
+EOF_API_V1_REGIONS_JSON
+cat > "${WEBROOT}/api/v1/status.json" <<'EOF_API_V1_STATUS_JSON'
+{
+ "overall": "All systems operational",
+ "components": [
+  {
+   "id": "streaming",
+   "name": "Session streaming",
+   "state": "Operational"
+  },
+  {
+   "id": "control",
+   "name": "Control plane and API",
+   "state": "Operational"
+  },
+  {
+   "id": "auth",
+   "name": "Sign-in and SSO",
+   "state": "Operational"
+  },
+  {
+   "id": "storage",
+   "name": "Workspace storage",
+   "state": "Operational"
+  },
+  {
+   "id": "eu-ams",
+   "name": "Machines \u2014 Amsterdam",
+   "state": "Operational"
+  },
+  {
+   "id": "eu-fra",
+   "name": "Machines \u2014 Frankfurt",
+   "state": "Operational"
+  },
+  {
+   "id": "eu-war",
+   "name": "Machines \u2014 Warsaw",
+   "state": "Operational"
+  },
+  {
+   "id": "eu-sto",
+   "name": "Machines \u2014 Stockholm",
+   "state": "Operational"
+  },
+  {
+   "id": "eu-hel",
+   "name": "Machines \u2014 Helsinki",
+   "state": "Operational"
+  },
+  {
+   "id": "eu-mad",
+   "name": "Machines \u2014 Madrid",
+   "state": "Operational"
+  },
+  {
+   "id": "us-nyc",
+   "name": "Machines \u2014 New York",
+   "state": "Operational"
+  },
+  {
+   "id": "us-dal",
+   "name": "Machines \u2014 Dallas",
+   "state": "Operational"
+  },
+  {
+   "id": "ap-sgp",
+   "name": "Machines \u2014 Singapore",
+   "state": "Operational"
+  }
+ ]
+}
+EOF_API_V1_STATUS_JSON
+cat > "${WEBROOT}/assets/lumarack/logo.svg" <<'EOF_ASSETS_LUMARACK_LOGO_SVG'
+<svg width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+EOF_ASSETS_LUMARACK_LOGO_SVG
+cat > "${WEBROOT}/assets/lumarack/lumarack.css" <<'EOF_ASSETS_LUMARACK_LUMARACK_CSS'
+:root{--bg:#ffffff;--soft:#f4f6fa;--ink:#0f1726;--dim:#5b6478;--line:#e3e7ef;--brand:#4b5cf0;--brand2:#18b48a;--mono:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}code{font-family:var(--mono);font-size:.9em;background:var(--soft);padding:2px 5px;border-radius:4px}
+.hdr{border-bottom:1px solid var(--line);background:#fff}.hdr .in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:19px}.logo:hover{text-decoration:none}
+.hdr nav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}.hdr nav a{color:var(--dim)}.hdr nav a.on{color:var(--ink);font-weight:600}
+.hdr .r{margin-left:auto;display:flex;gap:10px}.b{display:inline-block;padding:9px 16px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.b.o{background:#fff;color:var(--brand)}.b:hover{text-decoration:none;filter:brightness(1.05)}
+.wrap{max-width:1200px;margin:0 auto;padding:40px 24px 70px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.025em;margin:0 0 16px}h2{font-size:26px;letter-spacing:-.01em;margin:46px 0 14px}h3{margin:0 0 6px}
+.lead{font-size:20px;color:var(--dim);max-width:720px}.eyebrow{font:600 13px var(--mono);color:var(--brand2);text-transform:uppercase;letter-spacing:.08em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.split svg{width:100%;height:auto;border-radius:12px;box-shadow:0 20px 50px rgba(15,23,38,.15)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.feat>*{background:var(--soft);border-radius:12px;padding:22px}
+.feat p{color:var(--dim);margin:0}.kpi{font:700 30px var(--mono)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--dim);font-weight:600}.n{text-align:right;font-family:var(--mono);font-size:14px}
+.calc{background:var(--soft);border-radius:12px;padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;align-items:end}
+label{font-size:14px;color:var(--dim)}select,input{display:block;width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:15px system-ui,sans-serif;background:#fff}
+.total{grid-column:1/-1;font:700 26px var(--mono)}
+.docs{display:grid;grid-template-columns:230px 1fr;gap:40px}.docs aside{font-size:14px;position:sticky;top:16px;align-self:start}
+.docs aside b{display:block;margin:16px 0 6px;color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.docs aside a{display:block;padding:3px 0;color:var(--ink)}
+.docs aside a.on{color:var(--brand);font-weight:600}.docs article{max-width:760px}
+.ok{color:var(--brand2);font-weight:600}.warn{color:#d48a00;font-weight:600}.bad{color:#d33;font-weight:600}
+.bars{display:flex;gap:2px;height:30px;margin:8px 0}.bars i{flex:1;border-radius:2px;background:var(--brand2)}.bars i.m{background:#f1b53b}.bars i.x{background:#e35d5d}
+.comp{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}.comp .h{display:flex;justify-content:space-between}
+.mono{font-family:var(--mono);font-size:14px}.pill{display:inline-block;font:600 12px var(--mono);padding:3px 8px;border-radius:20px;background:var(--soft);color:var(--dim)}
+.box{max-width:420px;border:1px solid var(--line);border-radius:12px;padding:28px;margin:20px 0}.err{color:#d33;min-height:22px;font-size:14px}
+.ftr{background:var(--soft);font-size:14px;color:var(--dim)}.ftr .in{max-width:1200px;margin:0 auto;padding:36px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px}
+.ftr a{display:block;color:var(--dim);margin:4px 0}.ftr b{color:var(--ink)}
+@media (max-width:820px){.split,.docs{grid-template-columns:1fr}.docs aside{position:static}.hdr .r{margin-left:0}}
+EOF_ASSETS_LUMARACK_LUMARACK_CSS
+cat > "${WEBROOT}/assets/lumarack/lumarack.js" <<'EOF_ASSETS_LUMARACK_LUMARACK_JS'
+(function(){
+  function q(s,r){return (r||document).querySelector(s)}
+  var c=q('[data-price]');
+  if(c){var run=function(){var m=c.machine.selectedOptions[0],r=+m.dataset.rate,h=+c.hours.value||0,d=+c.days.value||0,s=+c.seats.value||1,st=+c.storage.value||0;
+      var t=r*h*d*s+st*0.04*s;q('.total',c).textContent='≈ €'+t.toFixed(2)+' / month';};c.addEventListener('input',run);run();}
+  var st=q('[data-status]');
+  if(st){fetch('/api/v1/status.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+      q('[data-overall]').textContent=d.overall;q('[data-updated]').textContent='Updated '+new Date().toLocaleTimeString();
+      d.components.forEach(function(x){var el=q('[data-comp="'+x.id+'"] .state');if(el){el.textContent=x.state;el.className='state '+(x.state==='Operational'?'ok':'warn');}});
+    }).catch(function(){q('[data-overall]').textContent='Status data unavailable';});}
+  var rg=q('[data-regions]');
+  if(rg){rg.addEventListener('click',function(e){if(!e.target.matches('button'))return;var o=q('[data-rtt]');o.textContent='Measuring…';var best=1e9,n=0;
+      var go=function(){var t0=performance.now();fetch('/api/v1/regions.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(){
+        best=Math.min(best,performance.now()-t0);if(++n<5)go();else o.textContent='Round trip to this edge: '+best.toFixed(0)+' ms (best of 5). Sessions feel local below 40 ms.';});};go();});}
+  var lf=q('[data-login]');
+  if(lf){lf.addEventListener('submit',function(e){e.preventDefault();var b=lf.querySelector('button');b.disabled=true;b.textContent='Signing in…';
+      setTimeout(function(){q('.err',lf).textContent='Unknown workspace or wrong password. SSO users: use your company sign-in link.';b.disabled=false;b.textContent='Sign in';},1000);});}
+})();
+EOF_ASSETS_LUMARACK_LUMARACK_JS
+cat > "${WEBROOT}/changelog.html" <<'EOF_CHANGELOG_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog | Lumarack</title>
+<meta name="description" content="Release notes for clients and platform.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><h1>Changelog</h1><p class="lead">Client and platform releases.</p><h2 id="v4.21.0">4.21.0 <span class=mono style="font-size:14px;color:#5b6478">1 Dec 2026</span></h2><ul><li>AV1 10-bit streams on supported GPUs</li><li>Per-display quality presets</li><li>Faster reconnect after network change</li></ul><h2 id="v4.20.1">4.20.1 <span class=mono style="font-size:14px;color:#5b6478">18 Nov 2026</span></h2><ul><li>Fix: pen tilt on XP-Pen Deco Pro</li><li>Fix: clipboard images over 20 MB</li></ul><h2 id="v4.20.0">4.20.0 <span class=mono style="font-size:14px;color:#5b6478">4 Nov 2026</span></h2><ul><li>Background file transfers resume after disconnect</li><li>Stream statistics overlay redesign</li></ul><h2 id="v4.19.0">4.19.0 <span class=mono style="font-size:14px;color:#5b6478">14 Oct 2026</span></h2><ul><li>QUIC transport when UDP 443 is available</li><li>Admin: session watermarking</li></ul><h2 id="v4.18.2">4.18.2 <span class=mono style="font-size:14px;color:#5b6478">22 Sep 2026</span></h2><ul><li>Fix: macOS crash on wake with external display</li></ul><h2 id="v4.18.0">4.18.0 <span class=mono style="font-size:14px;color:#5b6478">9 Sep 2026</span></h2><ul><li>Four-monitor support</li><li>USB redirection for licence dongles</li></ul><h2 id="v4.17.0">4.17.0 <span class=mono style="font-size:14px;color:#5b6478">12 Aug 2026</span></h2><ul><li>Singapore region</li><li>SCIM provisioning</li></ul><h2 id="v4.16.0">4.16.0 <span class=mono style="font-size:14px;color:#5b6478">15 Jul 2026</span></h2><ul><li>H.265 4:4:4 for colour-critical work</li></ul><h2 id="v4.15.0">4.15.0 <span class=mono style="font-size:14px;color:#5b6478">17 Jun 2026</span></h2><ul><li>Browser client: gamepad support</li><li>Idle shutdown policies</li></ul><h2 id="v4.14.0">4.14.0 <span class=mono style="font-size:14px;color:#5b6478">20 May 2026</span></h2><ul><li>Stockholm and Helsinki regions</li></ul></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_CHANGELOG_HTML
+cat > "${WEBROOT}/customers.html" <<'EOF_CUSTOMERS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customers | Lumarack</title>
+<meta name="description" content="Studios and practices that work on Lumarack.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html" class="on">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><h1>Customers</h1><div class="feat"><a href="/customers/northline-studio.html"><h3>Northline Studio</h3><p>Animation studio, 40 artists</p></a><a href="/customers/harbour-architects.html"><h3>Harbour Architects</h3><p>Architecture practice, 3 offices</p></a><a href="/customers/cutroom.html"><h3>Cutroom</h3><p>Post-production house</p></a></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_CUSTOMERS_HTML
+cat > "${WEBROOT}/customers/cutroom.html" <<'EOF_CUSTOMERS_CUTROOM_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutroom | Lumarack</title>
+<meta name="description" content="Editors and colourists grade 4K HDR from home on calibrated monitors, streamed at 4K60 10-bit.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html" class="on">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><p><a href="/customers.html">Customers</a></p><h1>Cutroom</h1><p class="lead">Post-production house</p><div class="feat"><div><div class="kpi">18</div><p>Editors</p></div><div><div class="kpi">4K60 10-bit</div><p>Stream</p></div><div><div class="kpi">45–70 Mbit/s</div><p>Bitrate</p></div></div><h2>Story</h2><p>Editors and colourists grade 4K HDR from home on calibrated monitors, streamed at 4K60 10-bit.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_CUSTOMERS_CUTROOM_HTML
+cat > "${WEBROOT}/customers/harbour-architects.html" <<'EOF_CUSTOMERS_HARBOUR_ARCHITECTS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Architects | Lumarack</title>
+<meta name="description" content="Three offices share one set of models. Nobody copies 20 GB files between sites any more: the files never leave the data centre.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html" class="on">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><p><a href="/customers.html">Customers</a></p><h1>Harbour Architects</h1><p class="lead">Architecture practice, 3 offices</p><div class="feat"><div><div class="kpi">65</div><p>Seats</p></div><div><div class="kpi">3</div><p>Offices</p></div><div><div class="kpi">up to 24 GB</div><p>Model size</p></div></div><h2>Story</h2><p>Three offices share one set of models. Nobody copies 20 GB files between sites any more: the files never leave the data centre.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_CUSTOMERS_HARBOUR_ARCHITECTS_HTML
+cat > "${WEBROOT}/customers/northline-studio.html" <<'EOF_CUSTOMERS_NORTHLINE_STUDIO_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northline Studio | Lumarack</title>
+<meta name="description" content="Moved 40 artists from on-premises workstations to Studio machines in Amsterdam. Render nodes scale up for deadlines and stop overnight.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html" class="on">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><p><a href="/customers.html">Customers</a></p><h1>Northline Studio</h1><p class="lead">Animation studio, 40 artists</p><div class="feat"><div><div class="kpi">40</div><p>Artists</p></div><div><div class="kpi">9 h</div><p>Typical session</p></div><div><div class="kpi">28 Mbit/s</div><p>Bitrate per artist</p></div></div><h2>Story</h2><p>Moved 40 artists from on-premises workstations to Studio machines in Amsterdam. Render nodes scale up for deadlines and stop overnight.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_CUSTOMERS_NORTHLINE_STUDIO_HTML
+cat > "${WEBROOT}/docs.html" <<'EOF_DOCS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation | Lumarack</title>
+<meta name="description" content="Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><h1>Documentation</h1><p class="lead">Set up a workspace, tune streaming and manage a team.</p><div class="feat"><div><h3>Basics</h3><a href="/docs/getting-started.html" style="display:block;margin:4px 0">Getting started</a><a href="/docs/network-requirements.html" style="display:block;margin:4px 0">Network requirements</a><a href="/docs/clients.html" style="display:block;margin:4px 0">Desktop and mobile clients</a></div><div><h3>Using a session</h3><a href="/docs/multi-monitor.html" style="display:block;margin:4px 0">Multiple monitors</a><a href="/docs/file-transfer.html" style="display:block;margin:4px 0">Moving files in and out</a><a href="/docs/peripherals.html" style="display:block;margin:4px 0">Pens, USB and audio</a><a href="/docs/shortcuts.html" style="display:block;margin:4px 0">Keyboard shortcuts</a><a href="/docs/stream-stats.html" style="display:block;margin:4px 0">Reading stream statistics</a></div><div><h3>Administration</h3><a href="/docs/sso.html" style="display:block;margin:4px 0">Single sign-on</a><a href="/docs/policies.html" style="display:block;margin:4px 0">Session policies</a><a href="/docs/api.html" style="display:block;margin:4px 0">REST API</a></div><div><h3>Help</h3><a href="/docs/troubleshooting.html" style="display:block;margin:4px 0">Troubleshooting a slow session</a></div></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DOCS_HTML
+cat > "${WEBROOT}/docs/api.html" <<'EOF_DOCS_API_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REST API | Lumarack</title>
+<meta name="description" content="REST API — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html" class=on>REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Administration</p><h1>REST API</h1><p>Base path <code>/api/v1</code>. Authenticate with a workspace token in the <code>Authorization</code> header.</p><table><tbody><tr><td><code>GET /api/v1/status.json</code></td><td>Public service status</td></tr><tr><td><code>GET /api/v1/regions.json</code></td><td>Regions and capacity</td></tr><tr><td><code>GET /api/v1/machines</code></td><td>List machines (token)</td></tr><tr><td><code>POST /api/v1/machines/{id}/start</code></td><td>Start a machine (token)</td></tr><tr><td><code>POST /api/v1/machines/{id}/stop</code></td><td>Stop a machine (token)</td></tr></tbody></table></article></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DOCS_API_HTML
+cat > "${WEBROOT}/docs/clients.html" <<'EOF_DOCS_CLIENTS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop and mobile clients | Lumarack</title>
+<meta name="description" content="Desktop and mobile clients — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html" class=on>Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Basics</p><h1>Desktop and mobile clients</h1><p>The browser client needs no installation. Desktop clients add multi-monitor, USB redirection and pen pressure. See <a href="/download.html">downloads</a> for versions and checksums.</p></article></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DOCS_CLIENTS_HTML
+cat > "${WEBROOT}/docs/file-transfer.html" <<'EOF_DOCS_FILE_TRANSFER_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving files in and out | Lumarack</title>
+<meta name="description" content="Moving files in and out — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html" class=on>Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Using a session</p><h1>Moving files in and out</h1><p>Drag files onto the session window, or mount a local folder in the client. Large transfers run in the background and resume after a dropped connection. Workspace storage syncs to the machine at 1–5 Gbit/s inside the data centre.</p></article></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DOCS_FILE_TRANSFER_HTML
+cat > "${WEBROOT}/docs/getting-started.html" <<'EOF_DOCS_GETTING_STARTED_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started | Lumarack</title>
+<meta name="description" content="Getting started — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html" class=on>Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Basics</p><h1>Getting started</h1><ol><li>Create a workspace and invite your team.</li><li>Pick a machine type and a region close to you.</li><li>Open the session in the browser or the desktop client. The first boot takes about 90 seconds; later starts take 15.</li><li>Install your software once: the system disk persists between sessions.</li></ol></article></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DOCS_GETTING_STARTED_HTML
+cat > "${WEBROOT}/docs/multi-monitor.html" <<'EOF_DOCS_MULTI_MONITOR_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiple monitors | Lumarack</title>
+<meta name="description" content="Multiple monitors — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html" class=on>Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Using a session</p><h1>Multiple monitors</h1><p>Desktop clients support up to four displays at 4K. Each display is a separate video stream inside the same connection, so bandwidth adds up: plan about 25 Mbit/s per 1440p60 display.</p></article></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DOCS_MULTI_MONITOR_HTML
+cat > "${WEBROOT}/docs/network-requirements.html" <<'EOF_DOCS_NETWORK_REQUIREMENTS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network requirements | Lumarack</title>
+<meta name="description" content="Network requirements — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html" class=on>Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Basics</p><h1>Network requirements</h1><p>A session streams your workstation's display as an adaptive H.265 or AV1 video and sends keyboard, mouse, pen, audio and file transfers back. Everything is multiplexed over <b>one TLS 1.3 connection to TCP port 443</b>, so sessions work through corporate firewalls, hotel Wi-Fi and mobile hotspots without extra ports. If UDP 443 is open, the client upgrades to QUIC for lower latency.</p><table><thead><tr><th>Profile</th><th class=n>Downstream</th><th class=n>Upstream</th></tr></thead><tbody><tr><td>Office, 1080p30</td><td class=n>6–12 Mbit/s</td><td class=n>0.3–0.6 Mbit/s</td></tr><tr><td>Design, 1440p60</td><td class=n>20–35 Mbit/s</td><td class=n>0.5–1 Mbit/s</td></tr><tr><td>Colour-critical, 4K60 10-bit</td><td class=n>40–80 Mbit/s</td><td class=n>0.5–1.5 Mbit/s</td></tr><tr><td>With webcam and microphone</td><td class=n>+0.1 Mbit/s</td><td class=n>+1.5–4 Mbit/s</td></tr></tbody></table><p>Typical sessions last a working day. A session idles at a few kbit/s and sends a heartbeat every 15 seconds, so the connection stays open while you are in a meeting. File sync bursts can briefly use all available bandwidth in either direction; limit it in Settings → Transfers.</p><p>Round-trip time matters more than bandwidth: below 40 ms feels local, 40–80 ms is fine for design work, above 100 ms choose a closer <a href="/regions.html">region</a>.</p></article></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DOCS_NETWORK_REQUIREMENTS_HTML
+cat > "${WEBROOT}/docs/peripherals.html" <<'EOF_DOCS_PERIPHERALS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pens, USB and audio | Lumarack</title>
+<meta name="description" content="Pens, USB and audio — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html" class=on>Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Using a session</p><h1>Pens, USB and audio</h1><p>Wacom and XP-Pen tablets pass through with pressure and tilt. USB redirection supports licence dongles and 3D mice. Audio is 48 kHz stereo Opus, microphone included.</p></article></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DOCS_PERIPHERALS_HTML
+cat > "${WEBROOT}/docs/policies.html" <<'EOF_DOCS_POLICIES_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session policies | Lumarack</title>
+<meta name="description" content="Session policies — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html" class=on>Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Administration</p><h1>Session policies</h1><p>Admins can disable clipboard, file transfer or USB per group, force watermarking, and set idle shutdown (default 60 minutes) to control cost.</p></article></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DOCS_POLICIES_HTML
+cat > "${WEBROOT}/docs/shortcuts.html" <<'EOF_DOCS_SHORTCUTS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard shortcuts | Lumarack</title>
+<meta name="description" content="Keyboard shortcuts — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html" class=on>Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Using a session</p><h1>Keyboard shortcuts</h1><table><tbody><tr><td><code>Ctrl+Alt+Shift+F</code></td><td>Toggle full screen</td></tr><tr><td><code>Ctrl+Alt+Shift+S</code></td><td>Show stream statistics</td></tr><tr><td><code>Ctrl+Alt+Shift+Q</code></td><td>Cycle quality preset</td></tr><tr><td><code>Ctrl+Alt+Shift+D</code></td><td>Disconnect (machine keeps running)</td></tr></tbody></table></article></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DOCS_SHORTCUTS_HTML
+cat > "${WEBROOT}/docs/sso.html" <<'EOF_DOCS_SSO_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single sign-on | Lumarack</title>
+<meta name="description" content="Single sign-on — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html" class=on>Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Administration</p><h1>Single sign-on</h1><p>SAML 2.0 and OIDC with Okta, Microsoft Entra ID and Google Workspace. SCIM provisioning creates and removes seats automatically.</p></article></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DOCS_SSO_HTML
+cat > "${WEBROOT}/docs/stream-stats.html" <<'EOF_DOCS_STREAM_STATS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading stream statistics | Lumarack</title>
+<meta name="description" content="Reading stream statistics — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html" class=on>Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Using a session</p><h1>Reading stream statistics</h1><p>The overlay shows bitrate, frame rate, encode and decode time, round-trip time and packet loss. If bitrate drops to the floor and RTT climbs, another device on your network is saturating the uplink.</p></article></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DOCS_STREAM_STATS_HTML
+cat > "${WEBROOT}/docs/troubleshooting.html" <<'EOF_DOCS_TROUBLESHOOTING_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting a slow session | Lumarack</title>
+<meta name="description" content="Troubleshooting a slow session — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html" class=on>Troubleshooting a slow session</a></aside><article><p class="eyebrow">Help</p><h1>Troubleshooting a slow session</h1><ol><li>Open stream statistics. If RTT is above 100 ms, switch region.</li><li>If packet loss is above 1%, move off Wi-Fi or closer to the router.</li><li>If the bitrate is capped, check Settings → Quality: a bandwidth limit may be set.</li><li>Pause cloud backups and large downloads on the same network.</li></ol></article></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DOCS_TROUBLESHOOTING_HTML
+cat > "${WEBROOT}/download.html" <<'EOF_DOWNLOAD_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads | Lumarack</title>
+<meta name="description" content="Desktop clients with checksums.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><h1>Download the client</h1><p class="lead">Version 4.21.0 · 1 Dec 2026. The browser client needs no installation.</p>
+<table><thead><tr><th>Platform</th><th>File</th><th class=n>Size</th><th>SHA-256</th></tr></thead><tbody><tr><td>Windows</td><td class=mono>Lumarack-4.21.0-x64.msi</td><td class=n>94.2 MB</td><td class=mono style="font-size:12px;word-break:break-all">3cd87f19a5a66b940509faf6dbf0a896770258856c57c9a4ff7bcffe9d224284</td></tr><tr><td>Windows (ARM)</td><td class=mono>Lumarack-4.21.0-arm64.msi</td><td class=n>91.7 MB</td><td class=mono style="font-size:12px;word-break:break-all">799e95389b7d0ec26d583017046456a4adf9e730939df72eb21958c568716c3d</td></tr><tr><td>macOS</td><td class=mono>Lumarack-4.21.0-universal.dmg</td><td class=n>118.5 MB</td><td class=mono style="font-size:12px;word-break:break-all">d1ee3547f08b02b5b71affc52d697d3ec14173ec5aead4cb71bb7d46610e6617</td></tr><tr><td>Linux (deb)</td><td class=mono>lumarack_4.21.0_amd64.deb</td><td class=n>72.3 MB</td><td class=mono style="font-size:12px;word-break:break-all">15f26b5fa9460c67e998b142d9b0c6690315b5818408e59a961d1779b68bf138</td></tr><tr><td>Linux (rpm)</td><td class=mono>lumarack-4.21.0.x86_64.rpm</td><td class=n>72.9 MB</td><td class=mono style="font-size:12px;word-break:break-all">e3073d211833b361359042f7ca98452314acc79e3e0e383ccb96173e7762ab88</td></tr><tr><td>Linux (AppImage)</td><td class=mono>Lumarack-4.21.0-x86_64.AppImage</td><td class=n>88.1 MB</td><td class=mono style="font-size:12px;word-break:break-all">411159f19486c8b935b52096caa63db60f87b96897f96d9d24aa39ae56093636</td></tr></tbody></table>
+<p>iPad and Android tablet apps are in the App Store and Google Play. Installers are served to signed-in users from the workspace dashboard.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DOWNLOAD_HTML
+cat > "${WEBROOT}/dpa.html" <<'EOF_DPA_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data processing | Lumarack</title>
+<meta name="description" content="Data processing addendum.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><h1>Data processing addendum</h1><p>Customers act as controllers and Lumarack as processor. Sub-processors are listed in the workspace dashboard. Data stays in the region you choose.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_DPA_HTML
+cat > "${WEBROOT}/incidents/2026-09-02-dal-power.html" <<'EOF_INCIDENTS_2026_09_02_DAL_POWER_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machines stopped in Dallas | Lumarack</title>
+<meta name="description" content="A power event in one data hall stopped running machines. System disks were intact; unsaved work in open applications was lost on 37 machines.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><p><a href="/status.html">Status</a></p><h1>Machines stopped in Dallas</h1><p><span class=pill>Major</span> <span class=mono>2 Sep 2026 · us-dal · 52 min</span></p><h2>Summary</h2><p>A power event in one data hall stopped running machines. System disks were intact; unsaved work in open applications was lost on 37 machines.</p><h2>Timeline</h2><ul class=mono><li>Detected by monitoring</li><li>Engineers engaged</li><li>Mitigation applied</li><li>Resolved and monitoring</li></ul></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_INCIDENTS_2026_09_02_DAL_POWER_HTML
+cat > "${WEBROOT}/incidents/2026-09-21-client.html" <<'EOF_INCIDENTS_2026_09_21_CLIENT_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>macOS client crash on wake | Lumarack</title>
+<meta name="description" content="The macOS client could crash when the laptop woke with a different external display. Fixed in 4.18.2.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><p><a href="/status.html">Status</a></p><h1>macOS client crash on wake</h1><p><span class=pill>Minor</span> <span class=mono>21 Sep 2026 · client · fixed in 4.18.2</span></p><h2>Summary</h2><p>The macOS client could crash when the laptop woke with a different external display. Fixed in 4.18.2.</p><h2>Timeline</h2><ul class=mono><li>Detected by monitoring</li><li>Engineers engaged</li><li>Mitigation applied</li><li>Resolved and monitoring</li></ul></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_INCIDENTS_2026_09_21_CLIENT_HTML
+cat > "${WEBROOT}/incidents/2026-10-09-sync.html" <<'EOF_INCIDENTS_2026_10_09_SYNC_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow workspace storage sync | Lumarack</title>
+<meta name="description" content="A storage node rebuild reduced sync throughput to about 300 Mbit/s. Files were not lost.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><p><a href="/status.html">Status</a></p><h1>Slow workspace storage sync</h1><p><span class=pill>Minor</span> <span class=mono>9 Oct 2026 · eu-war · 1 h 12 min</span></p><h2>Summary</h2><p>A storage node rebuild reduced sync throughput to about 300 Mbit/s. Files were not lost.</p><h2>Timeline</h2><ul class=mono><li>Detected by monitoring</li><li>Engineers engaged</li><li>Mitigation applied</li><li>Resolved and monitoring</li></ul></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_INCIDENTS_2026_10_09_SYNC_HTML
+cat > "${WEBROOT}/incidents/2026-10-30-fra-network.html" <<'EOF_INCIDENTS_2026_10_30_FRA_NETWORK_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packet loss in Frankfurt | Lumarack</title>
+<meta name="description" content="An upstream transit link flapped. Sessions saw packet loss and quality drops until traffic moved to the second provider.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><p><a href="/status.html">Status</a></p><h1>Packet loss in Frankfurt</h1><p><span class=pill>Minor</span> <span class=mono>30 Oct 2026 · eu-fra · 18 min</span></p><h2>Summary</h2><p>An upstream transit link flapped. Sessions saw packet loss and quality drops until traffic moved to the second provider.</p><h2>Timeline</h2><ul class=mono><li>Detected by monitoring</li><li>Engineers engaged</li><li>Mitigation applied</li><li>Resolved and monitoring</li></ul></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_INCIDENTS_2026_10_30_FRA_NETWORK_HTML
+cat > "${WEBROOT}/incidents/2026-11-14-auth.html" <<'EOF_INCIDENTS_2026_11_14_AUTH_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in errors for SSO workspaces | Lumarack</title>
+<meta name="description" content="An expired signing certificate for one identity provider integration rejected SAML responses. Password sign-in was unaffected. The certificate was rotated and monitoring added.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><p><a href="/status.html">Status</a></p><h1>Sign-in errors for SSO workspaces</h1><p><span class=pill>Major</span> <span class=mono>14 Nov 2026 · global · 23 min</span></p><h2>Summary</h2><p>An expired signing certificate for one identity provider integration rejected SAML responses. Password sign-in was unaffected. The certificate was rotated and monitoring added.</p><h2>Timeline</h2><ul class=mono><li>Detected by monitoring</li><li>Engineers engaged</li><li>Mitigation applied</li><li>Resolved and monitoring</li></ul></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_INCIDENTS_2026_11_14_AUTH_HTML
+cat > "${WEBROOT}/incidents/2026-11-28-ams-capacity.html" <<'EOF_INCIDENTS_2026_11_28_AMS_CAPACITY_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delayed starts for Studio machines in Amsterdam | Lumarack</title>
+<meta name="description" content="New Studio machines waited up to 6 minutes to start while a GPU host pool was drained for a driver update. Running sessions were not affected.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><p><a href="/status.html">Status</a></p><h1>Delayed starts for Studio machines in Amsterdam</h1><p><span class=pill>Minor</span> <span class=mono>28 Nov 2026 · eu-ams · 41 min</span></p><h2>Summary</h2><p>New Studio machines waited up to 6 minutes to start while a GPU host pool was drained for a driver update. Running sessions were not affected.</p><h2>Timeline</h2><ul class=mono><li>Detected by monitoring</li><li>Engineers engaged</li><li>Mitigation applied</li><li>Resolved and monitoring</li></ul></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_INCIDENTS_2026_11_28_AMS_CAPACITY_HTML
+cat > "${WEBROOT}/index.html" <<'EOF_INDEX_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumarack — GPU workstations in the cloud, streamed to any screen</title>
+<meta name="description" content="Lumarack: GPU workstations in the cloud, streamed to any screen. GPU workstations streamed at up to 4K60 over TLS on port 443.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><section class="split"><div><p class="eyebrow">Cloud workstations</p><h1>Your studio's workstation, in a browser tab.</h1>
+<p class="lead">GPU machines in nine regions, streamed at up to 4K60 over a single encrypted connection. Open Photoshop on a laptop, Resolve on a tablet, Blender on a hotel TV.</p>
+<p><a class="b" href="/pricing.html">Start a 14-day trial</a> <a class="b o" href="/docs/network-requirements.html">Network requirements</a></p></div><svg viewBox="0 0 800 500" role="img" aria-label="A design application streamed in a browser tab"><rect width="800" height="500" fill="#1d2130"/><rect width="800" height="34" fill="#2a2f42"/><circle cx="18" cy="17" r="5" fill="#e35d5d"/><circle cx="34" cy="17" r="5" fill="#f1b53b"/><circle cx="50" cy="17" r="5" fill="#18b48a"/><rect x="0" y="34" width="56" height="466" fill="#252a3b"/><rect x="680" y="34" width="120" height="466" fill="#252a3b"/><rect x="90" y="70" width="560" height="380" fill="#f4f1ea"/><circle cx="300" cy="230" r="90" fill="#4b5cf0" opacity=".85"/><rect x="380" y="180" width="200" height="140" rx="10" fill="#18b48a" opacity=".85"/><path d="M140 400 L260 300 L360 380 L470 290 L600 400Z" fill="#0f1726" opacity=".7"/><rect x="470" y="46" width="200" height="86" rx="8" fill="#000" opacity=".72"/><text x="482" y="66" font-family="Menlo,monospace" font-size="11" fill="#9fe3cf">1440p60 · AV1 10-bit</text><text x="482" y="84" font-family="Menlo,monospace" font-size="11" fill="#fff">bitrate 27.4 Mbit/s</text><text x="482" y="102" font-family="Menlo,monospace" font-size="11" fill="#fff">rtt 21 ms · loss 0.0%</text><text x="482" y="120" font-family="Menlo,monospace" font-size="11" fill="#fff">session 6 h 12 min</text></svg></section>
+<h2>Built for work that does not fit on a laptop</h2><div class="feat"><div><div class="kpi">4K60</div><p>10-bit AV1 or H.265 4:4:4 streams for colour-critical work.</p></div>
+<div><div class="kpi">&lt;20 ms</div><p>Encode plus decode time on Design machines and up.</p></div><div><div class="kpi">443/TCP</div><p>One TLS connection. No VPN, no open ports, works through any firewall.</p></div>
+<div><div class="kpi">9</div><p>Regions in Europe, North America and Asia.</p></div></div>
+<h2>Machines</h2><table><thead><tr><th>Machine</th><th class=n>vCPU</th><th class=n>RAM</th><th>GPU</th><th class=n>Price</th><th>Good for</th></tr></thead><tbody><tr><td><b>Office</b><br><span class=mono>v-office</span></td><td class=n>4</td><td class=n>16 GB</td><td>—</td><td class=n>€0.19/h</td><td>Email, browsers, office suites, light editing</td></tr><tr><td><b>Design</b><br><span class=mono>v-design</span></td><td class=n>8</td><td class=n>32 GB</td><td>RTX A2000 6 GB</td><td class=n>€0.62/h</td><td>Figma, Photoshop, Illustrator, 2D CAD</td></tr><tr><td><b>Studio</b><br><span class=mono>v-studio</span></td><td class=n>16</td><td class=n>64 GB</td><td>RTX A4000 16 GB</td><td class=n>€1.24/h</td><td>Premiere, DaVinci Resolve, Blender, 3D CAD</td></tr><tr><td><b>Render</b><br><span class=mono>v-render</span></td><td class=n>32</td><td class=n>128 GB</td><td>RTX A6000 48 GB</td><td class=n>€2.95/h</td><td>Unreal, Houdini, heavy simulation, 8K grading</td></tr></tbody></table>
+<h2>Teams use Lumarack to</h2><div class="feat"><div><h3>Work from anywhere</h3><p>Artists take the studio home without copying a single project file.</p></div>
+<div><h3>Scale for deadlines</h3><p>Add Render machines for a week, stop them on Friday.</p></div><div><h3>Keep files safe</h3><p>Assets stay in the data centre. Laptops only receive pixels.</p></div></div>
+<h2>Customers</h2><div class="feat"><a href="/customers/northline-studio.html"><h3>Northline Studio</h3><p>Animation studio, 40 artists</p></a><a href="/customers/harbour-architects.html"><h3>Harbour Architects</h3><p>Architecture practice, 3 offices</p></a><a href="/customers/cutroom.html"><h3>Cutroom</h3><p>Post-production house</p></a></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_INDEX_HTML
+cat > "${WEBROOT}/login.html" <<'EOF_LOGIN_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | Lumarack</title>
+<meta name="description" content="Sign in to your workspace.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><h1>Sign in</h1><form class="box" data-login><label>Workspace<input name="ws" placeholder="your-studio" required></label>
+<label style="margin-top:10px;display:block">Email<input type="email" autocomplete="username" required></label><label style="margin-top:10px;display:block">Password<input type="password" autocomplete="current-password" required></label>
+<p class="err"></p><button class="b" type="submit">Sign in</button></form></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_LOGIN_HTML
+cat > "${WEBROOT}/pricing.html" <<'EOF_PRICING_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing | Lumarack</title>
+<meta name="description" content="Per-second pricing for cloud workstations, with a cost calculator.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html" class="on">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><h1>Pay for the hours you work</h1><p class="lead">Per-second billing, no minimum. Machines stop automatically when idle.</p>
+<form class="calc" data-price><label>Machine<select name="machine"><option data-rate="0.19">Office — €0.19/h</option><option data-rate="0.62">Design — €0.62/h</option><option data-rate="1.24">Studio — €1.24/h</option><option data-rate="2.95">Render — €2.95/h</option></select></label><label>Hours per day<input name="hours" type="number" value="8" min="0" max="24"></label>
+<label>Days per month<input name="days" type="number" value="21" min="0" max="31"></label><label>Seats<input name="seats" type="number" value="5" min="1" max="500"></label>
+<label>Storage per seat, GB<input name="storage" type="number" value="200" min="0" max="20000"></label><div class="total"></div></form>
+<h2>Plans</h2><table><thead><tr><th></th><th>Starter</th><th>Team</th><th>Enterprise</th></tr></thead><tbody>
+<tr><td>Seat fee</td><td>€0</td><td>€12 / seat / month</td><td>Contract</td></tr><tr><td>SSO and SCIM</td><td>—</td><td>✓</td><td>✓</td></tr>
+<tr><td>Policies</td><td>Basic</td><td>✓</td><td>✓ plus audit export</td></tr><tr><td>Support</td><td>Email</td><td>Business hours</td><td>24/7 with named engineer</td></tr></tbody></table></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_PRICING_HTML
+cat > "${WEBROOT}/privacy.html" <<'EOF_PRIVACY_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Lumarack</title>
+<meta name="description" content="Privacy notice.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><h1>Privacy</h1><p>We process account, billing and session metadata (start, stop, region, bitrate statistics) to run and bill the service. Screen content is never recorded or inspected.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_PRIVACY_HTML
+cat > "${WEBROOT}/product/storage.html" <<'EOF_PRODUCT_STORAGE_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage | Lumarack</title>
+<meta name="description" content="Lumarack storage.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><p class="eyebrow">Product</p><h1>Storage</h1><p class=lead>Workspace storage is shared by every machine in a team and synced at data-centre speed.</p><table><tbody><tr><td>Shared workspace storage</td><td class=n>€0.04 / GB / month</td></tr><tr><td>Machine system disk</td><td class=n>included up to 256 GB</td></tr><tr><td>Snapshots</td><td class=n>€0.02 / GB / month</td></tr><tr><td>Egress to your devices</td><td class=n>included</td></tr></tbody></table></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_PRODUCT_STORAGE_HTML
+cat > "${WEBROOT}/product/streaming.html" <<'EOF_PRODUCT_STREAMING_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streaming | Lumarack</title>
+<meta name="description" content="Lumarack streaming.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html" class="on">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><p class="eyebrow">Product</p><h1>Streaming</h1><p class=lead>The stream is the product. We encode on the GPU, adapt every frame to your connection and carry it over one TLS connection.</p><div class=feat><div><h3>Adaptive bitrate</h3><p>From 4 to 80 Mbit/s, changed every frame based on measured throughput and loss.</p></div><div><h3>One connection</h3><p>Video, audio, input, clipboard and files share a single TLS 1.3 connection on port 443, upgraded to QUIC when UDP is allowed.</p></div><div><h3>Long sessions</h3><p>Built for eight-hour days. Heartbeats keep the connection alive through idle periods and NAT timeouts.</p></div><div><h3>Colour accurate</h3><p>4:4:4 chroma and 10-bit HDR for grading and print work.</p></div></div><p><a href="/docs/network-requirements.html">Bandwidth per profile</a></p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_PRODUCT_STREAMING_HTML
+cat > "${WEBROOT}/product/teams.html" <<'EOF_PRODUCT_TEAMS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teams | Lumarack</title>
+<meta name="description" content="Lumarack teams.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><p class="eyebrow">Product</p><h1>Teams</h1><p class=lead>Seats, groups and policies for studios from five to five hundred people.</p><div class=feat><div><h3>SSO and SCIM</h3><p>Okta, Entra ID, Google Workspace.</p></div><div><h3>Policies</h3><p>Clipboard, file transfer, USB and watermarking per group.</p></div><div><h3>Cost controls</h3><p>Idle shutdown, schedules and monthly caps.</p></div></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_PRODUCT_TEAMS_HTML
+cat > "${WEBROOT}/product/workstations.html" <<'EOF_PRODUCT_WORKSTATIONS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workstations | Lumarack</title>
+<meta name="description" content="Lumarack workstations.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html" class="on">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><p class="eyebrow">Product</p><h1>Workstations</h1><p class=lead>Four machine types, all with NVMe system disks that persist between sessions and NVIDIA drivers certified for creative applications.</p><table><thead><tr><th>Machine</th><th class=n>vCPU</th><th class=n>RAM</th><th>GPU</th><th class=n>Price</th><th>Good for</th></tr></thead><tbody><tr><td><b>Office</b><br><span class=mono>v-office</span></td><td class=n>4</td><td class=n>16 GB</td><td>—</td><td class=n>€0.19/h</td><td>Email, browsers, office suites, light editing</td></tr><tr><td><b>Design</b><br><span class=mono>v-design</span></td><td class=n>8</td><td class=n>32 GB</td><td>RTX A2000 6 GB</td><td class=n>€0.62/h</td><td>Figma, Photoshop, Illustrator, 2D CAD</td></tr><tr><td><b>Studio</b><br><span class=mono>v-studio</span></td><td class=n>16</td><td class=n>64 GB</td><td>RTX A4000 16 GB</td><td class=n>€1.24/h</td><td>Premiere, DaVinci Resolve, Blender, 3D CAD</td></tr><tr><td><b>Render</b><br><span class=mono>v-render</span></td><td class=n>32</td><td class=n>128 GB</td><td>RTX A6000 48 GB</td><td class=n>€2.95/h</td><td>Unreal, Houdini, heavy simulation, 8K grading</td></tr></tbody></table><h2>Persistent by default</h2><p>Install once. Stopped machines keep their disk; you pay storage only. Snapshots before risky updates are one click.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_PRODUCT_WORKSTATIONS_HTML
+cat > "${WEBROOT}/regions.html" <<'EOF_REGIONS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regions | Lumarack</title>
+<meta name="description" content="Data centre regions for cloud workstations.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><h1>Regions</h1><p class="lead">Pick the region with the lowest round-trip time from where you work.</p>
+<div data-regions><button class="b" type="button">Measure my latency</button> <span class="mono" data-rtt></span></div>
+<table style="margin-top:20px"><thead><tr><th>Region</th><th>Code</th><th>Area</th><th>Machines</th></tr></thead><tbody>
+<tr><td>Amsterdam</td><td class=mono>eu-ams</td><td>Europe</td><td>All types</td></tr><tr><td>Frankfurt</td><td class=mono>eu-fra</td><td>Europe</td><td>All types</td></tr><tr><td>Warsaw</td><td class=mono>eu-war</td><td>Europe</td><td>All types</td></tr><tr><td>Stockholm</td><td class=mono>eu-sto</td><td>Europe</td><td>All types</td></tr><tr><td>Helsinki</td><td class=mono>eu-hel</td><td>Europe</td><td>All types</td></tr><tr><td>Madrid</td><td class=mono>eu-mad</td><td>Europe</td><td>Office, Design, Studio</td></tr><tr><td>New York</td><td class=mono>us-nyc</td><td>North America</td><td>All types</td></tr><tr><td>Dallas</td><td class=mono>us-dal</td><td>North America</td><td>All types</td></tr><tr><td>Singapore</td><td class=mono>ap-sgp</td><td>Asia Pacific</td><td>Office, Design, Studio</td></tr></tbody></table></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_REGIONS_HTML
+cat > "${WEBROOT}/robots.txt" <<'EOF_ROBOTS_TXT'
+User-agent: *
+Disallow: /api/
+Disallow: /login.html
+EOF_ROBOTS_TXT
+cat > "${WEBROOT}/security.html" <<'EOF_SECURITY_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security | Lumarack</title>
+<meta name="description" content="How we protect sessions and data.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><h1>Security</h1><div class="feat"><div><h3>Pixels, not files</h3><p>Project files stay in the data centre. Devices receive an encrypted video stream only.</p></div>
+<div><h3>Encryption</h3><p>TLS 1.3 for every session, AES-256 at rest, per-workspace keys.</p></div><div><h3>No inbound ports</h3><p>Clients connect out on 443. Nothing listens on your network.</p></div>
+<div><h3>Audit</h3><p>Session start, stop, file transfer and admin changes are logged and exportable.</p></div></div>
+<h2>Reporting a vulnerability</h2><p>Write to our security team via the contact in <code>/.well-known/security.txt</code>. We answer within two business days.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_SECURITY_HTML
+cat > "${WEBROOT}/site.webmanifest" <<'EOF_SITE_WEBMANIFEST'
+{
+ "name": "Lumarack",
+ "start_url": "/index.html",
+ "display": "standalone",
+ "theme_color": "#4b5cf0",
+ "icons": [
+  {
+   "src": "/assets/lumarack/logo.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
+EOF_SITE_WEBMANIFEST
+cat > "${WEBROOT}/status.html" <<'EOF_STATUS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status | Lumarack</title>
+<meta name="description" content="Live service status and incident history.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html" class="on">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><div data-status><h1 data-overall>All systems operational</h1><p class="mono" data-updated></p><div class="comp" data-comp="streaming"><div class="h"><b>Session streaming</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">99.99% uptime · 90 days</span></div><div class="comp" data-comp="control"><div class="h"><b>Control plane and API</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i></div><span class="mono">99.98% uptime · 90 days</span></div><div class="comp" data-comp="auth"><div class="h"><b>Sign-in and SSO</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">99.98% uptime · 90 days</span></div><div class="comp" data-comp="storage"><div class="h"><b>Workspace storage</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i></div><span class="mono">99.97% uptime · 90 days</span></div><div class="comp" data-comp="eu-ams"><div class="h"><b>Machines — Amsterdam</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i class=m></i><i></i><i></i><i></i><i class=x></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">99.99% uptime · 90 days</span></div><div class="comp" data-comp="eu-fra"><div class="h"><b>Machines — Frankfurt</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">100.00% uptime · 90 days</span></div><div class="comp" data-comp="eu-war"><div class="h"><b>Machines — Warsaw</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i></div><span class="mono">99.99% uptime · 90 days</span></div><div class="comp" data-comp="eu-sto"><div class="h"><b>Machines — Stockholm</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">99.99% uptime · 90 days</span></div><div class="comp" data-comp="eu-hel"><div class="h"><b>Machines — Helsinki</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">99.98% uptime · 90 days</span></div><div class="comp" data-comp="eu-mad"><div class="h"><b>Machines — Madrid</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i></div><span class="mono">99.99% uptime · 90 days</span></div><div class="comp" data-comp="us-nyc"><div class="h"><b>Machines — New York</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i class=m></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">100.00% uptime · 90 days</span></div><div class="comp" data-comp="us-dal"><div class="h"><b>Machines — Dallas</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">99.99% uptime · 90 days</span></div><div class="comp" data-comp="ap-sgp"><div class="h"><b>Machines — Singapore</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">99.98% uptime · 90 days</span></div>
+<h2>Past incidents</h2><ul><li><a href="/incidents/2026-11-28-ams-capacity.html">Delayed starts for Studio machines in Amsterdam</a> <span class=pill>Minor</span> <span class=mono>28 Nov 2026</span></li><li><a href="/incidents/2026-11-14-auth.html">Sign-in errors for SSO workspaces</a> <span class=pill>Major</span> <span class=mono>14 Nov 2026</span></li><li><a href="/incidents/2026-10-30-fra-network.html">Packet loss in Frankfurt</a> <span class=pill>Minor</span> <span class=mono>30 Oct 2026</span></li><li><a href="/incidents/2026-10-09-sync.html">Slow workspace storage sync</a> <span class=pill>Minor</span> <span class=mono>9 Oct 2026</span></li><li><a href="/incidents/2026-09-21-client.html">macOS client crash on wake</a> <span class=pill>Minor</span> <span class=mono>21 Sep 2026</span></li><li><a href="/incidents/2026-09-02-dal-power.html">Machines stopped in Dallas</a> <span class=pill>Major</span> <span class=mono>2 Sep 2026</span></li></ul></div></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_STATUS_HTML
+cat > "${WEBROOT}/terms.html" <<'EOF_TERMS_HTML'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms | Lumarack</title>
+<meta name="description" content="Terms of service.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
+<div class=wrap><h1>Terms of service</h1><ol><li>Machines are billed per second while running.</li><li>You are responsible for software licences installed on your machines.</li><li>No crypto-mining, scanning or abuse of the network.</li><li>We give 30 days' notice of price changes.</li></ol></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
+<div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
+<div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
+<div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
+<script src="/assets/lumarack/lumarack.js" defer></script>
+</body>
+</html>
+EOF_TERMS_HTML
+}
+# <<< SITE-lumarack END
 
 write_shared_nginx() {
 cat > "${NGINX_DIR}/nginx.conf" <<'EOF_NGINX_SHARED'

@@ -1,0 +1,3 @@
+Contact: see the Security page
+Preferred-Languages: en
+Policy: /security.html

@@ -1,0 +1,56 @@
+[
+ {
+  "code": "eu-ams",
+  "city": "Amsterdam",
+  "area": "Europe",
+  "status": "available"
+ },
+ {
+  "code": "eu-fra",
+  "city": "Frankfurt",
+  "area": "Europe",
+  "status": "available"
+ },
+ {
+  "code": "eu-war",
+  "city": "Warsaw",
+  "area": "Europe",
+  "status": "available"
+ },
+ {
+  "code": "eu-sto",
+  "city": "Stockholm",
+  "area": "Europe",
+  "status": "available"
+ },
+ {
+  "code": "eu-hel",
+  "city": "Helsinki",
+  "area": "Europe",
+  "status": "available"
+ },
+ {
+  "code": "eu-mad",
+  "city": "Madrid",
+  "area": "Europe",
+  "status": "available"
+ },
+ {
+  "code": "us-nyc",
+  "city": "New York",
+  "area": "North America",
+  "status": "available"
+ },
+ {
+  "code": "us-dal",
+  "city": "Dallas",
+  "area": "North America",
+  "status": "available"
+ },
+ {
+  "code": "ap-sgp",
+  "city": "Singapore",
+  "area": "Asia Pacific",
+  "status": "available"
+ }
+]

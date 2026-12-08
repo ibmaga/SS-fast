@@ -1,0 +1,70 @@
+{
+ "overall": "All systems operational",
+ "components": [
+  {
+   "id": "streaming",
+   "name": "Session streaming",
+   "state": "Operational"
+  },
+  {
+   "id": "control",
+   "name": "Control plane and API",
+   "state": "Operational"
+  },
+  {
+   "id": "auth",
+   "name": "Sign-in and SSO",
+   "state": "Operational"
+  },
+  {
+   "id": "storage",
+   "name": "Workspace storage",
+   "state": "Operational"
+  },
+  {
+   "id": "eu-ams",
+   "name": "Machines \u2014 Amsterdam",
+   "state": "Operational"
+  },
+  {
+   "id": "eu-fra",
+   "name": "Machines \u2014 Frankfurt",
+   "state": "Operational"
+  },
+  {
+   "id": "eu-war",
+   "name": "Machines \u2014 Warsaw",
+   "state": "Operational"
+  },
+  {
+   "id": "eu-sto",
+   "name": "Machines \u2014 Stockholm",
+   "state": "Operational"
+  },
+  {
+   "id": "eu-hel",
+   "name": "Machines \u2014 Helsinki",
+   "state": "Operational"
+  },
+  {
+   "id": "eu-mad",
+   "name": "Machines \u2014 Madrid",
+   "state": "Operational"
+  },
+  {
+   "id": "us-nyc",
+   "name": "Machines \u2014 New York",
+   "state": "Operational"
+  },
+  {
+   "id": "us-dal",
+   "name": "Machines \u2014 Dallas",
+   "state": "Operational"
+  },
+  {
+   "id": "ap-sgp",
+   "name": "Machines \u2014 Singapore",
+   "state": "Operational"
+  }
+ ]
+}
