@@ -62,7 +62,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/ibmaga/SS-fast/main/install.
 | `--signal-archive` | Signal Archive, аудиолаборатория с кейсами, сметой и расчётом хранилища | `archive` |
 | `--keyform` | Keyform Workshop, мастерская с каталогом деталей, сборками и конфигуратором | `keyform` |
 | `--driftreel` | Driftreel, стриминг документального кино: каталог, карточки, плеер с HLS-манифестами, тарифы, справка по трафику | `driftreel` |
-| `--velmora` | Velmora, облачные GPU-рабочие станции: документация с сетевыми требованиями, статус, регионы, цены, клиенты | `velmora` |
+| `--lumarack` | Lumarack, облачные GPU-рабочие станции: документация с сетевыми требованиями, статус, регионы, цены, клиенты | `lumarack` |
 
 ```bash
 # Установка с Stillform Studio
@@ -89,18 +89,18 @@ bash <(curl -fsSL https://raw.githubusercontent.com/ibmaga/SS-fast/main/install.
 хотя бы один домен получает отдельный сайт, для обновления указывайте домен.
 
 Исходники встроенных сайтов лежат в `sites/mona/`,
-`sites/stillform/`, `sites/apex/`, `sites/archive/`, `sites/keyform/`, `sites/driftreel/` и `sites/velmora/`. После правки пересоберите соответствующий
+`sites/stillform/`, `sites/apex/`, `sites/archive/`, `sites/keyform/`, `sites/driftreel/` и `sites/lumarack/`. После правки пересоберите соответствующий
 блок и проверьте синтаксис установщика.
 
-`sites/driftreel/` и `sites/velmora/` собираются генераторами: правьте `tools/gen_driftreel.py`
-и `tools/gen_velmora.py`, а не HTML. Оба сайта выбраны под профиль трафика: долгие
+`sites/driftreel/` и `sites/lumarack/` собираются генераторами: правьте `tools/gen_driftreel.py`
+и `tools/gen_lumarack.py`, а не HTML. Оба сайта выбраны под профиль трафика: долгие
 TLS-сессии на 443 с большим потоком (стриминг видео и удалённый рабочий стол). Название бренда задано одной константой `BRAND`
 в начале генератора — после покупки домена переименование делается одной правкой.
 В страницах нет имени хоста, поэтому один сайт можно отдавать с любого поддомена.
 
 ```bash
 python3 tools/gen_driftreel.py && python3 tools/embed-site.py driftreel
-python3 tools/gen_velmora.py && python3 tools/embed-site.py velmora
+python3 tools/gen_lumarack.py && python3 tools/embed-site.py lumarack
 bash -n install.sh
 ```
 

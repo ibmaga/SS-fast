@@ -17,11 +17,11 @@
 #    --signal-archive Signal Archive (SS_SITE=archive)
 #    --keyform Keyform Workshop    (SS_SITE=keyform)
 #    --driftreel Driftreel        (SS_SITE=driftreel)
-#    --velmora Velmora            (SS_SITE=velmora)
+#    --lumarack Lumarack          (SS_SITE=lumarack)
 #    Флаг можно ставить где угодно:  bash install.sh -m <domain>   |   bash install.sh update -m
 #
 #  ОБНОВЛЕНИЕ САЙТА (для ВСЕХ доменов ноды, без cert/compose):
-#    bash install.sh update [<domain>] [-z|-m|--stillform|--apex-relay|--signal-archive|--keyform|--driftreel|--velmora]
+#    bash install.sh update [<domain>] [-z|-m|--stillform|--apex-relay|--signal-archive|--keyform|--driftreel|--lumarack]
 # =============================================================================
 set -euo pipefail
 
@@ -53,16 +53,16 @@ for _a in "$@"; do
         --signal-archive) SITE="archive" ;;
         --keyform) SITE="keyform" ;;
         --driftreel) SITE="driftreel" ;;
-        --velmora) SITE="velmora" ;;
+        --lumarack) SITE="lumarack" ;;
         *)         _POS+=("${_a}") ;;
     esac
 done
 set -- ${_POS[@]+"${_POS[@]}"}
 if [[ "${1:-}" == "update" ]]; then MODE="update"; shift; fi
 case "${SITE}" in
-    zro|mona|stillform|apex|archive|keyform|driftreel|velmora) ;;
+    zro|mona|stillform|apex|archive|keyform|driftreel|lumarack) ;;
     *)
-        echo "Неизвестный сайт '${SITE}': используйте -z, -m, --stillform, --apex-relay, --signal-archive, --keyform, --driftreel или --velmora" >&2
+        echo "Неизвестный сайт '${SITE}': используйте -z, -m, --stillform, --apex-relay, --signal-archive, --keyform, --driftreel или --lumarack" >&2
         exit 1
         ;;
 esac
@@ -1311,7 +1311,7 @@ write_html() {
         archive)   write_html_archive ;;
         keyform)   write_html_keyform ;;
         driftreel) write_html_driftreel ;;
-        velmora)   write_html_velmora ;;
+        lumarack)  write_html_lumarack ;;
     esac
     info "Сайт: ${SITE}"
 }
@@ -179286,9 +179286,9 @@ EOF_WATCH_HTML
 }
 # <<< SITE-driftreel END
 
-# >>> SITE-velmora BEGIN (сгенерировано tools/embed-site.py, не править руками — правьте sites/velmora/)
-write_html_velmora() {
-    mkdir -p "${WEBROOT}" "${WEBROOT}/.well-known" "${WEBROOT}/api/v1" "${WEBROOT}/assets/velmora" "${WEBROOT}/customers" "${WEBROOT}/docs" "${WEBROOT}/incidents" "${WEBROOT}/product"
+# >>> SITE-lumarack BEGIN (сгенерировано tools/embed-site.py, не править руками — правьте sites/lumarack/)
+write_html_lumarack() {
+    mkdir -p "${WEBROOT}" "${WEBROOT}/.well-known" "${WEBROOT}/api/v1" "${WEBROOT}/assets/lumarack" "${WEBROOT}/customers" "${WEBROOT}/docs" "${WEBROOT}/incidents" "${WEBROOT}/product"
 cat > "${WEBROOT}/.well-known/security.txt" <<'EOF__WELL_KNOWN_SECURITY_TXT'
 Contact: see the Security page
 Preferred-Languages: en
@@ -179300,22 +179300,22 @@ cat > "${WEBROOT}/404.html" <<'EOF_404_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Not found | Velmora</title>
+<title>Not found | Lumarack</title>
 <meta name="description" content="Page not found.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><h1>404 — this tab has no stream</h1><p class="lead">The page you asked for does not exist. Try the <a href="/docs.html">documentation</a> or the <a href="/index.html">home page</a>.</p></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_404_HTML
@@ -179449,10 +179449,10 @@ cat > "${WEBROOT}/api/v1/status.json" <<'EOF_API_V1_STATUS_JSON'
  ]
 }
 EOF_API_V1_STATUS_JSON
-cat > "${WEBROOT}/assets/velmora/logo.svg" <<'EOF_ASSETS_VELMORA_LOGO_SVG'
+cat > "${WEBROOT}/assets/lumarack/logo.svg" <<'EOF_ASSETS_LUMARACK_LOGO_SVG'
 <svg width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-EOF_ASSETS_VELMORA_LOGO_SVG
-cat > "${WEBROOT}/assets/velmora/velmora.css" <<'EOF_ASSETS_VELMORA_VELMORA_CSS'
+EOF_ASSETS_LUMARACK_LOGO_SVG
+cat > "${WEBROOT}/assets/lumarack/lumarack.css" <<'EOF_ASSETS_LUMARACK_LUMARACK_CSS'
 :root{--bg:#ffffff;--soft:#f4f6fa;--ink:#0f1726;--dim:#5b6478;--line:#e3e7ef;--brand:#4b5cf0;--brand2:#18b48a;--mono:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}code{font-family:var(--mono);font-size:.9em;background:var(--soft);padding:2px 5px;border-radius:4px}
@@ -179483,8 +179483,8 @@ label{font-size:14px;color:var(--dim)}select,input{display:block;width:100%;marg
 .ftr{background:var(--soft);font-size:14px;color:var(--dim)}.ftr .in{max-width:1200px;margin:0 auto;padding:36px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px}
 .ftr a{display:block;color:var(--dim);margin:4px 0}.ftr b{color:var(--ink)}
 @media (max-width:820px){.split,.docs{grid-template-columns:1fr}.docs aside{position:static}.hdr .r{margin-left:0}}
-EOF_ASSETS_VELMORA_VELMORA_CSS
-cat > "${WEBROOT}/assets/velmora/velmora.js" <<'EOF_ASSETS_VELMORA_VELMORA_JS'
+EOF_ASSETS_LUMARACK_LUMARACK_CSS
+cat > "${WEBROOT}/assets/lumarack/lumarack.js" <<'EOF_ASSETS_LUMARACK_LUMARACK_JS'
 (function(){
   function q(s,r){return (r||document).querySelector(s)}
   var c=q('[data-price]');
@@ -179503,29 +179503,29 @@ cat > "${WEBROOT}/assets/velmora/velmora.js" <<'EOF_ASSETS_VELMORA_VELMORA_JS'
   if(lf){lf.addEventListener('submit',function(e){e.preventDefault();var b=lf.querySelector('button');b.disabled=true;b.textContent='Signing in…';
       setTimeout(function(){q('.err',lf).textContent='Unknown workspace or wrong password. SSO users: use your company sign-in link.';b.disabled=false;b.textContent='Sign in';},1000);});}
 })();
-EOF_ASSETS_VELMORA_VELMORA_JS
+EOF_ASSETS_LUMARACK_LUMARACK_JS
 cat > "${WEBROOT}/changelog.html" <<'EOF_CHANGELOG_HTML'
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Changelog | Velmora</title>
+<title>Changelog | Lumarack</title>
 <meta name="description" content="Release notes for clients and platform.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><h1>Changelog</h1><p class="lead">Client and platform releases.</p><h2 id="v4.21.0">4.21.0 <span class=mono style="font-size:14px;color:#5b6478">1 Dec 2026</span></h2><ul><li>AV1 10-bit streams on supported GPUs</li><li>Per-display quality presets</li><li>Faster reconnect after network change</li></ul><h2 id="v4.20.1">4.20.1 <span class=mono style="font-size:14px;color:#5b6478">18 Nov 2026</span></h2><ul><li>Fix: pen tilt on XP-Pen Deco Pro</li><li>Fix: clipboard images over 20 MB</li></ul><h2 id="v4.20.0">4.20.0 <span class=mono style="font-size:14px;color:#5b6478">4 Nov 2026</span></h2><ul><li>Background file transfers resume after disconnect</li><li>Stream statistics overlay redesign</li></ul><h2 id="v4.19.0">4.19.0 <span class=mono style="font-size:14px;color:#5b6478">14 Oct 2026</span></h2><ul><li>QUIC transport when UDP 443 is available</li><li>Admin: session watermarking</li></ul><h2 id="v4.18.2">4.18.2 <span class=mono style="font-size:14px;color:#5b6478">22 Sep 2026</span></h2><ul><li>Fix: macOS crash on wake with external display</li></ul><h2 id="v4.18.0">4.18.0 <span class=mono style="font-size:14px;color:#5b6478">9 Sep 2026</span></h2><ul><li>Four-monitor support</li><li>USB redirection for licence dongles</li></ul><h2 id="v4.17.0">4.17.0 <span class=mono style="font-size:14px;color:#5b6478">12 Aug 2026</span></h2><ul><li>Singapore region</li><li>SCIM provisioning</li></ul><h2 id="v4.16.0">4.16.0 <span class=mono style="font-size:14px;color:#5b6478">15 Jul 2026</span></h2><ul><li>H.265 4:4:4 for colour-critical work</li></ul><h2 id="v4.15.0">4.15.0 <span class=mono style="font-size:14px;color:#5b6478">17 Jun 2026</span></h2><ul><li>Browser client: gamepad support</li><li>Idle shutdown policies</li></ul><h2 id="v4.14.0">4.14.0 <span class=mono style="font-size:14px;color:#5b6478">20 May 2026</span></h2><ul><li>Stockholm and Helsinki regions</li></ul></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_CHANGELOG_HTML
@@ -179535,22 +179535,22 @@ cat > "${WEBROOT}/customers.html" <<'EOF_CUSTOMERS_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Customers | Velmora</title>
-<meta name="description" content="Studios and practices that work on Velmora.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Customers | Lumarack</title>
+<meta name="description" content="Studios and practices that work on Lumarack.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html" class="on">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html" class="on">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><h1>Customers</h1><div class="feat"><a href="/customers/northline-studio.html"><h3>Northline Studio</h3><p>Animation studio, 40 artists</p></a><a href="/customers/harbour-architects.html"><h3>Harbour Architects</h3><p>Architecture practice, 3 offices</p></a><a href="/customers/cutroom.html"><h3>Cutroom</h3><p>Post-production house</p></a></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_CUSTOMERS_HTML
@@ -179560,22 +179560,22 @@ cat > "${WEBROOT}/customers/cutroom.html" <<'EOF_CUSTOMERS_CUTROOM_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cutroom | Velmora</title>
+<title>Cutroom | Lumarack</title>
 <meta name="description" content="Editors and colourists grade 4K HDR from home on calibrated monitors, streamed at 4K60 10-bit.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html" class="on">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html" class="on">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><p><a href="/customers.html">Customers</a></p><h1>Cutroom</h1><p class="lead">Post-production house</p><div class="feat"><div><div class="kpi">18</div><p>Editors</p></div><div><div class="kpi">4K60 10-bit</div><p>Stream</p></div><div><div class="kpi">45–70 Mbit/s</div><p>Bitrate</p></div></div><h2>Story</h2><p>Editors and colourists grade 4K HDR from home on calibrated monitors, streamed at 4K60 10-bit.</p></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_CUSTOMERS_CUTROOM_HTML
@@ -179585,22 +179585,22 @@ cat > "${WEBROOT}/customers/harbour-architects.html" <<'EOF_CUSTOMERS_HARBOUR_AR
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harbour Architects | Velmora</title>
+<title>Harbour Architects | Lumarack</title>
 <meta name="description" content="Three offices share one set of models. Nobody copies 20 GB files between sites any more: the files never leave the data centre.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html" class="on">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html" class="on">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><p><a href="/customers.html">Customers</a></p><h1>Harbour Architects</h1><p class="lead">Architecture practice, 3 offices</p><div class="feat"><div><div class="kpi">65</div><p>Seats</p></div><div><div class="kpi">3</div><p>Offices</p></div><div><div class="kpi">up to 24 GB</div><p>Model size</p></div></div><h2>Story</h2><p>Three offices share one set of models. Nobody copies 20 GB files between sites any more: the files never leave the data centre.</p></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_CUSTOMERS_HARBOUR_ARCHITECTS_HTML
@@ -179610,22 +179610,22 @@ cat > "${WEBROOT}/customers/northline-studio.html" <<'EOF_CUSTOMERS_NORTHLINE_ST
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Northline Studio | Velmora</title>
+<title>Northline Studio | Lumarack</title>
 <meta name="description" content="Moved 40 artists from on-premises workstations to Studio machines in Amsterdam. Render nodes scale up for deadlines and stop overnight.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html" class="on">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html" class="on">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><p><a href="/customers.html">Customers</a></p><h1>Northline Studio</h1><p class="lead">Animation studio, 40 artists</p><div class="feat"><div><div class="kpi">40</div><p>Artists</p></div><div><div class="kpi">9 h</div><p>Typical session</p></div><div><div class="kpi">28 Mbit/s</div><p>Bitrate per artist</p></div></div><h2>Story</h2><p>Moved 40 artists from on-premises workstations to Studio machines in Amsterdam. Render nodes scale up for deadlines and stop overnight.</p></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_CUSTOMERS_NORTHLINE_STUDIO_HTML
@@ -179635,22 +179635,22 @@ cat > "${WEBROOT}/docs.html" <<'EOF_DOCS_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documentation | Velmora</title>
-<meta name="description" content="Velmora documentation.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Documentation | Lumarack</title>
+<meta name="description" content="Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><h1>Documentation</h1><p class="lead">Set up a workspace, tune streaming and manage a team.</p><div class="feat"><div><h3>Basics</h3><a href="/docs/getting-started.html" style="display:block;margin:4px 0">Getting started</a><a href="/docs/network-requirements.html" style="display:block;margin:4px 0">Network requirements</a><a href="/docs/clients.html" style="display:block;margin:4px 0">Desktop and mobile clients</a></div><div><h3>Using a session</h3><a href="/docs/multi-monitor.html" style="display:block;margin:4px 0">Multiple monitors</a><a href="/docs/file-transfer.html" style="display:block;margin:4px 0">Moving files in and out</a><a href="/docs/peripherals.html" style="display:block;margin:4px 0">Pens, USB and audio</a><a href="/docs/shortcuts.html" style="display:block;margin:4px 0">Keyboard shortcuts</a><a href="/docs/stream-stats.html" style="display:block;margin:4px 0">Reading stream statistics</a></div><div><h3>Administration</h3><a href="/docs/sso.html" style="display:block;margin:4px 0">Single sign-on</a><a href="/docs/policies.html" style="display:block;margin:4px 0">Session policies</a><a href="/docs/api.html" style="display:block;margin:4px 0">REST API</a></div><div><h3>Help</h3><a href="/docs/troubleshooting.html" style="display:block;margin:4px 0">Troubleshooting a slow session</a></div></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DOCS_HTML
@@ -179660,22 +179660,22 @@ cat > "${WEBROOT}/docs/api.html" <<'EOF_DOCS_API_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>REST API | Velmora</title>
-<meta name="description" content="REST API — Velmora documentation.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>REST API | Lumarack</title>
+<meta name="description" content="REST API — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html" class=on>REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Administration</p><h1>REST API</h1><p>Base path <code>/api/v1</code>. Authenticate with a workspace token in the <code>Authorization</code> header.</p><table><tbody><tr><td><code>GET /api/v1/status.json</code></td><td>Public service status</td></tr><tr><td><code>GET /api/v1/regions.json</code></td><td>Regions and capacity</td></tr><tr><td><code>GET /api/v1/machines</code></td><td>List machines (token)</td></tr><tr><td><code>POST /api/v1/machines/{id}/start</code></td><td>Start a machine (token)</td></tr><tr><td><code>POST /api/v1/machines/{id}/stop</code></td><td>Stop a machine (token)</td></tr></tbody></table></article></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DOCS_API_HTML
@@ -179685,22 +179685,22 @@ cat > "${WEBROOT}/docs/clients.html" <<'EOF_DOCS_CLIENTS_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desktop and mobile clients | Velmora</title>
-<meta name="description" content="Desktop and mobile clients — Velmora documentation.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Desktop and mobile clients | Lumarack</title>
+<meta name="description" content="Desktop and mobile clients — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html" class=on>Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Basics</p><h1>Desktop and mobile clients</h1><p>The browser client needs no installation. Desktop clients add multi-monitor, USB redirection and pen pressure. See <a href="/download.html">downloads</a> for versions and checksums.</p></article></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DOCS_CLIENTS_HTML
@@ -179710,22 +179710,22 @@ cat > "${WEBROOT}/docs/file-transfer.html" <<'EOF_DOCS_FILE_TRANSFER_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moving files in and out | Velmora</title>
-<meta name="description" content="Moving files in and out — Velmora documentation.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Moving files in and out | Lumarack</title>
+<meta name="description" content="Moving files in and out — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html" class=on>Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Using a session</p><h1>Moving files in and out</h1><p>Drag files onto the session window, or mount a local folder in the client. Large transfers run in the background and resume after a dropped connection. Workspace storage syncs to the machine at 1–5 Gbit/s inside the data centre.</p></article></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DOCS_FILE_TRANSFER_HTML
@@ -179735,22 +179735,22 @@ cat > "${WEBROOT}/docs/getting-started.html" <<'EOF_DOCS_GETTING_STARTED_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Getting started | Velmora</title>
-<meta name="description" content="Getting started — Velmora documentation.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Getting started | Lumarack</title>
+<meta name="description" content="Getting started — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html" class=on>Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Basics</p><h1>Getting started</h1><ol><li>Create a workspace and invite your team.</li><li>Pick a machine type and a region close to you.</li><li>Open the session in the browser or the desktop client. The first boot takes about 90 seconds; later starts take 15.</li><li>Install your software once: the system disk persists between sessions.</li></ol></article></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DOCS_GETTING_STARTED_HTML
@@ -179760,22 +179760,22 @@ cat > "${WEBROOT}/docs/multi-monitor.html" <<'EOF_DOCS_MULTI_MONITOR_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multiple monitors | Velmora</title>
-<meta name="description" content="Multiple monitors — Velmora documentation.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Multiple monitors | Lumarack</title>
+<meta name="description" content="Multiple monitors — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html" class=on>Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Using a session</p><h1>Multiple monitors</h1><p>Desktop clients support up to four displays at 4K. Each display is a separate video stream inside the same connection, so bandwidth adds up: plan about 25 Mbit/s per 1440p60 display.</p></article></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DOCS_MULTI_MONITOR_HTML
@@ -179785,22 +179785,22 @@ cat > "${WEBROOT}/docs/network-requirements.html" <<'EOF_DOCS_NETWORK_REQUIREMEN
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Network requirements | Velmora</title>
-<meta name="description" content="Network requirements — Velmora documentation.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Network requirements | Lumarack</title>
+<meta name="description" content="Network requirements — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html" class=on>Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Basics</p><h1>Network requirements</h1><p>A session streams your workstation's display as an adaptive H.265 or AV1 video and sends keyboard, mouse, pen, audio and file transfers back. Everything is multiplexed over <b>one TLS 1.3 connection to TCP port 443</b>, so sessions work through corporate firewalls, hotel Wi-Fi and mobile hotspots without extra ports. If UDP 443 is open, the client upgrades to QUIC for lower latency.</p><table><thead><tr><th>Profile</th><th class=n>Downstream</th><th class=n>Upstream</th></tr></thead><tbody><tr><td>Office, 1080p30</td><td class=n>6–12 Mbit/s</td><td class=n>0.3–0.6 Mbit/s</td></tr><tr><td>Design, 1440p60</td><td class=n>20–35 Mbit/s</td><td class=n>0.5–1 Mbit/s</td></tr><tr><td>Colour-critical, 4K60 10-bit</td><td class=n>40–80 Mbit/s</td><td class=n>0.5–1.5 Mbit/s</td></tr><tr><td>With webcam and microphone</td><td class=n>+0.1 Mbit/s</td><td class=n>+1.5–4 Mbit/s</td></tr></tbody></table><p>Typical sessions last a working day. A session idles at a few kbit/s and sends a heartbeat every 15 seconds, so the connection stays open while you are in a meeting. File sync bursts can briefly use all available bandwidth in either direction; limit it in Settings → Transfers.</p><p>Round-trip time matters more than bandwidth: below 40 ms feels local, 40–80 ms is fine for design work, above 100 ms choose a closer <a href="/regions.html">region</a>.</p></article></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DOCS_NETWORK_REQUIREMENTS_HTML
@@ -179810,22 +179810,22 @@ cat > "${WEBROOT}/docs/peripherals.html" <<'EOF_DOCS_PERIPHERALS_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pens, USB and audio | Velmora</title>
-<meta name="description" content="Pens, USB and audio — Velmora documentation.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Pens, USB and audio | Lumarack</title>
+<meta name="description" content="Pens, USB and audio — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html" class=on>Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Using a session</p><h1>Pens, USB and audio</h1><p>Wacom and XP-Pen tablets pass through with pressure and tilt. USB redirection supports licence dongles and 3D mice. Audio is 48 kHz stereo Opus, microphone included.</p></article></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DOCS_PERIPHERALS_HTML
@@ -179835,22 +179835,22 @@ cat > "${WEBROOT}/docs/policies.html" <<'EOF_DOCS_POLICIES_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Session policies | Velmora</title>
-<meta name="description" content="Session policies — Velmora documentation.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Session policies | Lumarack</title>
+<meta name="description" content="Session policies — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html" class=on>Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Administration</p><h1>Session policies</h1><p>Admins can disable clipboard, file transfer or USB per group, force watermarking, and set idle shutdown (default 60 minutes) to control cost.</p></article></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DOCS_POLICIES_HTML
@@ -179860,22 +179860,22 @@ cat > "${WEBROOT}/docs/shortcuts.html" <<'EOF_DOCS_SHORTCUTS_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keyboard shortcuts | Velmora</title>
-<meta name="description" content="Keyboard shortcuts — Velmora documentation.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Keyboard shortcuts | Lumarack</title>
+<meta name="description" content="Keyboard shortcuts — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html" class=on>Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Using a session</p><h1>Keyboard shortcuts</h1><table><tbody><tr><td><code>Ctrl+Alt+Shift+F</code></td><td>Toggle full screen</td></tr><tr><td><code>Ctrl+Alt+Shift+S</code></td><td>Show stream statistics</td></tr><tr><td><code>Ctrl+Alt+Shift+Q</code></td><td>Cycle quality preset</td></tr><tr><td><code>Ctrl+Alt+Shift+D</code></td><td>Disconnect (machine keeps running)</td></tr></tbody></table></article></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DOCS_SHORTCUTS_HTML
@@ -179885,22 +179885,22 @@ cat > "${WEBROOT}/docs/sso.html" <<'EOF_DOCS_SSO_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Single sign-on | Velmora</title>
-<meta name="description" content="Single sign-on — Velmora documentation.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Single sign-on | Lumarack</title>
+<meta name="description" content="Single sign-on — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html" class=on>Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Administration</p><h1>Single sign-on</h1><p>SAML 2.0 and OIDC with Okta, Microsoft Entra ID and Google Workspace. SCIM provisioning creates and removes seats automatically.</p></article></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DOCS_SSO_HTML
@@ -179910,22 +179910,22 @@ cat > "${WEBROOT}/docs/stream-stats.html" <<'EOF_DOCS_STREAM_STATS_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reading stream statistics | Velmora</title>
-<meta name="description" content="Reading stream statistics — Velmora documentation.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Reading stream statistics | Lumarack</title>
+<meta name="description" content="Reading stream statistics — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html" class=on>Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html">Troubleshooting a slow session</a></aside><article><p class="eyebrow">Using a session</p><h1>Reading stream statistics</h1><p>The overlay shows bitrate, frame rate, encode and decode time, round-trip time and packet loss. If bitrate drops to the floor and RTT climbs, another device on your network is saturating the uplink.</p></article></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DOCS_STREAM_STATS_HTML
@@ -179935,22 +179935,22 @@ cat > "${WEBROOT}/docs/troubleshooting.html" <<'EOF_DOCS_TROUBLESHOOTING_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Troubleshooting a slow session | Velmora</title>
-<meta name="description" content="Troubleshooting a slow session — Velmora documentation.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Troubleshooting a slow session | Lumarack</title>
+<meta name="description" content="Troubleshooting a slow session — Lumarack documentation.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html" class="on">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><div class="docs"><aside><b>Basics</b><a href="/docs/getting-started.html">Getting started</a><a href="/docs/network-requirements.html">Network requirements</a><a href="/docs/clients.html">Desktop and mobile clients</a><b>Using a session</b><a href="/docs/multi-monitor.html">Multiple monitors</a><a href="/docs/file-transfer.html">Moving files in and out</a><a href="/docs/peripherals.html">Pens, USB and audio</a><a href="/docs/shortcuts.html">Keyboard shortcuts</a><a href="/docs/stream-stats.html">Reading stream statistics</a><b>Administration</b><a href="/docs/sso.html">Single sign-on</a><a href="/docs/policies.html">Session policies</a><a href="/docs/api.html">REST API</a><b>Help</b><a href="/docs/troubleshooting.html" class=on>Troubleshooting a slow session</a></aside><article><p class="eyebrow">Help</p><h1>Troubleshooting a slow session</h1><ol><li>Open stream statistics. If RTT is above 100 ms, switch region.</li><li>If packet loss is above 1%, move off Wi-Fi or closer to the router.</li><li>If the bitrate is capped, check Settings → Quality: a bandwidth limit may be set.</li><li>Pause cloud backups and large downloads on the same network.</li></ol></article></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DOCS_TROUBLESHOOTING_HTML
@@ -179960,24 +179960,24 @@ cat > "${WEBROOT}/download.html" <<'EOF_DOWNLOAD_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Downloads | Velmora</title>
+<title>Downloads | Lumarack</title>
 <meta name="description" content="Desktop clients with checksums.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><h1>Download the client</h1><p class="lead">Version 4.21.0 · 1 Dec 2026. The browser client needs no installation.</p>
-<table><thead><tr><th>Platform</th><th>File</th><th class=n>Size</th><th>SHA-256</th></tr></thead><tbody><tr><td>Windows</td><td class=mono>Velmora-4.21.0-x64.msi</td><td class=n>94.2 MB</td><td class=mono style="font-size:12px;word-break:break-all">f733dc0aa1c7e3b8d8a25d31dc276148c6137ca38b737cccea3caf9931a6cb3e</td></tr><tr><td>Windows (ARM)</td><td class=mono>Velmora-4.21.0-arm64.msi</td><td class=n>91.7 MB</td><td class=mono style="font-size:12px;word-break:break-all">db1b22614125b78186f77bf56ace65e1d9264c4e8fdc353081957d0afb8db11b</td></tr><tr><td>macOS</td><td class=mono>Velmora-4.21.0-universal.dmg</td><td class=n>118.5 MB</td><td class=mono style="font-size:12px;word-break:break-all">d814ae4e50fe81a1b6851585f8f910b327b8f2bfa369eeef1edc6017a8891e40</td></tr><tr><td>Linux (deb)</td><td class=mono>velmora_4.21.0_amd64.deb</td><td class=n>72.3 MB</td><td class=mono style="font-size:12px;word-break:break-all">e1394d37a30e434f0a0c5426b81864549984851491226b3b183e5c8d9ea6db1f</td></tr><tr><td>Linux (rpm)</td><td class=mono>velmora-4.21.0.x86_64.rpm</td><td class=n>72.9 MB</td><td class=mono style="font-size:12px;word-break:break-all">f2be5bda1473a9a80a66cfbdaf14684590ebdd37fd983394286471f502cf3c25</td></tr><tr><td>Linux (AppImage)</td><td class=mono>Velmora-4.21.0-x86_64.AppImage</td><td class=n>88.1 MB</td><td class=mono style="font-size:12px;word-break:break-all">24becc25ce4c6f6a4706c2ffdd1e932466ecea6aff9d26686838464c9753ba0e</td></tr></tbody></table>
+<table><thead><tr><th>Platform</th><th>File</th><th class=n>Size</th><th>SHA-256</th></tr></thead><tbody><tr><td>Windows</td><td class=mono>Lumarack-4.21.0-x64.msi</td><td class=n>94.2 MB</td><td class=mono style="font-size:12px;word-break:break-all">3cd87f19a5a66b940509faf6dbf0a896770258856c57c9a4ff7bcffe9d224284</td></tr><tr><td>Windows (ARM)</td><td class=mono>Lumarack-4.21.0-arm64.msi</td><td class=n>91.7 MB</td><td class=mono style="font-size:12px;word-break:break-all">799e95389b7d0ec26d583017046456a4adf9e730939df72eb21958c568716c3d</td></tr><tr><td>macOS</td><td class=mono>Lumarack-4.21.0-universal.dmg</td><td class=n>118.5 MB</td><td class=mono style="font-size:12px;word-break:break-all">d1ee3547f08b02b5b71affc52d697d3ec14173ec5aead4cb71bb7d46610e6617</td></tr><tr><td>Linux (deb)</td><td class=mono>lumarack_4.21.0_amd64.deb</td><td class=n>72.3 MB</td><td class=mono style="font-size:12px;word-break:break-all">15f26b5fa9460c67e998b142d9b0c6690315b5818408e59a961d1779b68bf138</td></tr><tr><td>Linux (rpm)</td><td class=mono>lumarack-4.21.0.x86_64.rpm</td><td class=n>72.9 MB</td><td class=mono style="font-size:12px;word-break:break-all">e3073d211833b361359042f7ca98452314acc79e3e0e383ccb96173e7762ab88</td></tr><tr><td>Linux (AppImage)</td><td class=mono>Lumarack-4.21.0-x86_64.AppImage</td><td class=n>88.1 MB</td><td class=mono style="font-size:12px;word-break:break-all">411159f19486c8b935b52096caa63db60f87b96897f96d9d24aa39ae56093636</td></tr></tbody></table>
 <p>iPad and Android tablet apps are in the App Store and Google Play. Installers are served to signed-in users from the workspace dashboard.</p></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DOWNLOAD_HTML
@@ -179987,22 +179987,22 @@ cat > "${WEBROOT}/dpa.html" <<'EOF_DPA_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data processing | Velmora</title>
+<title>Data processing | Lumarack</title>
 <meta name="description" content="Data processing addendum.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
-<div class=wrap><h1>Data processing addendum</h1><p>Customers act as controllers and Velmora as processor. Sub-processors are listed in the workspace dashboard. Data stays in the region you choose.</p></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<div class=wrap><h1>Data processing addendum</h1><p>Customers act as controllers and Lumarack as processor. Sub-processors are listed in the workspace dashboard. Data stays in the region you choose.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_DPA_HTML
@@ -180012,22 +180012,22 @@ cat > "${WEBROOT}/incidents/2026-09-02-dal-power.html" <<'EOF_INCIDENTS_2026_09_
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Machines stopped in Dallas | Velmora</title>
+<title>Machines stopped in Dallas | Lumarack</title>
 <meta name="description" content="A power event in one data hall stopped running machines. System disks were intact; unsaved work in open applications was lost on 37 machines.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><p><a href="/status.html">Status</a></p><h1>Machines stopped in Dallas</h1><p><span class=pill>Major</span> <span class=mono>2 Sep 2026 · us-dal · 52 min</span></p><h2>Summary</h2><p>A power event in one data hall stopped running machines. System disks were intact; unsaved work in open applications was lost on 37 machines.</p><h2>Timeline</h2><ul class=mono><li>Detected by monitoring</li><li>Engineers engaged</li><li>Mitigation applied</li><li>Resolved and monitoring</li></ul></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_INCIDENTS_2026_09_02_DAL_POWER_HTML
@@ -180037,22 +180037,22 @@ cat > "${WEBROOT}/incidents/2026-09-21-client.html" <<'EOF_INCIDENTS_2026_09_21_
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>macOS client crash on wake | Velmora</title>
+<title>macOS client crash on wake | Lumarack</title>
 <meta name="description" content="The macOS client could crash when the laptop woke with a different external display. Fixed in 4.18.2.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><p><a href="/status.html">Status</a></p><h1>macOS client crash on wake</h1><p><span class=pill>Minor</span> <span class=mono>21 Sep 2026 · client · fixed in 4.18.2</span></p><h2>Summary</h2><p>The macOS client could crash when the laptop woke with a different external display. Fixed in 4.18.2.</p><h2>Timeline</h2><ul class=mono><li>Detected by monitoring</li><li>Engineers engaged</li><li>Mitigation applied</li><li>Resolved and monitoring</li></ul></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_INCIDENTS_2026_09_21_CLIENT_HTML
@@ -180062,22 +180062,22 @@ cat > "${WEBROOT}/incidents/2026-10-09-sync.html" <<'EOF_INCIDENTS_2026_10_09_SY
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slow workspace storage sync | Velmora</title>
+<title>Slow workspace storage sync | Lumarack</title>
 <meta name="description" content="A storage node rebuild reduced sync throughput to about 300 Mbit/s. Files were not lost.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><p><a href="/status.html">Status</a></p><h1>Slow workspace storage sync</h1><p><span class=pill>Minor</span> <span class=mono>9 Oct 2026 · eu-war · 1 h 12 min</span></p><h2>Summary</h2><p>A storage node rebuild reduced sync throughput to about 300 Mbit/s. Files were not lost.</p><h2>Timeline</h2><ul class=mono><li>Detected by monitoring</li><li>Engineers engaged</li><li>Mitigation applied</li><li>Resolved and monitoring</li></ul></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_INCIDENTS_2026_10_09_SYNC_HTML
@@ -180087,22 +180087,22 @@ cat > "${WEBROOT}/incidents/2026-10-30-fra-network.html" <<'EOF_INCIDENTS_2026_1
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Packet loss in Frankfurt | Velmora</title>
+<title>Packet loss in Frankfurt | Lumarack</title>
 <meta name="description" content="An upstream transit link flapped. Sessions saw packet loss and quality drops until traffic moved to the second provider.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><p><a href="/status.html">Status</a></p><h1>Packet loss in Frankfurt</h1><p><span class=pill>Minor</span> <span class=mono>30 Oct 2026 · eu-fra · 18 min</span></p><h2>Summary</h2><p>An upstream transit link flapped. Sessions saw packet loss and quality drops until traffic moved to the second provider.</p><h2>Timeline</h2><ul class=mono><li>Detected by monitoring</li><li>Engineers engaged</li><li>Mitigation applied</li><li>Resolved and monitoring</li></ul></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_INCIDENTS_2026_10_30_FRA_NETWORK_HTML
@@ -180112,22 +180112,22 @@ cat > "${WEBROOT}/incidents/2026-11-14-auth.html" <<'EOF_INCIDENTS_2026_11_14_AU
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign-in errors for SSO workspaces | Velmora</title>
+<title>Sign-in errors for SSO workspaces | Lumarack</title>
 <meta name="description" content="An expired signing certificate for one identity provider integration rejected SAML responses. Password sign-in was unaffected. The certificate was rotated and monitoring added.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><p><a href="/status.html">Status</a></p><h1>Sign-in errors for SSO workspaces</h1><p><span class=pill>Major</span> <span class=mono>14 Nov 2026 · global · 23 min</span></p><h2>Summary</h2><p>An expired signing certificate for one identity provider integration rejected SAML responses. Password sign-in was unaffected. The certificate was rotated and monitoring added.</p><h2>Timeline</h2><ul class=mono><li>Detected by monitoring</li><li>Engineers engaged</li><li>Mitigation applied</li><li>Resolved and monitoring</li></ul></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_INCIDENTS_2026_11_14_AUTH_HTML
@@ -180137,22 +180137,22 @@ cat > "${WEBROOT}/incidents/2026-11-28-ams-capacity.html" <<'EOF_INCIDENTS_2026_
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delayed starts for Studio machines in Amsterdam | Velmora</title>
+<title>Delayed starts for Studio machines in Amsterdam | Lumarack</title>
 <meta name="description" content="New Studio machines waited up to 6 minutes to start while a GPU host pool was drained for a driver update. Running sessions were not affected.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><p><a href="/status.html">Status</a></p><h1>Delayed starts for Studio machines in Amsterdam</h1><p><span class=pill>Minor</span> <span class=mono>28 Nov 2026 · eu-ams · 41 min</span></p><h2>Summary</h2><p>New Studio machines waited up to 6 minutes to start while a GPU host pool was drained for a driver update. Running sessions were not affected.</p><h2>Timeline</h2><ul class=mono><li>Detected by monitoring</li><li>Engineers engaged</li><li>Mitigation applied</li><li>Resolved and monitoring</li></ul></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_INCIDENTS_2026_11_28_AMS_CAPACITY_HTML
@@ -180162,14 +180162,14 @@ cat > "${WEBROOT}/index.html" <<'EOF_INDEX_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Velmora — GPU workstations in the cloud, streamed to any screen</title>
-<meta name="description" content="Velmora: GPU workstations in the cloud, streamed to any screen. GPU workstations streamed at up to 4K60 over TLS on port 443.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Lumarack — GPU workstations in the cloud, streamed to any screen</title>
+<meta name="description" content="Lumarack: GPU workstations in the cloud, streamed to any screen. GPU workstations streamed at up to 4K60 over TLS on port 443.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><section class="split"><div><p class="eyebrow">Cloud workstations</p><h1>Your studio's workstation, in a browser tab.</h1>
 <p class="lead">GPU machines in nine regions, streamed at up to 4K60 over a single encrypted connection. Open Photoshop on a laptop, Resolve on a tablet, Blender on a hotel TV.</p>
@@ -180178,15 +180178,15 @@ cat > "${WEBROOT}/index.html" <<'EOF_INDEX_HTML'
 <div><div class="kpi">&lt;20 ms</div><p>Encode plus decode time on Design machines and up.</p></div><div><div class="kpi">443/TCP</div><p>One TLS connection. No VPN, no open ports, works through any firewall.</p></div>
 <div><div class="kpi">9</div><p>Regions in Europe, North America and Asia.</p></div></div>
 <h2>Machines</h2><table><thead><tr><th>Machine</th><th class=n>vCPU</th><th class=n>RAM</th><th>GPU</th><th class=n>Price</th><th>Good for</th></tr></thead><tbody><tr><td><b>Office</b><br><span class=mono>v-office</span></td><td class=n>4</td><td class=n>16 GB</td><td>—</td><td class=n>€0.19/h</td><td>Email, browsers, office suites, light editing</td></tr><tr><td><b>Design</b><br><span class=mono>v-design</span></td><td class=n>8</td><td class=n>32 GB</td><td>RTX A2000 6 GB</td><td class=n>€0.62/h</td><td>Figma, Photoshop, Illustrator, 2D CAD</td></tr><tr><td><b>Studio</b><br><span class=mono>v-studio</span></td><td class=n>16</td><td class=n>64 GB</td><td>RTX A4000 16 GB</td><td class=n>€1.24/h</td><td>Premiere, DaVinci Resolve, Blender, 3D CAD</td></tr><tr><td><b>Render</b><br><span class=mono>v-render</span></td><td class=n>32</td><td class=n>128 GB</td><td>RTX A6000 48 GB</td><td class=n>€2.95/h</td><td>Unreal, Houdini, heavy simulation, 8K grading</td></tr></tbody></table>
-<h2>Teams use Velmora to</h2><div class="feat"><div><h3>Work from anywhere</h3><p>Artists take the studio home without copying a single project file.</p></div>
+<h2>Teams use Lumarack to</h2><div class="feat"><div><h3>Work from anywhere</h3><p>Artists take the studio home without copying a single project file.</p></div>
 <div><h3>Scale for deadlines</h3><p>Add Render machines for a week, stop them on Friday.</p></div><div><h3>Keep files safe</h3><p>Assets stay in the data centre. Laptops only receive pixels.</p></div></div>
 <h2>Customers</h2><div class="feat"><a href="/customers/northline-studio.html"><h3>Northline Studio</h3><p>Animation studio, 40 artists</p></a><a href="/customers/harbour-architects.html"><h3>Harbour Architects</h3><p>Architecture practice, 3 offices</p></a><a href="/customers/cutroom.html"><h3>Cutroom</h3><p>Post-production house</p></a></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_INDEX_HTML
@@ -180196,24 +180196,24 @@ cat > "${WEBROOT}/login.html" <<'EOF_LOGIN_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in | Velmora</title>
+<title>Sign in | Lumarack</title>
 <meta name="description" content="Sign in to your workspace.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><h1>Sign in</h1><form class="box" data-login><label>Workspace<input name="ws" placeholder="your-studio" required></label>
 <label style="margin-top:10px;display:block">Email<input type="email" autocomplete="username" required></label><label style="margin-top:10px;display:block">Password<input type="password" autocomplete="current-password" required></label>
 <p class="err"></p><button class="b" type="submit">Sign in</button></form></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_LOGIN_HTML
@@ -180223,14 +180223,14 @@ cat > "${WEBROOT}/pricing.html" <<'EOF_PRICING_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pricing | Velmora</title>
+<title>Pricing | Lumarack</title>
 <meta name="description" content="Per-second pricing for cloud workstations, with a cost calculator.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html" class="on">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html" class="on">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><h1>Pay for the hours you work</h1><p class="lead">Per-second billing, no minimum. Machines stop automatically when idle.</p>
 <form class="calc" data-price><label>Machine<select name="machine"><option data-rate="0.19">Office — €0.19/h</option><option data-rate="0.62">Design — €0.62/h</option><option data-rate="1.24">Studio — €1.24/h</option><option data-rate="2.95">Render — €2.95/h</option></select></label><label>Hours per day<input name="hours" type="number" value="8" min="0" max="24"></label>
@@ -180239,12 +180239,12 @@ cat > "${WEBROOT}/pricing.html" <<'EOF_PRICING_HTML'
 <h2>Plans</h2><table><thead><tr><th></th><th>Starter</th><th>Team</th><th>Enterprise</th></tr></thead><tbody>
 <tr><td>Seat fee</td><td>€0</td><td>€12 / seat / month</td><td>Contract</td></tr><tr><td>SSO and SCIM</td><td>—</td><td>✓</td><td>✓</td></tr>
 <tr><td>Policies</td><td>Basic</td><td>✓</td><td>✓ plus audit export</td></tr><tr><td>Support</td><td>Email</td><td>Business hours</td><td>24/7 with named engineer</td></tr></tbody></table></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_PRICING_HTML
@@ -180254,22 +180254,22 @@ cat > "${WEBROOT}/privacy.html" <<'EOF_PRIVACY_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy | Velmora</title>
+<title>Privacy | Lumarack</title>
 <meta name="description" content="Privacy notice.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><h1>Privacy</h1><p>We process account, billing and session metadata (start, stop, region, bitrate statistics) to run and bill the service. Screen content is never recorded or inspected.</p></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_PRIVACY_HTML
@@ -180279,22 +180279,22 @@ cat > "${WEBROOT}/product/storage.html" <<'EOF_PRODUCT_STORAGE_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Storage | Velmora</title>
-<meta name="description" content="Velmora storage.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Storage | Lumarack</title>
+<meta name="description" content="Lumarack storage.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><p class="eyebrow">Product</p><h1>Storage</h1><p class=lead>Workspace storage is shared by every machine in a team and synced at data-centre speed.</p><table><tbody><tr><td>Shared workspace storage</td><td class=n>€0.04 / GB / month</td></tr><tr><td>Machine system disk</td><td class=n>included up to 256 GB</td></tr><tr><td>Snapshots</td><td class=n>€0.02 / GB / month</td></tr><tr><td>Egress to your devices</td><td class=n>included</td></tr></tbody></table></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_PRODUCT_STORAGE_HTML
@@ -180304,22 +180304,22 @@ cat > "${WEBROOT}/product/streaming.html" <<'EOF_PRODUCT_STREAMING_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Streaming | Velmora</title>
-<meta name="description" content="Velmora streaming.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Streaming | Lumarack</title>
+<meta name="description" content="Lumarack streaming.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html" class="on">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html" class="on">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><p class="eyebrow">Product</p><h1>Streaming</h1><p class=lead>The stream is the product. We encode on the GPU, adapt every frame to your connection and carry it over one TLS connection.</p><div class=feat><div><h3>Adaptive bitrate</h3><p>From 4 to 80 Mbit/s, changed every frame based on measured throughput and loss.</p></div><div><h3>One connection</h3><p>Video, audio, input, clipboard and files share a single TLS 1.3 connection on port 443, upgraded to QUIC when UDP is allowed.</p></div><div><h3>Long sessions</h3><p>Built for eight-hour days. Heartbeats keep the connection alive through idle periods and NAT timeouts.</p></div><div><h3>Colour accurate</h3><p>4:4:4 chroma and 10-bit HDR for grading and print work.</p></div></div><p><a href="/docs/network-requirements.html">Bandwidth per profile</a></p></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_PRODUCT_STREAMING_HTML
@@ -180329,22 +180329,22 @@ cat > "${WEBROOT}/product/teams.html" <<'EOF_PRODUCT_TEAMS_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teams | Velmora</title>
-<meta name="description" content="Velmora teams.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Teams | Lumarack</title>
+<meta name="description" content="Lumarack teams.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><p class="eyebrow">Product</p><h1>Teams</h1><p class=lead>Seats, groups and policies for studios from five to five hundred people.</p><div class=feat><div><h3>SSO and SCIM</h3><p>Okta, Entra ID, Google Workspace.</p></div><div><h3>Policies</h3><p>Clipboard, file transfer, USB and watermarking per group.</p></div><div><h3>Cost controls</h3><p>Idle shutdown, schedules and monthly caps.</p></div></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_PRODUCT_TEAMS_HTML
@@ -180354,22 +180354,22 @@ cat > "${WEBROOT}/product/workstations.html" <<'EOF_PRODUCT_WORKSTATIONS_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workstations | Velmora</title>
-<meta name="description" content="Velmora workstations.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<title>Workstations | Lumarack</title>
+<meta name="description" content="Lumarack workstations.">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html" class="on">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html" class="on">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><p class="eyebrow">Product</p><h1>Workstations</h1><p class=lead>Four machine types, all with NVMe system disks that persist between sessions and NVIDIA drivers certified for creative applications.</p><table><thead><tr><th>Machine</th><th class=n>vCPU</th><th class=n>RAM</th><th>GPU</th><th class=n>Price</th><th>Good for</th></tr></thead><tbody><tr><td><b>Office</b><br><span class=mono>v-office</span></td><td class=n>4</td><td class=n>16 GB</td><td>—</td><td class=n>€0.19/h</td><td>Email, browsers, office suites, light editing</td></tr><tr><td><b>Design</b><br><span class=mono>v-design</span></td><td class=n>8</td><td class=n>32 GB</td><td>RTX A2000 6 GB</td><td class=n>€0.62/h</td><td>Figma, Photoshop, Illustrator, 2D CAD</td></tr><tr><td><b>Studio</b><br><span class=mono>v-studio</span></td><td class=n>16</td><td class=n>64 GB</td><td>RTX A4000 16 GB</td><td class=n>€1.24/h</td><td>Premiere, DaVinci Resolve, Blender, 3D CAD</td></tr><tr><td><b>Render</b><br><span class=mono>v-render</span></td><td class=n>32</td><td class=n>128 GB</td><td>RTX A6000 48 GB</td><td class=n>€2.95/h</td><td>Unreal, Houdini, heavy simulation, 8K grading</td></tr></tbody></table><h2>Persistent by default</h2><p>Install once. Stopped machines keep their disk; you pay storage only. Snapshots before risky updates are one click.</p></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_PRODUCT_WORKSTATIONS_HTML
@@ -180379,25 +180379,25 @@ cat > "${WEBROOT}/regions.html" <<'EOF_REGIONS_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Regions | Velmora</title>
+<title>Regions | Lumarack</title>
 <meta name="description" content="Data centre regions for cloud workstations.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><h1>Regions</h1><p class="lead">Pick the region with the lowest round-trip time from where you work.</p>
 <div data-regions><button class="b" type="button">Measure my latency</button> <span class="mono" data-rtt></span></div>
 <table style="margin-top:20px"><thead><tr><th>Region</th><th>Code</th><th>Area</th><th>Machines</th></tr></thead><tbody>
 <tr><td>Amsterdam</td><td class=mono>eu-ams</td><td>Europe</td><td>All types</td></tr><tr><td>Frankfurt</td><td class=mono>eu-fra</td><td>Europe</td><td>All types</td></tr><tr><td>Warsaw</td><td class=mono>eu-war</td><td>Europe</td><td>All types</td></tr><tr><td>Stockholm</td><td class=mono>eu-sto</td><td>Europe</td><td>All types</td></tr><tr><td>Helsinki</td><td class=mono>eu-hel</td><td>Europe</td><td>All types</td></tr><tr><td>Madrid</td><td class=mono>eu-mad</td><td>Europe</td><td>Office, Design, Studio</td></tr><tr><td>New York</td><td class=mono>us-nyc</td><td>North America</td><td>All types</td></tr><tr><td>Dallas</td><td class=mono>us-dal</td><td>North America</td><td>All types</td></tr><tr><td>Singapore</td><td class=mono>ap-sgp</td><td>Asia Pacific</td><td>Office, Design, Studio</td></tr></tbody></table></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_REGIONS_HTML
@@ -180412,37 +180412,37 @@ cat > "${WEBROOT}/security.html" <<'EOF_SECURITY_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security | Velmora</title>
+<title>Security | Lumarack</title>
 <meta name="description" content="How we protect sessions and data.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><h1>Security</h1><div class="feat"><div><h3>Pixels, not files</h3><p>Project files stay in the data centre. Devices receive an encrypted video stream only.</p></div>
 <div><h3>Encryption</h3><p>TLS 1.3 for every session, AES-256 at rest, per-workspace keys.</p></div><div><h3>No inbound ports</h3><p>Clients connect out on 443. Nothing listens on your network.</p></div>
 <div><h3>Audit</h3><p>Session start, stop, file transfer and admin changes are logged and exportable.</p></div></div>
 <h2>Reporting a vulnerability</h2><p>Write to our security team via the contact in <code>/.well-known/security.txt</code>. We answer within two business days.</p></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_SECURITY_HTML
 cat > "${WEBROOT}/site.webmanifest" <<'EOF_SITE_WEBMANIFEST'
 {
- "name": "Velmora",
+ "name": "Lumarack",
  "start_url": "/index.html",
  "display": "standalone",
  "theme_color": "#4b5cf0",
  "icons": [
   {
-   "src": "/assets/velmora/logo.svg",
+   "src": "/assets/lumarack/logo.svg",
    "sizes": "any",
    "type": "image/svg+xml"
   }
@@ -180455,23 +180455,23 @@ cat > "${WEBROOT}/status.html" <<'EOF_STATUS_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Status | Velmora</title>
+<title>Status | Lumarack</title>
 <meta name="description" content="Live service status and incident history.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html" class="on">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html" class="on">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><div data-status><h1 data-overall>All systems operational</h1><p class="mono" data-updated></p><div class="comp" data-comp="streaming"><div class="h"><b>Session streaming</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">99.99% uptime · 90 days</span></div><div class="comp" data-comp="control"><div class="h"><b>Control plane and API</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i></div><span class="mono">99.98% uptime · 90 days</span></div><div class="comp" data-comp="auth"><div class="h"><b>Sign-in and SSO</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">99.98% uptime · 90 days</span></div><div class="comp" data-comp="storage"><div class="h"><b>Workspace storage</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i></div><span class="mono">99.97% uptime · 90 days</span></div><div class="comp" data-comp="eu-ams"><div class="h"><b>Machines — Amsterdam</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i class=m></i><i></i><i></i><i></i><i class=x></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">99.99% uptime · 90 days</span></div><div class="comp" data-comp="eu-fra"><div class="h"><b>Machines — Frankfurt</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">100.00% uptime · 90 days</span></div><div class="comp" data-comp="eu-war"><div class="h"><b>Machines — Warsaw</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i></div><span class="mono">99.99% uptime · 90 days</span></div><div class="comp" data-comp="eu-sto"><div class="h"><b>Machines — Stockholm</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">99.99% uptime · 90 days</span></div><div class="comp" data-comp="eu-hel"><div class="h"><b>Machines — Helsinki</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">99.98% uptime · 90 days</span></div><div class="comp" data-comp="eu-mad"><div class="h"><b>Machines — Madrid</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i></div><span class="mono">99.99% uptime · 90 days</span></div><div class="comp" data-comp="us-nyc"><div class="h"><b>Machines — New York</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i class=m></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">100.00% uptime · 90 days</span></div><div class="comp" data-comp="us-dal"><div class="h"><b>Machines — Dallas</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=m></i><i></i><i></i><i class=m></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">99.99% uptime · 90 days</span></div><div class="comp" data-comp="ap-sgp"><div class="h"><b>Machines — Singapore</b><span class="state ok">Operational</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">99.98% uptime · 90 days</span></div>
 <h2>Past incidents</h2><ul><li><a href="/incidents/2026-11-28-ams-capacity.html">Delayed starts for Studio machines in Amsterdam</a> <span class=pill>Minor</span> <span class=mono>28 Nov 2026</span></li><li><a href="/incidents/2026-11-14-auth.html">Sign-in errors for SSO workspaces</a> <span class=pill>Major</span> <span class=mono>14 Nov 2026</span></li><li><a href="/incidents/2026-10-30-fra-network.html">Packet loss in Frankfurt</a> <span class=pill>Minor</span> <span class=mono>30 Oct 2026</span></li><li><a href="/incidents/2026-10-09-sync.html">Slow workspace storage sync</a> <span class=pill>Minor</span> <span class=mono>9 Oct 2026</span></li><li><a href="/incidents/2026-09-21-client.html">macOS client crash on wake</a> <span class=pill>Minor</span> <span class=mono>21 Sep 2026</span></li><li><a href="/incidents/2026-09-02-dal-power.html">Machines stopped in Dallas</a> <span class=pill>Major</span> <span class=mono>2 Sep 2026</span></li></ul></div></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_STATUS_HTML
@@ -180481,27 +180481,27 @@ cat > "${WEBROOT}/terms.html" <<'EOF_TERMS_HTML'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terms | Velmora</title>
+<title>Terms | Lumarack</title>
 <meta name="description" content="Terms of service.">
-<link rel="icon" href="/assets/velmora/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/velmora/velmora.css">
+<link rel="icon" href="/assets/lumarack/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lumarack/lumarack.css">
 <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Velmora</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
+<header class="hdr"><div class="in"><a class="logo" href="/index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4b5cf0"/><path d="M6 8l7 11 7-11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumarack</a><nav aria-label="Main"><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/pricing.html">Pricing</a><a href="/docs.html">Docs</a><a href="/customers.html">Customers</a><a href="/status.html">Status</a></nav>
 <div class="r"><a class="b o" href="/login.html">Sign in</a><a class="b" href="/pricing.html">Start free trial</a></div></div></header>
 <div class=wrap><h1>Terms of service</h1><ol><li>Machines are billed per second while running.</li><li>You are responsible for software licences installed on your machines.</li><li>No crypto-mining, scanning or abuse of the network.</li><li>We give 30 days' notice of price changes.</li></ol></div>
-<footer class="ftr"><div class="in"><div><b>Velmora</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
+<footer class="ftr"><div class="in"><div><b>Lumarack</b><p>GPU workstations in the cloud, streamed to any screen.</p></div>
 <div><b>Product</b><a href="/product/workstations.html">Workstations</a><a href="/product/streaming.html">Streaming</a><a href="/product/storage.html">Storage</a><a href="/product/teams.html">Teams</a></div>
 <div><b>Developers</b><a href="/docs.html">Documentation</a><a href="/docs/api.html">API</a><a href="/changelog.html">Changelog</a><a href="/download.html">Downloads</a></div>
 <div><b>Company</b><a href="/customers.html">Customers</a><a href="/security.html">Security</a><a href="/regions.html">Regions</a><a href="/status.html">Status</a></div>
 <div><b>Legal</b><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/dpa.html">Data processing</a></div></div></footer>
-<script src="/assets/velmora/velmora.js" defer></script>
+<script src="/assets/lumarack/lumarack.js" defer></script>
 </body>
 </html>
 EOF_TERMS_HTML
 }
-# <<< SITE-velmora END
+# <<< SITE-lumarack END
 
 write_shared_nginx() {
 cat > "${NGINX_DIR}/nginx.conf" <<'EOF_NGINX_SHARED'
