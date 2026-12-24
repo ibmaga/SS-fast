@@ -118,7 +118,7 @@ bash -n install.sh
 Выбор через `--archandash` или `SS_SITE=archandash`. Пример обновления одного домена на установке с раздельными каталогами сайтов:
 
 ```bash
-bash install.sh update archandash.com --archandash
+bash install.sh update de.archandash.com --archandash
 ```
 
 Адрес для canonical, Open Graph, RSS и карты сайта задан константой `domain` в `tools/archandash/build.cjs`. Тексты статей, схемы и ссылки на фотографии находятся в этом же каталоге. Стили, браузерный JavaScript, фотографии и шрифты редактируются в `sites/archandash/`. При изменении адресов страниц обновите список файлов в `site_clean` для старых установок. Для пересборки нужен Node.js 20+, на сервере он не требуется.

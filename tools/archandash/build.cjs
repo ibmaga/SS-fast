@@ -1,7 +1,7 @@
 const fs = require('node:fs')
 const path = require('node:path')
 process.chdir(__dirname)
-const domain = 'https://archandash.com/'
+const domain = 'https://de.archandash.com/'
 const site = path.resolve(__dirname, '../../sites/archandash')
 fs.mkdirSync(site,{recursive:true})
 const write = (name,body)=>fs.writeFileSync(path.join(site,name),body.trimEnd()+'\n')
