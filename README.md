@@ -63,6 +63,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/ibmaga/SS-fast/main/install.
 | `--keyform` | Keyform Workshop, мастерская с каталогом деталей, сборками и конфигуратором | `keyform` |
 | `--driftreel` | Driftreel, стриминг документального кино: каталог, карточки, плеер с HLS-манифестами, тарифы, справка по трафику | `driftreel` |
 | `--lumarack` | Lumarack, облачные GPU-рабочие станции: документация с сетевыми требованиями, статус, регионы, цены, клиенты | `lumarack` |
+| `--archandash` | Arch & Ash, англоязычный журнал об архитектуре, интерьерах и материалах | `archandash` |
 
 ```bash
 # Установка с Stillform Studio
@@ -89,7 +90,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/ibmaga/SS-fast/main/install.
 хотя бы один домен получает отдельный сайт, для обновления указывайте домен.
 
 Исходники встроенных сайтов лежат в `sites/mona/`,
-`sites/stillform/`, `sites/apex/`, `sites/archive/`, `sites/keyform/`, `sites/driftreel/` и `sites/lumarack/`. После правки пересоберите соответствующий
+`sites/stillform/`, `sites/apex/`, `sites/archive/`, `sites/keyform/`, `sites/driftreel/`, `sites/lumarack/` и `sites/archandash/`. После правки пересоберите соответствующий
 блок и проверьте синтаксис установщика.
 
 `sites/driftreel/` и `sites/lumarack/` собираются генераторами: правьте `tools/gen_driftreel.py`
@@ -111,6 +112,24 @@ python3 tools/embed-site.py archive
 python3 tools/embed-site.py keyform
 bash -n install.sh
 ```
+
+### Arch & Ash
+
+Выбор через `--archandash` или `SS_SITE=archandash`. Пример обновления одного домена на установке с раздельными каталогами сайтов:
+
+```bash
+bash install.sh update archandash.com --archandash
+```
+
+Адрес для canonical, Open Graph, RSS и карты сайта задан константой `domain` в `tools/archandash/build.cjs`. Тексты статей, схемы и ссылки на фотографии находятся в этом же каталоге. Стили, браузерный JavaScript, фотографии и шрифты редактируются в `sites/archandash/`. При изменении адресов страниц обновите список файлов в `site_clean` для старых установок. Для пересборки нужен Node.js 20+, на сервере он не требуется.
+
+```bash
+node tools/archandash/build.cjs
+python3 tools/embed-site.py archandash
+bash -n install.sh
+```
+
+Для проверки в Chromium и WebKit запустите `node tools/archandash/verify.cjs` с установленным Playwright и обоими браузерами. Переменная `PW` может указывать на каталог пакета Playwright.
 
 ## Структура после установки
 
